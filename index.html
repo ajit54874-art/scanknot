@@ -1,12 +1,23 @@
-<!doctype html>
+---
+permalink: /
+---
+{% raw %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="description" content="Free QR code generator for links, WhatsApp, UPI payments, Wi-Fi, contact cards and more. No signup. Plus printable UPI QR posters for shops." />
+<link rel="canonical" href="https://scanknot.com/" />
+<meta name="sk-route" content="home" />
+<meta name="sk-site" content="live" />
+<meta property="og:title" content="ScanKnot — Free QR Code Generator &amp; UPI QR Poster Maker" />
+<meta property="og:description" content="Free QR code generator for links, WhatsApp, UPI payments, Wi-Fi, contact cards and more. No signup. Plus printable UPI QR posters for shops." />
+<meta property="og:url" content="https://scanknot.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ScanKnot" />
 <link rel="icon" href="data:," />
-<title>ScanKnot — Free QR Code Generator & UPI QR Poster Maker</title>
+<title>ScanKnot — Free QR Code Generator &amp; UPI QR Poster Maker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -257,6 +268,8 @@ footer.site li a:hover{color:var(--primary)}
 /* Scroll reveal (class added by JS only, so no-JS still shows everything) */
 .rv{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
 .rv.in{opacity:1;transform:none}
+a.chip{text-decoration:none;display:inline-flex;align-items:center}
+a.blog-card{text-decoration:none}
 /* Blog / knowledge base */
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.blog-grid{grid-template-columns:1fr}}
@@ -286,19 +299,20 @@ footer.site li a:hover{color:var(--primary)}
 <body>
 <header class="site">
   <div class="wrap header-in">
-    <a class="logo" href="#" data-nav="home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 18h3v3h-3z"/></svg></span><span id="logoText">ScanKnot</span></a>
+    <a class="logo" href="/" data-nav="home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 18h3v3h-3z"/></svg></span><span id="logoText">ScanKnot</span></a>
     <nav class="main-nav" aria-label="Main">
-      <a href="#" data-nav="home">QR Codes</a>
-      <a href="#" data-nav="upi">UPI QR</a>
-      <a href="#" data-nav="linkpage">Link Page</a>
-      <a href="#" data-nav="pricing">Pricing</a>
-      <a href="#" data-nav="blog">Guides</a>
+      <a href="/" data-nav="home">QR Codes</a>
+      <a href="/upi-poster/" data-nav="upi">UPI QR</a>
+      <a href="/one-qr/" data-nav="linkpage">Link Page</a>
+      <a href="/pricing/" data-nav="pricing">Pricing</a>
+      <a href="/guides/" data-nav="blog">Guides</a>
       <button type="button" class="navlink login-soon" id="loginBtn" title="Accounts arrive with the link page launch">Log in <span class="badge-soon" style="margin-left:4px">Soon</span></button>
     </nav>
   </div>
 </header>
 
 <main>
+<div id="sk-static"><h1>Free QR Code Generator</h1><p>Free QR codes for everything. Take payments, share links and print stands, with no signup. Pick from 18 QR types — UPI payment, WhatsApp chat, Google reviews, menus, Wi-Fi, contact cards and more — or make a printable UPI poster.</p></div>
 <!-- ============ HOME / TOOL VIEW ============ -->
 <div class="view active" id="view-home">
   <div class="wrap">
@@ -422,7 +436,7 @@ footer.site li a:hover{color:var(--primary)}
               <li>Print at 2.5 cm wide or larger, on plain paper, without stretching.</li>
             </ul>
           </div>
-          <div class="soft-prompt" id="smartPrompt">Want to change where this QR points later, without reprinting? That is a <strong>smart QR</strong> — it arrives with our paid plans. <a href="#" data-nav="pricing">See plans</a></div>
+          <div class="soft-prompt" id="smartPrompt">Want to change where this QR points later, without reprinting? That is a <strong>smart QR</strong> — it arrives with our paid plans. <a href="/pricing/" data-nav="pricing">See plans</a></div>
         </div>
       </div>
     </div>
@@ -435,12 +449,12 @@ footer.site li a:hover{color:var(--primary)}
         <div class="feature-card">
           <h3>UPI QR with printable poster <span class="badge-free">Free</span></h3>
           <p>Enter your UPI ID and name, pick a sticker, counter card, poster or table stand, and download a print-ready PNG at 300 DPI — in English plus nine regional languages.</p>
-          <a class="btn btn-green" href="#" data-nav="upi">Make a UPI QR poster</a>
+          <a class="btn btn-green" href="/upi-poster/" data-nav="upi">Make a UPI QR poster</a>
         </div>
         <div class="feature-card">
           <h3>One QR for all your links <span class="badge-soon">Paid — Pro</span></h3>
           <p>Pay, WhatsApp, location, menu and social links on one clean mobile page behind a single QR. This is our paid product (<span class="lp-price">Pro plan</span>): build and preview it free, and publishing the QR and poster for your customers is part of the plan. Payments are not connected yet, so plans can't be bought on this page today.</p>
-          <a class="btn btn-ghost" href="#" data-nav="linkpage">Preview the one-QR builder</a>
+          <a class="btn btn-ghost" href="/one-qr/" data-nav="linkpage">Preview the one-QR builder</a>
         </div>
       </div>
     </section>
@@ -485,7 +499,7 @@ footer.site li a:hover{color:var(--primary)}
     <section class="block">
       <h2>Simple pricing</h2>
       <p class="lede">Free is enough for most people — every QR type above stays free forever. Paid plans, coming soon, add editing a printed QR later, scan counts and print files.</p>
-      <a class="btn btn-ghost" href="#" data-nav="pricing">Compare Free, Pro and Business</a>
+      <a class="btn btn-ghost" href="/pricing/" data-nav="pricing">Compare Free, Pro and Business</a>
     </section>
   </div>
 </div>
@@ -594,8 +608,8 @@ footer.site li a:hover{color:var(--primary)}
             <button type="button" class="btn btn-soft" id="upiQrDownloadBtn">Download QR only</button>
             <button type="button" class="btn btn-soft" id="posterShareBtn">Share on WhatsApp</button>
           </div>
-          <div class="soft-prompt show" style="text-align:left">Want this poster without the small footer, plus a print PDF with crop marks? That is the <strong>Poster Pack — ₹99 one time</strong>, arriving with our paid plans. <a href="#" data-nav="pricing">See plans</a></div>
-          <div class="soft-prompt show" style="text-align:left">Paid upgrade: one QR for pay, WhatsApp, directions and menu is our <strong>one-QR page</strong>, part of the <span class="lp-price">Pro plan</span>. You can build and preview it free — publishing it for customers is paid, and payments are not connected yet. <a href="#" data-nav="linkpage">Preview the one-QR builder</a> · <a href="#" data-nav="pricing">See plans</a></div>
+          <div class="soft-prompt show" style="text-align:left">Want this poster without the small footer, plus a print PDF with crop marks? That is the <strong>Poster Pack — ₹99 one time</strong>, arriving with our paid plans. <a href="/pricing/" data-nav="pricing">See plans</a></div>
+          <div class="soft-prompt show" style="text-align:left">Paid upgrade: one QR for pay, WhatsApp, directions and menu is our <strong>one-QR page</strong>, part of the <span class="lp-price">Pro plan</span>. You can build and preview it free — publishing it for customers is paid, and payments are not connected yet. <a href="/one-qr/" data-nav="linkpage">Preview the one-QR builder</a> · <a href="/pricing/" data-nav="pricing">See plans</a></div>
         </div>
         <section class="block faq">
           <h2 style="font-size:1.2rem">UPI QR questions</h2>
@@ -623,7 +637,7 @@ footer.site li a:hover{color:var(--primary)}
         <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Payments are not connected yet</span>
       </div>
       <div class="lp-how" style="margin-top:16px">
-        <p><strong>Preview of a paid product:</strong> fill the builder in, watch the phone preview, and open the finished buttons page — all free. <strong>Downloading the QR or poster to use with your customers is part of the paid <span class="lp-price">Pro plan</span></strong>, so those downloads stay locked in this preview. Payment is not connected on this page yet — there is no checkout, and nothing to pay today. <a href="#" data-nav="pricing">See pricing</a></p>
+        <p><strong>Preview of a paid product:</strong> fill the builder in, watch the phone preview, and open the finished buttons page — all free. <strong>Downloading the QR or poster to use with your customers is part of the paid <span class="lp-price">Pro plan</span></strong>, so those downloads stay locked in this preview. Payment is not connected on this page yet — there is no checkout, and nothing to pay today. <a href="/pricing/" data-nav="pricing">See pricing</a></p>
       </div>
     </div>
     <div class="tool-shell">
@@ -671,7 +685,7 @@ footer.site li a:hover{color:var(--primary)}
 
         <div class="lp-how">
           <p><strong>How this QR works — honestly:</strong> there is no account and no hosted page behind it. Your whole page is packed inside the QR code itself as a self-contained page, so scanning opens it directly — no server, nothing to expire, and it keeps working even if this site is offline.</p>
-          <p><strong>Publishing is paid:</strong> using this QR and poster with your customers is part of the paid <span class="lp-price">Pro plan</span>. This preview never asks for payment — checkout is not connected yet — and the downloads below stay locked until paid plans launch. Also note: because the page lives inside the QR, a published page <strong>cannot be edited after printing</strong>; changed your number or menu link, and you reprint. Hosted pages you can edit later, with accounts and scan counts, arrive with the full paid launch — <a href="#" data-nav="pricing">see pricing</a>.</p>
+          <p><strong>Publishing is paid:</strong> using this QR and poster with your customers is part of the paid <span class="lp-price">Pro plan</span>. This preview never asks for payment — checkout is not connected yet — and the downloads below stay locked until paid plans launch. Also note: because the page lives inside the QR, a published page <strong>cannot be edited after printing</strong>; changed your number or menu link, and you reprint. Hosted pages you can edit later, with accounts and scan counts, arrive with the full paid launch — <a href="/pricing/" data-nav="pricing">see pricing</a>.</p>
           <p><strong>Keep it short:</strong> a QR can only hold so much. Long menu or website links make the code dense. If your page is too long, we keep Pay, WhatsApp, Directions and Menu and note below what was left out.</p>
         </div>
 
@@ -776,7 +790,7 @@ footer.site li a:hover{color:var(--primary)}
           <li class="no">Scan analytics</li>
           <li class="no">SVG &amp; print PDF downloads</li>
         </ul>
-        <div class="btn-row"><a class="btn btn-primary" href="#" data-nav="home">Start free</a></div>
+        <div class="btn-row"><a class="btn btn-primary" href="/" data-nav="home">Start free</a></div>
       </div>
       <div class="price-card featured">
         <h3>Pro <span class="badge-soon">Coming soon</span></h3>
@@ -852,7 +866,7 @@ footer.site li a:hover{color:var(--primary)}
   <div class="wrap">
     <div class="hero"><h1 id="legalTitle">Page</h1></div>
     <div class="legal-body" id="legalBody"></div>
-    <p style="margin-top:20px"><a href="#" data-nav="home">← Back to the QR maker</a></p>
+    <p style="margin-top:20px"><a href="/" data-nav="home">← Back to the QR maker</a></p>
   </div>
 </div>
 </main>
@@ -1019,7 +1033,7 @@ function renderChips(){
     var h = document.createElement('h3'); h.textContent = g.name + (g.id==="F" ? " — paid product, free preview" : ""); div.appendChild(h);
     var chips = document.createElement('div'); chips.className="chips";
     cats.forEach(function(c){
-      var b = document.createElement('button'); b.type="button"; b.className="chip"+(c.id===state.cat?" active":""); b.textContent=c.label; b.setAttribute('data-cat', c.id);
+      var b = document.createElement('a'); b.href = c.linkpage ? "/one-qr/" : "/qr/"+c.id+"/"; b.className="chip"+(c.id===state.cat?" active":""); b.textContent=c.label; b.setAttribute('data-cat', c.id);
       b.addEventListener('click', function(){ selectCategory(c.id, true); });
       chips.appendChild(b);
     });
@@ -1298,7 +1312,7 @@ function renderRelated(cat){
   var rel = CATEGORIES.filter(function(c){ return c.id!==cat.id && !c.linkpage; });
   rel.sort(function(a,b){ return (b.group===cat.group) - (a.group===cat.group); });
   rel = rel.slice(0,6);
-  $('relatedList').innerHTML = rel.map(function(c){ return '<a href="#" data-rel="'+c.id+'">'+c.label+'</a>'; }).join("");
+  $('relatedList').innerHTML = rel.map(function(c){ return '<a href="/qr/'+c.id+'/" data-rel="'+c.id+'">'+c.label+'</a>'; }).join("");
   $('relatedList').querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); selectCategory(a.getAttribute('data-rel'), true); window.scrollTo({top:0,behavior:"smooth"}); }); });
 }
 function renderAbout(cat){
@@ -1532,7 +1546,7 @@ function buildStandaloneHtml(d, btns, opts){
   if(d.tagline && !opts.noTagline) h += '<p>'+escHtmlLp(d.tagline)+'</p>';
   btns.forEach(function(b){ h += '<a'+(b.cls?' class="'+b.cls+'"':'')+' href="'+escHtmlLp(b.href)+'">'+escHtmlLp(b.label)+'</a>'; });
   if(d.hours && !opts.noHours) h += '<small>'+escHtmlLp(d.hours)+'</small>';
-  h += '<small>Made with '+escHtmlLp(SITE_CONFIG.siteName)+'</small></body></html>';
+  h += '<small>Made with '+escHtmlLp(SITE_CONFIG.siteName)+'</small></body></body></html>';
   return h;
 }
 function utf8ToBase64(str){ return btoa(unescape(encodeURIComponent(str))); }
@@ -1763,7 +1777,7 @@ function showLegal(key){
     var h = document.createElement('h4'); h.textContent = col.h; div.appendChild(h);
     var ul = document.createElement('ul');
     col.links.forEach(function(l){
-      var li = document.createElement('li'); var a = document.createElement('a'); a.href="#"; a.textContent=l.t;
+      var li = document.createElement('li'); var a = document.createElement('a'); var _np={home:"/",upi:"/upi-poster/",linkpage:"/one-qr/",pricing:"/pricing/",blog:"/guides/"}; a.href = l.cat ? "/qr/"+l.cat+"/" : (l.nav ? (_np[l.nav]||"/") : "/"+l.legal+"/"); a.textContent=l.t;
       a.addEventListener('click', function(e){ e.preventDefault();
         if(l.cat){ showView('home'); selectCategory(l.cat, false); window.scrollTo({top:0,behavior:"smooth"}); }
         else if(l.nav){ showView(l.nav); }
@@ -2195,7 +2209,7 @@ var ARTICLES = [
    + "<p>None of this is a reason to fear QR codes, which move an enormous amount of India’s everyday money safely every day. The scams work at the edges — a sticker here, a rushed moment there — and they depend on the victim skipping the very screens designed to protect them. Ten seconds of looking, reading and questioning closes nearly all of that gap. Scan freely; just let your eyes arrive a moment before your PIN does.</p>" }
 ];
 function blogCardHtml(a){
-  return '<button type="button" class="blog-card" data-article="'+a.id+'"><span class="tag'+(a.green?" green":"")+'">'+a.tag+'</span><h3>'+a.title+'</h3><p>'+a.excerpt+'</p><span class="read-link">Read guide · '+a.mins+' min read →</span></button>';
+  return '<a class="blog-card" href="/guides/'+a.id+'/" data-article="'+a.id+'"><span class="tag'+(a.green?" green":"")+'">'+a.tag+'</span><h3>'+a.title+'</h3><p>'+a.excerpt+'</p><span class="read-link">Read guide · '+a.mins+' min read →</span></a>';
 }
 function renderBlog(){
   $('blogGrid').innerHTML = ARTICLES.map(blogCardHtml).join("");
@@ -2216,7 +2230,7 @@ function openArticle(id){
   $('artMeta').textContent = a.mins + " min read · " + SITE_CONFIG.siteName + " knowledge base";
   $('artBody').innerHTML = a.body;
   var cta = $('artCta'); cta.innerHTML = "";
-  var b = document.createElement('button'); b.type = "button"; b.className = "btn btn-primary"; b.textContent = a.cta.label;
+  var b = document.createElement('a'); var _cp={home:"/",upi:"/upi-poster/",linkpage:"/one-qr/",pricing:"/pricing/",blog:"/guides/"}; b.href = _cp[a.cta.nav]||"/"; b.className = "btn btn-primary"; b.textContent = a.cta.label;
   b.addEventListener('click', function(){ showView(a.cta.nav); });
   cta.appendChild(b);
   window.scrollTo({ top:0, behavior:"smooth" });
@@ -2256,5 +2270,160 @@ renderBlog();
   }
 })();
 </script>
+<script type="application/json" id="sk-routes">[]</script>
+<script>
+/* ================= PER-PAGE ROUTING (separate published pages) =================
+   Published copies carry <meta name="sk-route"> (which page this copy is) and
+   <meta name="sk-site" content="live"> (follow real links). In the Muse preview
+   neither meta is present: links are intercepted and views switch in-page. */
+var SK_LIVE = !!document.querySelector('meta[name="sk-site"][content="live"]');
+var NAV_PATHS = { home:"/", upi:"/upi-poster/", linkpage:"/one-qr/", pricing:"/pricing/", blog:"/guides/" };
+function routeToPath(route){
+  if(!route || route==="home") return "/";
+  if(route.indexOf("qr/")===0) return "/qr/"+route.slice(3)+"/";
+  if(route==="guides") return "/guides/";
+  if(route.indexOf("guides/")===0) return "/guides/"+route.slice(7)+"/";
+  if(route==="linkpage") return "/one-qr/";
+  if(route==="upi-poster") return "/upi-poster/";
+  if(route==="pricing") return "/pricing/";
+  return "/"+route+"/";
+}
+function pathToRoute(path){
+  path = String(path||"/").split(/[?#]/)[0];
+  if(path==="/"||path==="") return "home";
+  var m = path.match(/^\/qr\/([a-z0-9-]+)\/?$/); if(m) return "qr/"+m[1];
+  if(/^\/guides\/?$/.test(path)) return "guides";
+  m = path.match(/^\/guides\/([a-z0-9-]+)\/?$/); if(m) return "guides/"+m[1];
+  if(/^\/one-qr\/?$/.test(path)) return "linkpage";
+  if(/^\/upi-poster\/?$/.test(path)) return "upi-poster";
+  if(/^\/pricing\/?$/.test(path)) return "pricing";
+  m = path.match(/^\/([a-z-]+)\/?$/); if(m && typeof LEGAL!=="undefined" && LEGAL[m[1]]) return m[1];
+  return null;
+}
+/* ---- Unique intro + FAQs per tool (no invented statistics) ---- */
+var TOOL_EXTRA = {
+"upi":{intro:"A UPI payment QR carries your UPI ID and the name customers should see, so any UPI app can pay you directly. Leave the amount blank for a general counter, or fix it for a set price.",faqs:[["Which UPI apps can scan this code?","Any UPI app can scan it, because the code holds a standard upi://pay link with your UPI ID, name and currency. Always check the payee name in the app before confirming a payment."],["Should I fix an amount in my UPI QR?","Only for fixed-price items. For a general shop counter, leave the amount blank so one printed code serves every bill and each customer types what they owe."],["Does the money pass through this website?","No. The payment moves directly between the customer's app and your bank. This tool only creates the QR image in your browser."]]},
+"payment-link":{intro:"A payment link QR turns a checkout link from your payment provider into a code customers can scan instead of typing or tapping through messages. It suits invoices, order forms and social posts where payment happens away from a counter.",faqs:[["Which payment links work here?","Any normal web payment link works — for example links from Razorpay, Paytm or Stripe. Paste the full link; the QR simply opens it."],["Can I use one code for different amounts?","That depends on your provider's link. A reusable payment page link can accept varying amounts; a link created for one fixed invoice cannot. Check the link's own settings."],["Does this code expire?","The QR itself never expires. It stays valid as long as the payment link behind it stays active with your provider."]]},
+"whatsapp":{intro:"A WhatsApp chat QR opens a conversation with your number, with an optional message already written. Customers never have to save your number or type it correctly, which makes it ideal for counters, packaging and delivery notes.",faqs:[["Do customers need my number saved?","No. Scanning opens a chat with you in WhatsApp whether or not your number is in their contacts."],["What should the pre-filled message say?","Write it in the customer's voice and ask for the first thing you need, such as an order or a booking. Different wording on packaging and on your counter also tells you which placement started the chat."],["Does it work with WhatsApp Business?","Yes. The same wa.me link format opens a chat with a personal or a Business number."]]},
+"phone":{intro:"A phone call QR starts a call to your number when scanned, removing typing errors for customers, patients and guests. It works well on visiting cards, service stickers and equipment labels.",faqs:[["What number format should I use?","Enter the country code and number separately, exactly as they would be dialled internationally. The code stores a standard tel: link."],["Will every phone start the call immediately?","Most phones show the number and ask the person to tap to call. That confirmation step is normal and protects against accidental calls."],["Is a phone QR right for a public wall?","Only if you are happy for anyone who passes to call the number. For a personal number, a business line is usually the better choice for public places."]]},
+"vcard":{intro:"A contact card QR saves your name, phone, email, company and role straight into the phone's address book. It is the natural code for a visiting card, an email signature or a name badge.",faqs:[["What details should I include?","Name, mobile number and email cover most needs. Add company, title, website and address only where they help; every extra line makes the pattern denser, so print it a little larger."],["Does it work on both Android and iPhone?","Yes. Both recognise the standard vCard format stored in the code and offer to save the contact."],["Can I update my details later?","A printed vCard QR cannot be edited. If your details change often, point people to a stable profile page instead, or reprint the cards."]]},
+"email":{intro:"An email QR opens the visitor's mail app with your address, subject and message already filled in. It suits feedback posters, support points and printed forms where writing the first email is the hard part.",faqs:[["What does scanning actually do?","It opens a pre-written email in the person's mail app. Nothing is sent until they press send, so they can edit the message first."],["What subject line works best?","A short, specific one that tells you where the code was seen, such as the branch or the product. It helps you sort enquiries when they arrive."],["What if the phone has no mail app set up?","The code cannot send anything in that case. Pair it with the address written in plain text so people can still reach you."]]},
+"google-review":{intro:"A Google review QR opens your business's review form directly, so a happy customer can leave a rating in seconds at the moment of goodwill. You will need your Google Place ID, which starts with ChIJ.",faqs:[["Where do I find my Place ID?","Use Google's Place ID finder and search for your business. The ID starts with ChIJ. Our UPI and review guides explain the full process, including claiming your Business Profile first."],["Can I offer a discount for a review?","No. Google does not allow incentives for reviews, and asking only happy customers (review gating) is also against its policies. Ask everyone the same plain way."],["Where should I place the review QR?","Where the good experience ends: the billing counter, the table, or the delivery box. Test it once to confirm it opens your shop's form, not a namesake's."]]},
+"menu":{intro:"A menu QR links straight to your menu page or online PDF, so customers read the current menu on their own phones. Keep the link's address stable and the printed codes survive every price change.",faqs:[["What should the menu link open?","A fast mobile web page is best, then a clean phone-friendly PDF. A photograph of a printed menu is the worst option, because customers must pinch and zoom to read it."],["What happens when I update my menu?","If the new menu lives at the same link address, nothing changes — the printed QR keeps working. If the address changes, the table cards must be reprinted."],["Should I still keep paper menus?","Yes, a few. Dead batteries, old phones and weak signal are real, and the QR should be a convenience, not a gate."]]},
+"maps":{intro:"A location QR opens your address or shop in Google Maps with directions ready. It removes the most common wayfinding failure: a correctly remembered name for the wrong branch or street.",faqs:[["What should I type in the place field?","Your shop name plus area and city works well, or paste a full Maps link if you already have one. Test the code to confirm the pin lands on your door."],["Does it give directions or just show the place?","It opens the place in Maps, from where the visitor taps Directions. Their app then routes from their current location."],["We have two branches. One code or two?","Two. Make one code per branch, labelled clearly, so nobody is routed across town to the wrong counter."]]},
+"url":{intro:"A website QR turns any link into a scannable code — a product page, a booking form, a Telegram or Spotify page, a portfolio, or anything else with a web address. It is the general-purpose code every other type specialises.",faqs:[["What links can I use?","Any normal web link. If you leave out https:// we add it for you. Shorter links make simpler, easier-scanning codes."],["Can I change the link after printing?","No. A static QR holds the link itself. If the page moves, redirect the old address where you can, or reprint the code."],["How do I know the code works?","Scan the preview with your own phone before printing and follow it to the exact page you expect."]]},
+"app":{intro:"An app download QR sends people straight to your app's store page instead of asking them to search the store and pick the right result. This free version opens your Play Store link.",faqs:[["Which link should I paste?","Your app's full Play Store link. An optional App Store link can be kept with it for the future smart version, which will detect iPhone versus Android automatically."],["Why not just print the app name?","Store search returns look-alike apps and typos. A direct link lands on exactly your listing, with the install button ready."],["Does the code expire?","No. It works as long as your store listing stays live at the same address."]]},
+"instagram":{intro:"An Instagram profile QR takes a customer standing in your shop straight to your profile, where following is one tap. It earns its keep on packaging, counters and market stalls, where there is no shop to return to.",faqs:[["Do I need to include the @ symbol?","No. Just type your username; the code builds the full instagram.com link for you."],["What line should go under the code?","Promise something for the follower, such as new stock or daily specials, and keep that promise. A bare 'follow us' earns far fewer scans."],["What if I change my username?","Change it before printing if you can. Printed codes point at the name they were made with, so a later change means reprinting."]]},
+"facebook":{intro:"A Facebook page QR opens your page directly, sparing customers a search through similarly named pages. It suits shops and services whose community, events and updates live on Facebook.",faqs:[["Should I paste the page name or the full link?","Either works. A full facebook.com link is safest if your page name is unusual or recently changed."],["Does it open the app or the browser?","The Facebook app if it is installed, otherwise the browser. Both land on your page with the follow and message options visible."],["Can I use it for a personal profile?","You can, but a Page is the better destination for a business: it is public, followable and does not ask strangers for a friend request."]]},
+"youtube":{intro:"A YouTube QR opens your channel or a specific video, turning a poster, packet or visiting card into a viewing. It works best when it promises one clear thing to watch.",faqs:[["Should the code open my channel or a video?","Open a video when one strong video sells you — a demo, a tour, a recipe. Open the channel when you publish regularly and want subscribers."],["Where do YouTube codes work best?","On packaging for products that need explaining, at exhibition stalls, and on printed material for classes and tutorials."],["How do I check it lands correctly?","Scan the printed proof signed out of your own account, the way a stranger's phone will see it."]]},
+"linkedin":{intro:"A LinkedIn profile QR opens your profile for saving and connecting after a meeting, without spelling a long profile address. It belongs on visiting cards, conference badges and presentation slides.",faqs:[["What should I paste?","Your full profile link, or just the name part after /in/. The code rebuilds the standard linkedin.com/in/ address."],["Profile or company page?","This tool builds a personal profile code, which suits networking. For a company page, use the Website / any link type with the page's full address."],["Will people need the LinkedIn app?","No. The link opens in the app if present and in the browser otherwise; signing in is only needed to connect or message."]]},
+"whatsapp-group":{intro:"A WhatsApp group or channel QR opens your invite link, so people can join from a poster, a class notice or a community board without you forwarding the link to each person.",faqs:[["Where do I get the invite link?","Inside WhatsApp, open the group or channel's info and use its invite link option. Paste that full link here."],["What happens if I reset the invite link?","Resetting invalidates the old link, and printed codes made from it stop working. Reset only when you are ready to reprint."],["Who can join from this code?","Anyone who can see the code can open the invite, subject to the group's own settings. Place it where your intended audience is."]]},
+"wifi":{intro:"A Wi-Fi QR lets guests join your network by scanning, with no spelling out of passwords. The details live only inside the printed pattern, so place it where guests sit — and treat it like the password itself.",faqs:[["Is my password uploaded anywhere?","No. The code is built in your browser and the password exists only inside the printed pattern. Anyone who can scan it has the password, so do not face it to the street."],["What is the best setup for a shop?","Use your router's separate guest network for the QR. Guests get internet while your billing devices stay on your main network, and changing the guest password means reprinting one card."],["Which security type should I pick?","WPA covers most home and shop routers. Choose None only for a genuinely open network with no password."]]},
+"calendar":{intro:"A calendar event QR adds your event — title, times, place and notes — to the guest's phone calendar in one scan. It suits invitations, class schedules, appointments and community notices.",faqs:[["What does scanning do?","The phone recognises the standard calendar format and offers to save the event with its start, end, location and description."],["What if the event details change?","Saved copies on guests' phones cannot be updated by a printed code. Double-check times before printing, and for changeable events link to a page instead."],["Should I include the full address as the location?","Yes, if guests must travel to it. A full location lets the calendar offer directions on the day."]]}
+};
+function toolDesc(cat){
+  var ex = TOOL_EXTRA[cat.id];
+  var d = ex ? ex.intro : cat.hint;
+  return d.length>155 ? d.slice(0,152).trim()+"..." : d;
+}
+/* Unique about + FAQ rendering for tool pages */
+var _origRenderFaq = renderFaq, _origRenderAbout = renderAbout;
+renderFaq = function(cat){
+  var ex = TOOL_EXTRA[cat.id];
+  if(!ex){ _origRenderFaq(cat); return; }
+  $('faqList').innerHTML = ex.faqs.map(function(f){ return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"; }).join("");
+};
+renderAbout = function(cat){
+  var ex = TOOL_EXTRA[cat.id];
+  if(!ex){ _origRenderAbout(cat); return; }
+  $('aboutToolTitle').textContent = "About the " + cat.label.toLowerCase() + " QR code";
+  $('aboutTool').innerHTML = "<p>"+ex.intro+"</p><p>"+cat.hint+" This generator builds the code on your own device: nothing you type is uploaded, and the downloaded PNG is a static QR — it carries its destination inside its own pattern, never expires, and never depends on this website staying online.</p><p>Before printing in quantity, print one copy and scan it with two different phones, following it all the way to the destination. Keep the code dark on a light, plain background, keep its white border intact, and print it at least 2.5 cm wide for close-up scanning — bigger when people scan from further away.</p>";
+};
+/* ---- Titles & descriptions per page ---- */
+function setPageMeta(title, desc){
+  document.title = title;
+  var m = document.querySelector('meta[name="description"]');
+  if(m && desc) m.setAttribute('content', desc);
+}
+function metaForRoute(route){
+  if(!route || route==="home") return { title:"ScanKnot — Free QR Code Generator & UPI QR Poster Maker", desc:"Free QR code generator for links, WhatsApp, UPI payments, Wi-Fi, contact cards and more. No signup. Plus printable UPI QR posters for shops." };
+  if(route.indexOf("qr/")===0){ var cat = catById(route.slice(3)); return { title:cat.h1+" — Free, No Signup | ScanKnot", desc:toolDesc(cat) }; }
+  if(route==="guides") return { title:"QR Guides & Knowledge Base | ScanKnot", desc:"Practical guides on making QR codes that scan first time, printing them at the right size, UPI payments, menus, reviews and staying safe." };
+  if(route.indexOf("guides/")===0){ var id=route.slice(7), a=null; ARTICLES.forEach(function(x){ if(x.id===id) a=x; }); if(a) return { title:a.title+" | ScanKnot", desc:(a.excerpt.length>155? a.excerpt.slice(0,152).trim()+"..." : a.excerpt) }; }
+  if(route==="linkpage") return { title:"One QR for All Your Links — Paid Product Preview | ScanKnot", desc:"One QR opening one page with Pay, WhatsApp, directions, menu and review buttons. Build and preview the one-QR page free; publishing is part of the Pro plan." };
+  if(route==="upi-poster") return { title:"UPI QR Code Generator with Printable Poster | ScanKnot", desc:"Make a UPI payment QR with your name on it and download a print-ready 300 DPI poster — sticker, counter card, A4 poster or table stand, in 10 languages." };
+  if(route==="pricing") return { title:"Pricing — Free Forever, Paid When You Need More | ScanKnot", desc:"Every basic QR is free and never expires. Paid plans add editable smart QRs, the one-QR link page, scan analytics and print files. Coming soon — no checkout yet." };
+  if(typeof LEGAL!=="undefined" && LEGAL[route]) return { title:LEGAL[route].title+" | ScanKnot", desc:(LEGAL[route].body.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,152)+"...") };
+  return { title:"ScanKnot — Free QR Code Generator", desc:"Free QR codes for links, WhatsApp, UPI payments, Wi-Fi and more. No signup." };
+}
+function applyMeta(route){ var mm = metaForRoute(route); setPageMeta(mm.title, mm.desc); }
+/* ---- Navigation by route ---- */
+function navigateRoute(route){
+  if(!route) route = "home";
+  if(route.indexOf("qr/")===0){ var id = route.slice(3); showView('home'); selectCategory(catExists(id)?id:"url", false); }
+  else if(route==="guides"){ showView('blog'); }
+  else if(route.indexOf("guides/")===0){ openArticle(route.slice(7)); }
+  else if(route==="linkpage"){ showView('linkpage'); }
+  else if(route==="upi-poster"){ showView('upi'); }
+  else if(route==="pricing"){ showView('pricing'); }
+  else if(typeof LEGAL!=="undefined" && LEGAL[route]){ showLegal(route); }
+  else { showView('home'); route = "home"; }
+  applyMeta(route);
+  var ss = document.getElementById('sk-static'); if(ss) ss.style.display = "none";
+}
+/* Wrap view functions so in-page navigation also refreshes the head */
+var _showView = showView;
+showView = function(name){ _showView(name); applyMeta(name==="home" ? (state && state.cat && state.cat!=="url" ? "qr/"+state.cat : "home") : name==="upi" ? "upi-poster" : name==="blog" ? "guides" : name); };
+var _selectCategory = selectCategory;
+selectCategory = function(id, scroll){ _selectCategory(id, scroll); applyMeta("qr/"+state.cat); };
+var _openArticle = openArticle;
+openArticle = function(id){ _openArticle(id); applyMeta("guides/"+id); };
+var _showLegal = showLegal;
+showLegal = function(key){ _showLegal(key); applyMeta(key); };
+/* Real-link wiring: point every data-nav element at its real path */
+document.querySelectorAll('[data-nav]').forEach(function(el){ var v = el.getAttribute('data-nav'); if(NAV_PATHS[v] && el.tagName==="A") el.setAttribute('href', NAV_PATHS[v]); });
+/* In the preview (no sk-site=live), intercept root-absolute links and switch views in-page */
+document.addEventListener('click', function(e){
+  if(SK_LIVE) return;
+  var a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
+  if(!a) return;
+  var route = pathToRoute(a.getAttribute('href'));
+  if(route===null) return;
+  e.preventDefault();
+  navigateRoute(route);
+}, false);
+/* ---- Route manifest: generated from the same data the app renders ---- */
+(function buildManifest(){
+  var pages = [];
+  function toolHtml(cat){
+    var ex = TOOL_EXTRA[cat.id];
+    var h = "<h1>"+cat.h1+"</h1><p>"+(ex?ex.intro:cat.hint)+"</p>";
+    h += "<h2>How to make a "+cat.label.toLowerCase()+" QR code</h2><ol><li>Fill in the details: "+cat.hint+"</li><li>Style it and check the scan badge under the preview.</li><li>Download the PNG and test-scan the printed copy before printing in bulk.</li></ol>";
+    if(ex) h += "<h2>Questions, answered</h2>" + ex.faqs.map(function(f){ return "<h3>"+f[0]+"</h3><p>"+f[1]+"</p>"; }).join("");
+    return h;
+  }
+  var home = metaForRoute("home");
+  pages.push({ route:"home", path:"/", title:home.title, description:home.desc, html:"<h1>Free QR Code Generator</h1><p>"+SITE_CONFIG.tagline+" Pick from 18 QR types — UPI payment, WhatsApp chat, Google reviews, menus, Wi-Fi, contact cards and more — or make a printable UPI poster.</p>" });
+  CATEGORIES.forEach(function(cat){ if(cat.linkpage) return; var mm = metaForRoute("qr/"+cat.id); pages.push({ route:"qr/"+cat.id, path:routeToPath("qr/"+cat.id), title:mm.title, description:mm.desc, html:toolHtml(cat) }); });
+  var up = metaForRoute("upi-poster"); pages.push({ route:"upi-poster", path:"/upi-poster/", title:up.title, description:up.desc, html:"<h1>UPI QR Code Generator — with printable poster</h1><p>Make a payment QR with your name on it, then print it as a sticker, counter card, poster or table stand for your shop. Downloads export at 300 DPI at the exact paper size, with the heading in English or nine regional languages. Scan your own poster once and check the payee name before putting it out.</p>" });
+  var lp = metaForRoute("linkpage"); pages.push({ route:"linkpage", path:"/one-qr/", title:lp.title, description:lp.desc, html:"<h1>One QR for All Your Links</h1><p>One QR, one clean mobile page: Pay with UPI, WhatsApp, directions, menu, reviews and more. This is the paid product — the builder is a free preview, publishing is part of the Pro plan, and payments are not connected yet.</p>" });
+  var pr = metaForRoute("pricing"); pages.push({ route:"pricing", path:"/pricing/", title:pr.title, description:pr.desc, html:"<h1>Pricing — free forever, paid when you need more</h1><p>Every basic QR is free and never expires. Pro (₹149/month) and Business (₹499/month) plans are coming soon and add editable smart QRs, the one-QR link page, scan analytics and print files. There is no checkout yet.</p>" });
+  var gd = metaForRoute("guides"); pages.push({ route:"guides", path:"/guides/", title:gd.title, description:gd.desc, html:"<h1>QR guides &amp; knowledge base</h1><p>Practical reading for shop owners and anyone printing a QR code.</p><ul>"+ARTICLES.map(function(a){ return "<li><a href=\"/guides/"+a.id+"/\">"+a.title+"</a> — "+a.excerpt+"</li>"; }).join("")+"</ul>" });
+  ARTICLES.forEach(function(a){ var mm = metaForRoute("guides/"+a.id); pages.push({ route:"guides/"+a.id, path:routeToPath("guides/"+a.id), title:mm.title, description:mm.desc, html:"<h1>"+a.title+"</h1>"+a.body }); });
+  Object.keys(LEGAL).forEach(function(k){ var mm = metaForRoute(k); pages.push({ route:k, path:routeToPath(k), title:mm.title, description:mm.desc, html:"<h1>"+LEGAL[k].title+"</h1>"+LEGAL[k].body }); });
+  var el = document.getElementById('sk-routes');
+  if(el) el.textContent = JSON.stringify(pages);
+})();
+/* ---- Open the page this copy represents (sk-route meta), else home as today ---- */
+(function initRoute(){
+  renderForm();
+  var m = document.querySelector('meta[name="sk-route"]');
+  var route = m ? (m.getAttribute('content')||"").trim() : "";
+  if(route) navigateRoute(route);
+  else { var ss = document.getElementById('sk-static'); if(ss) ss.style.display = "none"; applyMeta(state && state.cat && state.cat!=="url" ? "qr/"+state.cat : "home"); }
+})();
+</script>
+</body>
 </body>
 </html>
+{% endraw %}
