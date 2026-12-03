@@ -298,6 +298,24 @@ a.blog-card{text-decoration:none}
   .rv{opacity:1;transform:none}
   .scanline{display:none}
 }
+/* Account panel on the one-QR page */
+.acct-box{background:var(--primary-soft);border-radius:var(--radius);padding:18px 20px;margin-top:18px}
+.acct-note{color:var(--ink-soft);font-size:.88rem;margin:8px 0 0}
+.acct-msg{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem;margin-top:12px}
+.save-errors{background:#FEF2F2;border:1px solid #FECACA;border-radius:8px;padding:10px 12px;margin-top:12px}
+.save-errors p{margin:0 0 4px;color:#B91C1C;font-size:.9rem}
+.save-errors p:last-child{margin-bottom:0}
+.published-box{background:var(--accent-soft);border-radius:10px;padding:14px 16px;margin-top:14px}
+.published-box a{font-weight:700;word-break:break-all}
+/* Hosted public page (route p): standalone, no site chrome */
+.hosted-wrap{max-width:430px;margin:0 auto;padding:30px 16px 44px;text-align:center}
+.hosted-name{font-size:1.65rem;margin:4px 0;line-height:1.2}
+.hosted-tag{color:var(--ink-soft);margin:0 0 18px}
+.hosted-btn{display:block;text-align:center;background:var(--primary);color:#fff;border-radius:10px;padding:14px;margin-bottom:10px;font-weight:600;text-decoration:none;min-height:48px}
+.hosted-btn.green{background:var(--accent)}
+.hosted-btn.light{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line)}
+.hosted-foot{color:var(--ink-faint);font-size:.82rem;margin-top:22px}
+body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .sticky-bar{display:none !important}
 </style>
 <meta name="google-adsense-account" content="ca-pub-4808765396246591">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4808765396246591" crossorigin="anonymous"></script>
@@ -315,7 +333,7 @@ a.blog-card{text-decoration:none}
       <a href="/one-qr/" data-nav="linkpage">Link Page</a>
       <a href="/pricing/" data-nav="pricing">Pricing</a>
       <a href="/guides/" data-nav="blog">Guides</a>
-      <button type="button" class="navlink login-soon" id="loginBtn" title="Accounts arrive with the link page launch">Log in <span class="badge-soon" style="margin-left:4px">Soon</span></button>
+      <button type="button" class="navlink" id="loginBtn" title="Sign in to build your one-QR page">Log in</button>
     </nav>
   </div>
 </header>
@@ -646,7 +664,38 @@ a.blog-card{text-decoration:none}
         <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Payments are not connected yet</span>
       </div>
       <div class="lp-how" style="margin-top:16px">
-        <p><strong>Preview of a paid product:</strong> fill the builder in, watch the phone preview, and open the finished buttons page, all free. <strong>Downloading the QR or poster to use with your customers is part of the paid <span class="lp-price">Pro plan</span></strong>, so those downloads stay locked in this preview. Payment is not connected on this page yet, there is no checkout, and nothing to pay today. <a href="/pricing/" data-nav="pricing">See pricing</a></p>
+        <p><strong>Preview of a paid product:</strong> fill the builder in, watch the phone preview, and open the finished buttons page, all free. <strong>Downloading the QR or poster to use with your customers is part of the paid <span class="lp-price">Pro plan</span></strong>, so those downloads unlock when your page is published (test accounts can publish now, from the account panel below). Payment is not connected on this page yet, there is no checkout, and nothing to pay today. <a href="/pricing/" data-nav="pricing">See pricing</a></p>
+      </div>
+    </div>
+    <div class="acct-box" id="lpAccountPanel">
+      <h2 style="margin:0 0 6px;font-size:1.1rem">Your hosted page: test phase</h2>
+      <p style="margin:0 0 10px">Sign in with Google to save your page and publish it at a short ScanKnot link. Your printed QR then points to that link, so you can edit the page later without reprinting. Publishing is open to invited test accounts while paid plans are prepared. There is no checkout and nothing to pay today.</p>
+      <div id="lpAuthSignedOut">
+        <button type="button" class="btn btn-primary" id="lpSignInBtn">Sign in with Google</button>
+        <p class="acct-note">Until you sign in, the free preview below works exactly as before.</p>
+      </div>
+      <div id="lpAuthSignedIn" style="display:none">
+        <p style="margin:0 0 10px">Signed in as <strong id="lpAuthEmail"></strong></p>
+        <button type="button" class="btn btn-soft" id="lpSignOutBtn">Sign out</button>
+      </div>
+      <p id="lpAuthMsg" class="acct-msg" style="display:none" role="status"></p>
+      <div id="lpComingSoon" style="display:none">
+        <p class="acct-msg" style="display:block">Paid plan coming soon. Your account can use the free preview below, and publishing opens when paid plans launch.</p>
+      </div>
+      <div id="lpTesterBox" style="display:none">
+        <div class="btn-row">
+          <button type="button" class="btn btn-green" id="lpSaveBtn">Save and publish my page</button>
+        </div>
+        <div id="lpSaveErrors" class="save-errors" style="display:none"></div>
+        <p id="lpSaveStatus" class="acct-note" style="margin-top:8px"></p>
+      </div>
+      <div id="lpPublishedBox" class="published-box" style="display:none">
+        <p style="margin:0 0 6px"><strong>Your page is live:</strong></p>
+        <p style="margin:0 0 10px"><a id="lpShortLink" href="https://scanknot.com/p/" target="_blank" rel="noopener">https://scanknot.com/p/</a></p>
+        <div class="btn-row" style="margin-top:0">
+          <button type="button" class="btn btn-primary" id="lpCopyLinkBtn">Copy link</button>
+        </div>
+        <p class="acct-note" style="margin-top:8px">The QR and poster below now use this short link instead of packing the whole page inside the code. Download them from the preview panel on the right.</p>
       </div>
     </div>
     <div class="tool-shell">
@@ -693,8 +742,8 @@ a.blog-card{text-decoration:none}
         </form>
 
         <div class="lp-how">
-          <p><strong>How this QR works, honestly:</strong> there is no account and no hosted page behind it. Your whole page is packed inside the QR code itself as a self-contained page, so scanning opens it directly, no server, nothing to expire, and it keeps working even if this site is offline.</p>
-          <p><strong>Publishing is paid:</strong> using this QR and poster with your customers is part of the paid <span class="lp-price">Pro plan</span>. This preview never asks for payment, checkout is not connected yet, and the downloads below stay locked until paid plans launch. Also note: because the page lives inside the QR, a published page <strong>cannot be edited after printing</strong>; changed your number or menu link, and you reprint. Hosted pages you can edit later, with accounts and scan counts, arrive with the full paid launch, <a href="/pricing/" data-nav="pricing">see pricing</a>.</p>
+          <p><strong>How this QR works, honestly:</strong> the free preview packs your whole page inside the QR code itself as a self-contained page, so scanning opens it directly, no server, nothing to expire, and it keeps working even if this site is offline. A published page works differently: its QR carries only your short hosted link, and the page itself is hosted, so it stays light, scans fast, and can be edited later.</p>
+          <p><strong>Publishing is paid:</strong> using this QR and poster with your customers is part of the paid <span class="lp-price">Pro plan</span>. Test accounts can publish now from the account panel above; for everyone else the downloads below stay locked until paid plans launch. This page never asks for payment and checkout is not connected yet. One honest difference: the preview QR <strong>cannot be edited after printing</strong>, because the page lives inside the QR, so a changed number or menu link means a reprint. A published QR points at your hosted page instead: sign in, edit, save, and the printed QR keeps working, <a href="/pricing/" data-nav="pricing">see pricing</a>.</p>
           <p><strong>Keep it short:</strong> a QR can only hold so much. Long menu or website links make the code dense. If your page is too long, we keep Pay, WhatsApp, Directions and Menu and note below what was left out.</p>
         </div>
 
@@ -755,7 +804,7 @@ a.blog-card{text-decoration:none}
         <div class="steps" style="grid-template-columns:1fr;gap:10px">
           <div class="step"><div class="num">1</div><h3>Test-scan first</h3><p>Scan the QR above with your own phone and tap every button, check the UPI payee name, the WhatsApp number and the directions.</p></div>
           <div class="step"><div class="num">2</div><h3>Download the poster (paid plan)</h3><p>On the paid plan this exports a full 300 DPI PNG at the exact paper size you picked. In this preview the export stays locked, payment is not connected yet.</p></div>
-          <div class="step"><div class="num">3</div><h3>Remember: no edits after print</h3><p>This QR carries the page inside it. If a number or link changes, rebuild the page here and print a fresh poster.</p></div>
+          <div class="step"><div class="num">3</div><h3>Editing after print depends on the QR</h3><p>The preview QR carries the page inside it, so if a number or link changes, rebuild the page here and print a fresh poster. A published QR carries only your short link, so edits to your hosted page go live without reprinting.</p></div>
         </div>
       </div>
       <div class="poster-preview">
@@ -767,6 +816,25 @@ a.blog-card{text-decoration:none}
           <button type="button" class="btn btn-green" id="lpPosterDownloadBtn">Download poster PNG (paid plan)</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOSTED PAGE VIEW (route p) ============ -->
+<div class="view" id="view-p">
+  <div class="hosted-wrap">
+    <div id="hostedLoading"><p class="hosted-tag" style="margin-top:30px">Loading this page...</p></div>
+    <div id="hostedNotFound" style="display:none">
+      <h1 class="hosted-name">Page not found</h1>
+      <p class="hosted-tag">This ScanKnot page does not exist, or the link may be incomplete. Check the short code in the link and try again.</p>
+      <a class="hosted-btn light" href="/">Go to the ScanKnot home page</a>
+    </div>
+    <div id="hostedContent" style="display:none">
+      <h1 class="hosted-name" id="hostedName"></h1>
+      <p class="hosted-tag" id="hostedTagline"></p>
+      <div id="hostedButtons"></div>
+      <p class="hosted-tag" id="hostedHours" style="margin:14px 0 0"></p>
+      <p class="hosted-foot">Made with <a href="/">ScanKnot</a></p>
     </div>
   </div>
 </div>
@@ -906,10 +974,14 @@ var SITE_CONFIG = {
     business: { name:"Business", monthly:499, yearly:3999 },
     posterPack: 99
   },
-  features: { ads:false, accounts:false, hostedPages:false, smartQr:false, payments:false, linkPagePublish:false },
-  /* One-QR link page is the PAID product. linkPagePublish is the single gate:
-     while false, the builder is a preview only and downloads stay locked.
-     Wire it to real payment later, do not fake an unlock. */
+  features: { ads:false, accounts:true, hostedPages:true, smartQr:false, payments:false, linkPagePublish:true },
+  /* One-QR link page is the PAID product. linkPagePublish is the master switch
+     for publishing: while it is on, only the tester accounts listed in
+     linkPageTesters below can save and publish during the test phase. Everyone
+     else keeps the free preview and a plain coming soon note. Payments stay
+     off: there is no checkout and nothing to pay today. */
+  linkPageTesters: ["ajit.54874@gmail.com", "scanknot@gmail.com"],
+  firebase: { apiKey:"AIzaSyBInRo4xHTBskPnq3XHj6jnuO-h70S9bnY", authDomain:"scanknot-b8765.firebaseapp.com", projectId:"scanknot-b8765", storageBucket:"scanknot-b8765.firebasestorage.app", messagingSenderId:"372685172092", appId:"1:372685172092:web:39bc394b4fd4c94ad6c8f9" },
   ads: { enabled:false, publisherId:"", slots:{ toolBelow:"", toolAfterFaq:"", homeBelowGrid:"" } },
   freeLimits: { pngMaxPx:1024, posterDesigns:["a6","a5","a4","tent"], linkPages:1, blocksPerPage:6 }
 };
@@ -1296,7 +1368,7 @@ $('stickyDownloadBtn').addEventListener('click', function(){ if($('view-upi').cl
 $('stickyUpiBtn').addEventListener('click', function(){ showView('upi'); });
 $('copyBtn').addEventListener('click', copyQrImage);
 $('testScanBtn').addEventListener('click', function(){ $('scanChecklist').classList.toggle('show'); });
-$('loginBtn').addEventListener('click', function(){ toast("Accounts arrive with the link page launch. The free tools need no login."); });
+$('loginBtn').addEventListener('click', function(){ if(typeof SK_LIVE!=="undefined" && SK_LIVE){ window.location.href = "/one-qr/"; return; } showView('linkpage'); var p = $('lpAccountPanel'); if(p) setTimeout(function(){ p.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60); });
 
 /* ================= TOOL PAGE CONTENT (how-to, FAQ, related, about) ================= */
 function renderHowto(cat){
@@ -1521,6 +1593,7 @@ $('posterShareBtn').addEventListener('click', sharePosterWhatsApp);
 
 /* ================= LINK PAGE BUILDER (one QR, page inside the QR) ================= */
 var lpState = { payload:"", html:"", dropped:[], tooLong:false };
+var lpPublished = null; /* { code, url } once a signed in tester saves the hosted page */
 var lpDebounce = null;
 var LP_QR_LIMIT = 2900; /* stay under QR byte capacity (version 40, error level L ≈ 2953 chars) with headroom */
 function escHtmlLp(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -1625,6 +1698,25 @@ function updateLinkPage(){
   foot.push("Made with " + escHtmlLp(SITE_CONFIG.siteName));
   ph += '<p style="margin-top:14px;font-size:.75rem;color:var(--ink-faint)">'+foot.join("<br/>")+'</p>';
   pm.innerHTML = ph;
+  /* Published hosted page: the QR carries the short link, not the whole page */
+  if(lpPublished && lpPublished.url){
+    var pbox = $('lpQrBox'); pbox.innerHTML = "";
+    pbox.appendChild(renderLpQrCanvas(lpPublished.url, 264));
+    pbox.setAttribute('aria-label', "QR code for your hosted page " + lpPublished.url);
+    $('lpPayloadText').value = lpPublished.url;
+    var pbadge = $('lpScanBadge'); pbadge.className = "scan-badge ok"; pbadge.textContent = "✓ Live: hosted page";
+    $('lpScanNotes').textContent = "This QR opens your hosted page. If you changed anything above, save again to update the live page. The printed QR keeps working.";
+    $('lpLenWarn').classList.remove('show');
+    $('lpDroppedNote').classList.remove('show');
+    $('lpTooLongNote').classList.remove('show');
+    $('lpOpenPageBtn').disabled = false;
+    $('lpDownloadQrBtn').disabled = false;
+    $('lpDownloadQrBtn').textContent = "Download QR PNG";
+    var pn = $('lpPaidNote'); if(pn) pn.textContent = "Your page is published, so these downloads are unlocked: the QR and poster carry your short link, and edits you save later go live without reprinting.";
+    var pdb = $('lpPosterDownloadBtn'); if(pdb) pdb.textContent = "Download poster PNG";
+    refreshLpPoster();
+    return;
+  }
   /* QR + payload honesty */
   var box = $('lpQrBox'); box.innerHTML = "";
   var badge = $('lpScanBadge'), notes = $('lpScanNotes');
@@ -1655,6 +1747,12 @@ function scheduleLpUpdate(){ clearTimeout(lpDebounce); lpDebounce = setTimeout(u
 });
 ['lpPosterSize','lpPosterTheme'].forEach(function(id){ var el=$(id); if(el) el.addEventListener('change', refreshLpPoster); });
 function openLpPage(){
+  if(lpPublished && lpPublished.url){
+    if(typeof SK_LIVE!=="undefined" && SK_LIVE){ window.open(lpPublished.url, "_blank"); }
+    else if(typeof skOpenHosted==="function"){ skOpenHosted(lpPublished.code); }
+    else { window.open(lpPublished.url, "_blank"); }
+    return;
+  }
   var res = buildLpPayload();
   if(!res.data.name){ toast("Add your shop name first."); return; }
   var blob = new Blob([res.html], { type:"text/html" });
@@ -1664,18 +1762,29 @@ function openLpPage(){
   toast("Your page opened in a new tab, that is exactly what a scan shows.");
 }
 function lpPaidGate(){
-  /* Single gate for the paid one-QR product (SITE_CONFIG.features.linkPagePublish).
-     While payment is not connected this stays false: downloads are locked and we
-     say so plainly, no fake checkout or unlock. */
-  if(SITE_CONFIG.features && SITE_CONFIG.features.linkPagePublish) return true;
+  /* Gate for the paid one-QR product. Publishing is live only for the tester
+     accounts in SITE_CONFIG.linkPageTesters while linkPagePublish is on, and
+     only after their page is saved: then the QR and poster for the short link
+     can be downloaded. For everyone else downloads stay locked and we say so
+     plainly. There is no checkout and no fake unlock. */
+  if(typeof skCanPublish === "function" && skCanPublish()){
+    if(lpPublished && lpPublished.code) return true;
+    toast("Save and publish your page first, using the button at the top of this page. Then this download unlocks for your short link.");
+    return false;
+  }
+  if(typeof skUser !== "undefined" && skUser){
+    toast("Paid plan coming soon. Publishing is not open for this account yet, so this download stays locked.");
+    return false;
+  }
   toast("That download is part of the paid Pro plan (₹" + SITE_CONFIG.plans.pro.monthly + "/month). Payment is not connected yet, so it stays locked in this preview.");
   var note = $('lpPaidNote'); if(note) note.scrollIntoView({ behavior:"smooth", block:"center" });
   return false;
 }
 function downloadLpQr(){
   if(!lpPaidGate()) return;
-  if(!lpState.payload){ toast("This page does not fit in one QR yet, shorten a link first."); return; }
-  var canvas = renderLpQrCanvas(lpState.payload, 1024);
+  var payload = (lpPublished && lpPublished.url) ? lpPublished.url : lpState.payload;
+  if(!payload){ toast("This page does not fit in one QR yet, shorten a link first."); return; }
+  var canvas = renderLpQrCanvas(payload, 1024);
   if(canvas.toBlob) canvas.toBlob(function(b){ if(b){ downloadBlob(b, "one-qr-" + dateStamp() + ".png"); toast("One-QR downloaded (1024 px PNG). Test-scan it before printing."); } }, "image/png");
 }
 $('lpOpenPageBtn').addEventListener('click', openLpPage);
@@ -1689,6 +1798,7 @@ function renderLpPoster(targetCanvas, fullRes){
   var ctx = targetCanvas.getContext('2d');
   var theme = POSTER_THEMES[$('lpPosterTheme').value];
   var d = lpCollect();
+  var qrPayload = (lpPublished && lpPublished.url) ? lpPublished.url : lpState.payload;
   var s = W/620; function px(n){ return n*s; }
   ctx.fillStyle = theme.bg; ctx.fillRect(0,0,W,H);
   var tent = sizeKey==="tent";
@@ -1707,7 +1817,7 @@ function renderLpPoster(targetCanvas, fullRes){
   var qrX = (W-qrSize)/2, qrY = y;
   ctx.fillStyle = "#FFFFFF"; ctx.fillRect(qrX-px(14), qrY-px(14), qrSize+px(28), qrSize+px(28));
   ctx.strokeStyle = theme.band; ctx.lineWidth = px(3); ctx.strokeRect(qrX-px(14), qrY-px(14), qrSize+px(28), qrSize+px(28));
-  if(lpState.payload){ var lpQrImg = renderLpQrCanvas(lpState.payload, 880); ctx.drawImage(lpQrImg, qrX, qrY, qrSize, qrSize); }
+  if(qrPayload){ var lpQrImg = renderLpQrCanvas(qrPayload, 880); ctx.drawImage(lpQrImg, qrX, qrY, qrSize, qrSize); }
   else { ctx.fillStyle="#94A3B8"; ctx.font="600 "+px(19)+"px Inter, sans-serif"; ctx.fillText("Add your details and shorten any long", W/2, qrY+qrSize/2); ctx.fillText("links to activate this QR", W/2, qrY+qrSize/2+px(28)); }
   y = qrY + qrSize + px(52);
   var btns = lpButtons(d, {});
@@ -1727,13 +1837,13 @@ function renderLpPoster(targetCanvas, fullRes){
     ctx.fillText("Print at 100%, fold along the line, and stand it on the table.", W/2, H - px(18));
   }
   var meta = $('lpPosterMeta');
-  if(meta) meta.textContent = size.label + " · Download exports at " + size.w + " × " + size.h + " px (300 DPI)" + (lpState.payload ? "" : " · Finish the page above to activate the QR");
-  return lpState.payload;
+  if(meta) meta.textContent = size.label + " · Download exports at " + size.w + " × " + size.h + " px (300 DPI)" + (qrPayload ? "" : " · Finish the page above to activate the QR");
+  return qrPayload;
 }
 function refreshLpPoster(){ var c = $('lpPosterCanvas'); if(c) renderLpPoster(c, false); }
 function downloadLpPoster(){
   if(!lpPaidGate()) return;
-  if(!lpState.payload){ toast("Finish the page first, the poster QR is not active yet."); return; }
+  if(!lpState.payload && !lpPublished){ toast("Finish the page first, the poster QR is not active yet."); return; }
   var sizeKey = $('lpPosterSize').value, size = POSTER_SIZES[sizeKey];
   var c = document.createElement('canvas');
   renderLpPoster(c, true);
@@ -1745,7 +1855,7 @@ $('lpPosterDownloadBtn').addEventListener('click', downloadLpPoster);
 /* ================= NAVIGATION / VIEWS ================= */
 function showView(name){
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
-  var id = name==="home" ? "view-home" : name==="upi" ? "view-upi" : name==="linkpage" ? "view-linkpage" : name==="pricing" ? "view-pricing" : name==="blog" ? "view-blog" : "view-legal";
+  var id = name==="home" ? "view-home" : name==="upi" ? "view-upi" : name==="linkpage" ? "view-linkpage" : name==="pricing" ? "view-pricing" : name==="blog" ? "view-blog" : name==="p" ? "view-p" : "view-legal";
   $(id).classList.add('active');
   if(name==="upi") refreshPoster();
   if(name==="linkpage") updateLinkPage();
@@ -1760,7 +1870,7 @@ document.querySelectorAll('[data-nav]').forEach(function(el){
 var LEGAL = {
   about:{ title:"About " + SITE_CONFIG.siteName, body:"<p>" + SITE_CONFIG.siteName + " is a free QR code maker for small Indian businesses and everyday people who want a working QR in under 30 seconds, no signup, no jargon, no watermark.</p><p>The free tools run entirely in your browser: a website link, WhatsApp chat, UPI payment, Wi-Fi, contact card and 18 focused QR types in all, plus printable UPI posters for shop counters. Because static QR codes carry their destination inside the pattern itself, they never expire and never depend on this website.</p><p>Hosted link pages, smart QRs you can edit after printing, and scan analytics arrive in the next launch phase, with optional paid plans for people who need them. Basic QRs stay free forever.</p>" },
   contact:{ title:"Contact us", body:"<p>Email us at <a href='mailto:" + SITE_CONFIG.contactEmail + "'>" + SITE_CONFIG.contactEmail + "</a> for help with a QR, a poster, or a question about the upcoming plans.</p><p>For anything about a payment itself, a failed transfer, a wrong amount, please contact your bank or UPI app. We create QR images only and never handle money, so we cannot trace or reverse a payment.</p>" },
-  privacy:{ title:"Privacy Policy (summary)", body:"<p><strong>The short version:</strong> the free QR tools run in your browser. What you type, links, phone numbers, Wi-Fi passwords, UPI IDs, is never sent to or stored on our servers.</p><p>When hosted pages launch, we will store only what a page owner enters to build their page, and scan counts will record device type, operating system, country and city, never a full IP address. Page owners will be able to export or delete their account and data from their dashboard.</p><p><strong>Advertising and cookies.</strong> This site shows ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p><p>Google's use of advertising cookies enables Google and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet. These cookies may collect information such as your IP address, browser type, device information and the pages you visit, as described in <a href='https://policies.google.com/technologies/partner-sites' target='_blank' rel='noopener'>How Google uses information from sites or apps that use our services</a>.</p><p><strong>Your choices.</strong> You may opt out of personalised advertising by visiting <a href='https://adssettings.google.com/' target='_blank' rel='noopener'>Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising by visiting <a href='https://www.aboutads.info/choices/' target='_blank' rel='noopener'>aboutads.info/choices</a>. Most browsers also let you block or delete cookies in their settings; if you do, some parts of this site may not work as intended, though the QR tools themselves will still run in your browser.</p><p>We do not sell your personal information. Apart from the advertising cookies described above, this site does not use its own tracking cookies for the free QR tools.</p><p>This summary will be replaced by the full policy, written to match India's Digital Personal Data Protection Act, 2023 and GDPR basics, and reviewed by a lawyer before the public launch of hosted pages.</p>" },
+  privacy:{ title:"Privacy Policy (summary)", body:"<p><strong>The short version:</strong> the free QR tools run in your browser. What you type, links, phone numbers, Wi-Fi passwords, UPI IDs, is never sent to or stored on our servers.</p><p>When hosted pages launch, we will store only what a page owner enters to build their page, and scan counts will record device type, operating system, country and city, never a full IP address. Page owners will be able to export or delete their account and data from their dashboard.</p><p><strong>Advertising and cookies.</strong> This site shows ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p><p>Google's use of advertising cookies enables Google and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet. These cookies may collect information such as your IP address, browser type, device information and the pages you visit, as described in <a href='https://policies.google.com/technologies/partner-sites' target='_blank' rel='noopener'>How Google uses information from sites or apps that use our services</a>.</p><p><strong>Your choices.</strong> You may opt out of personalised advertising by visiting <a href='https://adssettings.google.com/' target='_blank' rel='noopener'>Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising by visiting <a href='https://www.aboutads.info/choices/' target='_blank' rel='noopener'>aboutads.info/choices</a>. Most browsers also let you block or delete cookies in their settings; if you do, some parts of this site may not work as intended, though the QR tools themselves will still run in your browser.</p><p><strong>One-QR pages and Google sign in.</strong> People who create a one-QR page sign in with Google. The page content they enter, such as a shop name, contact details and links, is stored with Google Firebase and is shown publicly at their page link, so anyone who has the link or scans the QR code can see it.</p><p>We do not sell your personal information. Apart from the advertising cookies described above, this site does not use its own tracking cookies for the free QR tools.</p><p>This summary will be replaced by the full policy, written to match India's Digital Personal Data Protection Act, 2023 and GDPR basics, and reviewed by a lawyer before the public launch of hosted pages.</p>" },
   terms:{ title:"Terms of Service (summary)", body:"<p>You are responsible for the content of every QR code and page you create. Do not create QRs or pages that impersonate a bank, a payment app, a government body or any brand; that promote fraud, KYC or refund scams, lotteries or other illegal activity; or that link to harmful or unlawful content. We may remove pages that break these rules.</p><p>Static QR codes are generated on your device and are yours to use. We provide the tools as-is and are not responsible for payments made by scanning a QR, always verify the payee name in your payment app.</p><p>This summary will be replaced by full terms before the public launch of hosted pages.</p>" },
   refund:{ title:"Refund Policy (summary)", body:"<p>All tools currently on this site are free, so there is nothing to refund yet.</p><p>When paid plans launch: yearly plans will be refundable within 7 days of purchase, and the one-time Poster Pack will be refundable if the export fails and we cannot fix it. Full terms will be published with the plans.</p>" },
   acceptable:{ title:"Acceptable Use", body:"<p>Do not use this site to create QR codes or pages that: impersonate banks, wallets, payment apps, government bodies or known brands; run KYC, refund, lottery, prize or customer-care scams; distribute malware or phishing pages; or break any applicable law.</p><p>Every hosted page will carry a “Report this page” link. Pages reported three times are hidden until reviewed, with a target response time of 24 hours.</p>" },
@@ -2373,7 +2483,7 @@ renderBlog();
    <meta name="sk-site" content="live"> (follow real links). In the Muse preview
    neither meta is present: links are intercepted and views switch in-page. */
 var SK_LIVE = !!document.querySelector('meta[name="sk-site"][content="live"]');
-var NAV_PATHS = { home:"/", upi:"/upi-poster/", linkpage:"/one-qr/", pricing:"/pricing/", blog:"/guides/" };
+var NAV_PATHS = { home:"/", upi:"/upi-poster/", linkpage:"/one-qr/", pricing:"/pricing/", blog:"/guides/", p:"/p/" };
 function routeToPath(route){
   if(!route || route==="home") return "/";
   if(route.indexOf("qr/")===0) return "/qr/"+route.slice(3)+"/";
@@ -2382,6 +2492,7 @@ function routeToPath(route){
   if(route==="linkpage") return "/one-qr/";
   if(route==="upi-poster") return "/upi-poster/";
   if(route==="pricing") return "/pricing/";
+  if(route==="p") return "/p/";
   return "/"+route+"/";
 }
 function pathToRoute(path){
@@ -2393,6 +2504,7 @@ function pathToRoute(path){
   if(/^\/one-qr\/?$/.test(path)) return "linkpage";
   if(/^\/upi-poster\/?$/.test(path)) return "upi-poster";
   if(/^\/pricing\/?$/.test(path)) return "pricing";
+  if(/^\/p\/?$/.test(path)) return "p";
   m = path.match(/^\/([a-z-]+)\/?$/); if(m && typeof LEGAL!=="undefined" && LEGAL[m[1]]) return m[1];
   return null;
 }
@@ -2448,6 +2560,7 @@ function metaForRoute(route){
   if(route.indexOf("guides/")===0){ var id=route.slice(7), a=null; ARTICLES.forEach(function(x){ if(x.id===id) a=x; }); if(a) return { title:a.title+" | ScanKnot", desc:(a.excerpt.length>155? a.excerpt.slice(0,152).trim()+"..." : a.excerpt) }; }
   if(route==="linkpage") return { title:"One QR for All Your Links: Paid Product Preview | ScanKnot", desc:"One QR opening one page with Pay, WhatsApp, directions, menu and review buttons. Build and preview the one-QR page free; publishing is part of the Pro plan." };
   if(route==="upi-poster") return { title:"UPI QR Code Generator with Printable Poster | ScanKnot", desc:"Make a UPI payment QR with your name on it and download a print-ready 300 DPI poster, sticker, counter card, A4 poster or table stand, in 10 languages." };
+  if(route==="p") return { title:"ScanKnot Page", desc:"A shop page on ScanKnot with pay, WhatsApp, directions, menu and review buttons behind one QR code." };
   if(route==="pricing") return { title:"Pricing: Free Forever, Pay When You Need More | ScanKnot", desc:"Every basic QR is free and never expires. Paid plans add editable smart QRs, the one-QR link page, scan analytics and print files. Coming soon, no checkout yet." };
   if(typeof LEGAL!=="undefined" && LEGAL[route]) return { title:LEGAL[route].title+" | ScanKnot", desc:(LEGAL[route].body.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,152)+"...") };
   return { title:"ScanKnot: Free QR Code Generator", desc:"Free QR codes for links, WhatsApp, UPI payments, Wi-Fi and more. No signup." };
@@ -2463,6 +2576,7 @@ function navigateRoute(route){
   else if(route==="linkpage"){ showView('linkpage'); }
   else if(route==="upi-poster"){ showView('upi'); }
   else if(route==="pricing"){ showView('pricing'); }
+  else if(route==="p"){ showView('p'); }
   else if(typeof LEGAL!=="undefined" && LEGAL[route]){ showLegal(route); }
   else { showView('home'); route = "home"; }
   applyMeta(route);
@@ -2504,6 +2618,7 @@ document.addEventListener('click', function(e){
   CATEGORIES.forEach(function(cat){ if(cat.linkpage) return; var mm = metaForRoute("qr/"+cat.id); pages.push({ route:"qr/"+cat.id, path:routeToPath("qr/"+cat.id), title:mm.title, description:mm.desc, html:toolHtml(cat) }); });
   var up = metaForRoute("upi-poster"); pages.push({ route:"upi-poster", path:"/upi-poster/", title:up.title, description:up.desc, html:"<h1>UPI QR Code Generator: with printable poster</h1><p>Make a payment QR with your name on it, then print it as a sticker, counter card, poster or table stand for your shop. Downloads export at 300 DPI at the exact paper size, with the heading in English or nine regional languages. Scan your own poster once and check the payee name before putting it out.</p>" });
   var lp = metaForRoute("linkpage"); pages.push({ route:"linkpage", path:"/one-qr/", title:lp.title, description:lp.desc, html:"<h1>One QR for All Your Links</h1><p>One QR, one clean mobile page: Pay with UPI, WhatsApp, directions, menu, reviews and more. This is the paid product, the builder is a free preview, publishing is part of the Pro plan, and payments are not connected yet.</p>" });
+  pages.push({ route:"p", path:"/p/", title:"ScanKnot Page", description:"A shop page on ScanKnot with pay, WhatsApp, directions, menu and review buttons behind one QR code.", html:"<h1>ScanKnot Page</h1><p>A hosted shop page on ScanKnot. One QR opens the page, where customers can pay with UPI, chat on WhatsApp, get directions, see the menu and leave a review.</p>" });
   var pr = metaForRoute("pricing"); pages.push({ route:"pricing", path:"/pricing/", title:pr.title, description:pr.desc, html:"<h1>Pricing: free forever, pay when you need more</h1><p>Every basic QR is free and never expires. Pro (₹149/month) and Business (₹499/month) plans are coming soon and add editable smart QRs, the one-QR link page, scan analytics and print files. There is no checkout yet.</p>" });
   var gd = metaForRoute("guides"); pages.push({ route:"guides", path:"/guides/", title:gd.title, description:gd.desc, html:"<h1>QR guides &amp; knowledge base</h1><p>Practical reading for shop owners and anyone printing a QR code.</p><ul>"+ARTICLES.map(function(a){ return "<li><a href=\"/guides/"+a.id+"/\">"+a.title+"</a>: "+a.excerpt+"</li>"; }).join("")+"</ul>" });
   ARTICLES.forEach(function(a){ var mm = metaForRoute("guides/"+a.id); pages.push({ route:"guides/"+a.id, path:routeToPath("guides/"+a.id), title:mm.title, description:mm.desc, html:"<h1>"+a.title+"</h1>"+a.body }); });
@@ -2519,6 +2634,350 @@ document.addEventListener('click', function(e){
   if(route) navigateRoute(route);
   else { state.cat = "url"; renderChips(); renderForm(); var ss = document.getElementById('sk-static'); if(ss) ss.style.display = "none"; applyMeta("home"); }
 })();
+</script>
+<script>
+/* ================= FIREBASE: ACCOUNTS, SAVED PAGE, HOSTED PAGE =================
+   Firebase loads lazily, only when the one-QR view or the hosted page view is
+   opened, so the free tool pages stay as fast as they are. Only Auth and
+   Firestore are used, from the official gstatic CDN modular SDK, pinned to
+   one version. No Functions, no Storage, no Analytics. */
+var SK_FB_VERSION = "10.12.2";
+var skFbPromise = null;
+var skFb = null;
+var skUser = null;
+var skAuthStarted = false;
+var skExistingCode = null;
+var skHostedOverride = null;
+
+function skLoadFirebase(){
+  if(skFbPromise) return skFbPromise;
+  var base = "https://www.gstatic.com/firebasejs/" + SK_FB_VERSION + "/";
+  skFbPromise = Promise.all([
+    import(base + "firebase-app.js"),
+    import(base + "firebase-auth.js"),
+    import(base + "firebase-firestore.js")
+  ]).then(function(mods){
+    var app = mods[0].initializeApp(SITE_CONFIG.firebase);
+    skFb = { app: app, auth: mods[1].getAuth(app), db: mods[2].getFirestore(app), authMod: mods[1], fsMod: mods[2] };
+    return skFb;
+  });
+  skFbPromise.catch(function(){ skFbPromise = null; });
+  return skFbPromise;
+}
+function skIsTester(email){
+  if(!email) return false;
+  var list = SITE_CONFIG.linkPageTesters || [];
+  var e = String(email).toLowerCase();
+  for(var i=0;i<list.length;i++){ if(String(list[i]).toLowerCase() === e) return true; }
+  return false;
+}
+function skCanPublish(){
+  return !!(skUser && SITE_CONFIG.features && SITE_CONFIG.features.linkPagePublish && skIsTester(skUser.email));
+}
+function skSetAuthMsg(msg){
+  var el = $('lpAuthMsg'); if(!el) return;
+  el.textContent = msg || "";
+  el.style.display = msg ? "block" : "none";
+}
+function skRenderAuth(){
+  var out = $('lpAuthSignedOut'), inn = $('lpAuthSignedIn'), tester = $('lpTesterBox'), soon = $('lpComingSoon'), pub = $('lpPublishedBox');
+  if(!out || !inn) return;
+  if(!skUser){
+    out.style.display = ""; inn.style.display = "none"; tester.style.display = "none"; soon.style.display = "none"; pub.style.display = "none";
+    return;
+  }
+  out.style.display = "none"; inn.style.display = "";
+  var em = $('lpAuthEmail'); if(em) em.textContent = skUser.email || "your Google account";
+  if(skCanPublish()){ tester.style.display = ""; soon.style.display = "none"; }
+  else { tester.style.display = "none"; soon.style.display = ""; }
+  if(lpPublished && lpPublished.url){
+    pub.style.display = "";
+    var a = $('lpShortLink'); if(a){ a.href = lpPublished.url; a.textContent = lpPublished.url; }
+  } else pub.style.display = "none";
+}
+function skInitAuth(){
+  skRenderAuth();
+  if(skAuthStarted) return;
+  skAuthStarted = true;
+  skLoadFirebase().then(function(fb){
+    fb.authMod.onAuthStateChanged(fb.auth, function(user){
+      skUser = user;
+      skRenderAuth();
+      if(user && skCanPublish()) skLoadExistingPage();
+    });
+  }).catch(function(){
+    skAuthStarted = false;
+    skSetAuthMsg("Sign in could not be loaded here. It works on scanknot.com, where Google allows this site to sign you in.");
+  });
+}
+function skSignIn(){
+  skSetAuthMsg("");
+  skLoadFirebase().then(function(fb){
+    var provider = new fb.authMod.GoogleAuthProvider();
+    return fb.authMod.signInWithPopup(fb.auth, provider);
+  }).then(function(){
+    skSetAuthMsg("");
+  }).catch(function(err){
+    var code = err && err.code ? String(err.code) : "";
+    if(code === "auth/unauthorized-domain"){
+      skSetAuthMsg("Sign in only works on scanknot.com. This preview runs on a different address, so Google blocks it here. Open the one-QR page on scanknot.com to sign in.");
+    } else if(code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request"){
+      skSetAuthMsg("The sign in window was closed before it finished. Try again when you are ready.");
+    } else {
+      skSetAuthMsg("Sign in did not work. Please check your connection and try again.");
+    }
+  });
+}
+function skSignOut(){
+  if(!skFb) return;
+  skFb.authMod.signOut(skFb.auth).then(function(){
+    skUser = null; skExistingCode = null; lpPublished = null;
+    skRenderAuth(); updateLinkPage();
+    toast("Signed out.");
+  }).catch(function(){ toast("Sign out did not work. Please try again."); });
+}
+function skRandomCode(){
+  var chars = "abcdefghijklmnopqrstuvwxyz0123456789";
+  var out = "";
+  try{
+    var buf = new Uint32Array(6); window.crypto.getRandomValues(buf);
+    for(var i=0;i<6;i++) out += chars[buf[i] % chars.length];
+  }catch(e){
+    for(var j=0;j<6;j++) out += chars[Math.floor(Math.random()*chars.length)];
+  }
+  return out;
+}
+function lpPopulate(d){
+  function set(id, v){ var el = $(id); if(el) el.value = v == null ? "" : String(v); }
+  function setT(id, v){ var el = $(id); if(el) el.checked = v !== false; }
+  set('lpShopName', d.name); set('lpTagline', d.tagline); set('lpHours', d.hours);
+  set('lpUpiId', d.upiId); set('lpPayeeName', d.payee);
+  set('lpWaCc', d.waCc || "91"); set('lpWaNum', d.waNum); set('lpPhone', d.phone);
+  set('lpLocation', d.location); set('lpMenuUrl', d.menu); set('lpReview', d.review);
+  set('lpInstagram', d.insta); set('lpWebsite', d.website);
+  var t = d.tgl || {};
+  setT('lpTglPay', t.pay); setT('lpTglWa', t.wa); setT('lpTglCall', t.call); setT('lpTglDir', t.dir);
+  setT('lpTglMenu', t.menu); setT('lpTglReview', t.review); setT('lpTglInsta', t.insta); setT('lpTglWeb', t.web);
+}
+function skLoadExistingPage(){
+  if(!skFb || !skUser) return;
+  var fs = skFb.fsMod;
+  var q = fs.query(fs.collection(skFb.db, "pages"), fs.where("owner", "==", skUser.uid), fs.limit(1));
+  fs.getDocs(q).then(function(snap){
+    if(snap.empty) return;
+    var docSnap = snap.docs[0];
+    skExistingCode = docSnap.id;
+    lpPublished = { code: docSnap.id, url: "https://scanknot.com/p/?" + docSnap.id };
+    lpPopulate(docSnap.data());
+    skRenderAuth();
+    updateLinkPage();
+    var st = $('lpSaveStatus'); if(st) st.textContent = "Your saved page was loaded. Edit anything above and save again to update it.";
+  }).catch(function(){
+    var st = $('lpSaveStatus'); if(st) st.textContent = "Your saved page could not be loaded just now. You can still fill the builder and save.";
+  });
+}
+function lpValidatePage(d){
+  var errs = [];
+  if(!d.name) errs.push("Add your shop or business name.");
+  if(d.upiId){
+    if(!/^[A-Za-z0-9._-]{2,64}@[A-Za-z]{2,64}$/.test(d.upiId)) errs.push("The UPI ID does not look right. It should look like yourshop@okaxis.");
+    if(!d.payee) errs.push("Add the payee name that customers should see in their UPI app.");
+  }
+  if(d.waNum && (d.waNum.length < 6 || d.waNum.length > 15)) errs.push("The WhatsApp number should be 6 to 15 digits.");
+  if(d.phone){
+    var digits = d.phone.replace(/[^\d]/g, "");
+    if(digits.length < 7 || digits.length > 15) errs.push("The phone number should be 7 to 15 digits.");
+  }
+  function linkCheck(val, label){
+    if(!val) return;
+    if(/^https:\/\//i.test(val)) return;
+    errs.push(label + " must start with https:// to be saved.");
+  }
+  linkCheck(d.menu, "The menu link");
+  linkCheck(d.website, "The website link");
+  if(d.review && d.review.indexOf("://") >= 0) linkCheck(d.review, "The review link");
+  if(d.location && d.location.indexOf("://") >= 0) linkCheck(d.location, "The location link");
+  if(d.insta && /[\s\/]/.test(d.insta)) errs.push("The Instagram username should be one word, with no spaces.");
+  return errs;
+}
+function skShowSaveErrors(errs){
+  var box = $('lpSaveErrors'); if(!box) return;
+  box.innerHTML = "";
+  errs.forEach(function(m){ var p = document.createElement('p'); p.textContent = m; box.appendChild(p); });
+  box.style.display = errs.length ? "block" : "none";
+}
+function skSavePage(){
+  if(!skCanPublish()){ toast("Paid plan coming soon. Publishing is not open for this account yet."); return; }
+  if(!skFb){ toast("Still connecting. Please try again in a moment."); return; }
+  var d = lpCollect();
+  var errs = lpValidatePage(d);
+  skShowSaveErrors(errs);
+  if(errs.length){ toast(errs[0]); return; }
+  var btn = $('lpSaveBtn'); var st = $('lpSaveStatus');
+  if(btn) btn.disabled = true;
+  if(st) st.textContent = "Saving your page...";
+  var fs = skFb.fsMod;
+  var data = { owner: skUser.uid, name: d.name, tagline: d.tagline, hours: d.hours, upiId: d.upiId, payee: d.payee, waCc: d.waCc, waNum: d.waNum, phone: d.phone, location: d.location, menu: d.menu, review: d.review, insta: d.insta, website: d.website, tgl: d.tgl, updatedAt: fs.serverTimestamp() };
+  function done(code){
+    skExistingCode = code;
+    lpPublished = { code: code, url: "https://scanknot.com/p/?" + code };
+    if(btn) btn.disabled = false;
+    if(st) st.textContent = "Saved. Your page is live at the link below, and the QR under the preview now points to it.";
+    skRenderAuth();
+    updateLinkPage();
+    toast("Your page is published.");
+  }
+  function fail(){
+    if(btn) btn.disabled = false;
+    if(st) st.textContent = "Saving did not work. Please check your connection and try again.";
+  }
+  function createAttempt(triesLeft){
+    var code = skRandomCode();
+    var ref = fs.doc(skFb.db, "pages", code);
+    fs.getDoc(ref).then(function(snap){
+      if(snap.exists()){
+        if(triesLeft > 0) createAttempt(triesLeft - 1); else fail();
+        return;
+      }
+      var createData = {}; for(var k in data) createData[k] = data[k];
+      createData.createdAt = fs.serverTimestamp();
+      fs.setDoc(ref, createData).then(function(){ done(code); }).catch(fail);
+    }).catch(fail);
+  }
+  if(skExistingCode){
+    fs.updateDoc(fs.doc(skFb.db, "pages", skExistingCode), data).then(function(){ done(skExistingCode); }).catch(fail);
+  } else {
+    var q = fs.query(fs.collection(skFb.db, "pages"), fs.where("owner", "==", skUser.uid), fs.limit(1));
+    fs.getDocs(q).then(function(snap){
+      if(!snap.empty){
+        var id = snap.docs[0].id;
+        fs.updateDoc(fs.doc(skFb.db, "pages", id), data).then(function(){ done(id); }).catch(fail);
+      } else createAttempt(8);
+    }).catch(function(){ createAttempt(8); });
+  }
+}
+function skCopyFallback(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+function skCopyShortLink(){
+  if(!lpPublished || !lpPublished.url) return;
+  var url = lpPublished.url;
+  function ok(){ toast("Link copied: " + url); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(ok, function(){ skCopyFallback(url); ok(); });
+  } else { skCopyFallback(url); ok(); }
+}
+/* ---- Hosted public page (route p) ---- */
+function skHostedCode(){
+  if(skHostedOverride) return skHostedOverride;
+  var s = String(window.location.search || "").replace(/^\?/, "");
+  if(!s) return "";
+  var token = s.split("&")[0];
+  if(token.indexOf("code=") === 0) token = token.slice(5);
+  try{ token = decodeURIComponent(token); }catch(e){}
+  token = token.trim().toLowerCase();
+  return /^[a-z0-9]{4,12}$/.test(token) ? token : "";
+}
+function skOpenHosted(code){
+  skHostedOverride = code;
+  showView('p');
+}
+function skHostedShow(which){
+  $('hostedLoading').style.display = which === "loading" ? "" : "none";
+  $('hostedNotFound').style.display = which === "notfound" ? "" : "none";
+  $('hostedContent').style.display = which === "content" ? "" : "none";
+}
+function skHostedButtons(d){
+  var t = d.tgl || {};
+  var btns = [];
+  function on(v){ return v !== false; }
+  if(on(t.pay) && d.upiId && d.payee && /^[A-Za-z0-9._-]{2,64}@[A-Za-z]{2,64}$/.test(d.upiId)){
+    btns.push({ label: "Pay with UPI", href: buildUpiPayload(d.upiId, d.payee, "", ""), cls: "hosted-btn green" });
+  }
+  if(on(t.wa) && d.waNum){
+    var wa = "https://wa.me/" + String(d.waCc || "91").replace(/[^\d]/g, "") + String(d.waNum).replace(/[^\d]/g, "");
+    btns.push({ label: "Chat on WhatsApp", href: wa, cls: "hosted-btn" });
+  }
+  if(on(t.call) && d.phone){
+    btns.push({ label: "Call us", href: "tel:" + String(d.phone).replace(/[\s-]/g, ""), cls: "hosted-btn light" });
+  }
+  if(on(t.dir) && d.location){
+    var loc = /^https:\/\//i.test(d.location) ? d.location : "https://www.google.com/maps/search/?api=1&query=" + enc(d.location);
+    btns.push({ label: "Get directions", href: loc, cls: "hosted-btn light" });
+  }
+  if(on(t.menu) && d.menu && /^https:\/\//i.test(d.menu)){
+    btns.push({ label: "See menu", href: d.menu, cls: "hosted-btn light" });
+  }
+  if(on(t.review) && d.review){
+    var rv = /^https:\/\//i.test(d.review) ? d.review : "https://search.google.com/local/writereview?placeid=" + enc(d.review);
+    btns.push({ label: "Rate us on Google", href: rv, cls: "hosted-btn light" });
+  }
+  if(on(t.insta) && d.insta){
+    btns.push({ label: "Follow on Instagram", href: "https://instagram.com/" + stripAt(d.insta), cls: "hosted-btn light" });
+  }
+  if(on(t.web) && d.website && /^https:\/\//i.test(d.website)){
+    btns.push({ label: "Visit website", href: d.website, cls: "hosted-btn light" });
+  }
+  return btns;
+}
+function skRenderHosted(d){
+  $('hostedName').textContent = d.name || "Shop";
+  var tg = $('hostedTagline');
+  tg.textContent = d.tagline || "";
+  tg.style.display = d.tagline ? "" : "none";
+  var host = $('hostedButtons'); host.innerHTML = "";
+  var btns = skHostedButtons(d);
+  btns.forEach(function(b){
+    var a = document.createElement('a');
+    a.className = b.cls; a.href = b.href; a.textContent = b.label;
+    if(/^https:/i.test(b.href)){ a.target = "_blank"; a.rel = "noopener"; }
+    host.appendChild(a);
+  });
+  if(!btns.length){
+    var p = document.createElement('p'); p.className = "hosted-tag";
+    p.textContent = "This page has no buttons yet.";
+    host.appendChild(p);
+  }
+  var hr = $('hostedHours');
+  hr.textContent = d.hours || "";
+  hr.style.display = d.hours ? "" : "none";
+  skHostedShow("content");
+}
+function skLoadHosted(){
+  skHostedShow("loading");
+  var code = skHostedCode();
+  if(!code){ skHostedShow("notfound"); return; }
+  skLoadFirebase().then(function(fb){
+    return fb.fsMod.getDoc(fb.fsMod.doc(fb.db, "pages", code));
+  }).then(function(snap){
+    if(!snap.exists()){ skHostedShow("notfound"); return; }
+    skRenderHosted(snap.data());
+  }).catch(function(){ skHostedShow("notfound"); });
+}
+/* Wire the account panel buttons */
+(function(){
+  var si = $('lpSignInBtn'); if(si) si.addEventListener('click', skSignIn);
+  var so = $('lpSignOutBtn'); if(so) so.addEventListener('click', skSignOut);
+  var sv = $('lpSaveBtn'); if(sv) sv.addEventListener('click', skSavePage);
+  var cp = $('lpCopyLinkBtn'); if(cp) cp.addEventListener('click', skCopyShortLink);
+})();
+/* Lazy hooks: Firebase starts only on the one-QR and hosted views */
+var _skShowView = showView;
+showView = function(name){
+  _skShowView(name);
+  document.body.classList.toggle('hosted-mode', name === "p");
+  if(name === "linkpage") skInitAuth();
+  if(name === "p") skLoadHosted();
+};
+if($('view-p') && $('view-p').classList.contains('active')){
+  document.body.classList.add('hosted-mode');
+  skLoadHosted();
+}
+if($('view-linkpage') && $('view-linkpage').classList.contains('active')) skInitAuth();
 </script>
 <script>(function(){var b=document.getElementById("sk-boot");if(b)b.parentNode.removeChild(b);})();</script>
 </body>
