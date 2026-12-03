@@ -312,7 +312,7 @@ footer.site li a:hover{color:var(--primary)}
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Static QRs never expire</span>
         </div>
         <div class="stats">
-          <div class="stat"><strong data-count="32">32</strong><span>QR types, all free</span></div>
+          <div class="stat"><strong data-count="18">18</strong><span>QR types, all free</span></div>
           <div class="stat"><strong data-count="10">10</strong><span>poster languages</span></div>
           <div class="stat"><strong data-count="300">300</strong><span>DPI print posters</span></div>
           <div class="stat"><strong>₹0</strong><span>to start — no signup</span></div>
@@ -924,113 +924,71 @@ function slugFromUrl(u, marker){ u = String(u||"").trim(); if(!u) return ""; var
 function escWifi(s){ return String(s||"").replace(/([\\;,:"'])/g,"\\$1"); }
 function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 3400); }
 
-/* ================= CATEGORIES (Section 5, Groups A–E + payments) ================= */
+/* ================= CATEGORIES (18 useful types + paid one-QR page, grouped by job) ================= */
 /* field: [key, label, type, placeholder, required, help]  type: text|url|tel|number|textarea|select:...|datetime */
 var GROUPS = [
-  { id:"A", name:"Links & text" },
-  { id:"B", name:"Social & profiles" },
-  { id:"C", name:"Business & contact" },
-  { id:"D", name:"Payments" },
-  { id:"E", name:"Location & Wi-Fi" },
-  { id:"F", name:"Pages & files" }
+  { id:"A", name:"Get paid" },
+  { id:"B", name:"Get customers to contact you" },
+  { id:"C", name:"Grow your business" },
+  { id:"D", name:"Social profiles" },
+  { id:"E", name:"Handy at home and events" },
+  { id:"F", name:"One QR for everything" }
 ];
 var CATEGORIES = [
- { id:"url", group:"A", label:"Website / any link", h1:"Free QR Code Generator — Link to QR Code", hint:"Paste any link. Scanning the QR opens it.",
-   fields:[["url","Link (URL)","url","https://yourwebsite.com",1,"We add https:// if you leave it out."]],
+ { id:"upi", group:"A", label:"UPI payment", h1:"UPI QR Code Generator", hint:"For a plain payment QR. For shop posters, use the UPI poster maker from the menu.",
+   fields:[["pa","UPI ID","text","yourshop@okaxis",1,""],["pn","Name customers will see","text","Your Shop Name",1,""],["am","Amount ₹ (optional)","number","",0,""],["tn","Note (optional)","text","Bill payment",0,""]],
+   build:function(v){ return buildUpiPayload(v.pa, v.pn, v.am, v.tn); } },
+ { id:"payment-link", group:"A", label:"Payment link", h1:"Payment Link QR Code Generator", hint:"Paste a payment link from your payment provider (Razorpay, Stripe, Paytm or any other).",
+   fields:[["url","Payment link","url","https://rzp.io/l/…",1,""]],
    build:function(v){ return ensureHttps(v.url); } },
- { id:"text", group:"A", label:"Plain text", h1:"Text QR Code Generator", hint:"Any text up to 1000 characters — a note, a code, a message.",
-   fields:[["text","Your text","textarea","Type or paste your text…",1,""]],
-   build:function(v){ return String(v.text||"").slice(0,1000); } },
- { id:"email", group:"A", label:"Email", h1:"Email QR Code Generator", hint:"Scanning opens a pre-written email.",
-   fields:[["to","Send to (email address)","email","name@example.com",1,""],["subject","Subject","text","Enquiry from your QR code",0,""],["body","Message","textarea","Hi, I saw your QR code and…",0,""]],
-   build:function(v){ var q=[]; if(v.subject) q.push("subject="+enc(v.subject)); if(v.body) q.push("body="+enc(v.body)); return "mailto:"+String(v.to||"").trim()+(q.length?"?"+q.join("&"):""); } },
- { id:"phone", group:"A", label:"Phone call", h1:"Phone Number QR Code Generator", hint:"Scanning starts a call to your number.",
-   fields:[["cc","Country code","text","+91",1,""],["number","Phone number","tel","98XXXXXXXX",1,""]],
-   build:function(v){ return "tel:"+String(v.cc||"").replace(/[^+\d]/g,"")+String(v.number||"").replace(/[^\d]/g,""); } },
- { id:"sms", group:"A", label:"SMS", h1:"SMS QR Code Generator", hint:"Scanning opens a pre-written text message.",
-   fields:[["number","Phone number (with country code)","tel","+91 98XXXXXXXX",1,""],["message","Message","text","Hi, I want to know more",0,""]],
-   build:function(v){ return "SMSTO:"+String(v.number||"").replace(/[\s-]/g,"")+":"+String(v.message||""); } },
- { id:"app", group:"A", label:"App download", h1:"App Download QR Code Generator", hint:"Free version: the QR opens your Play Store link. A smart QR that detects iPhone vs Android arrives with paid plans.",
-   fields:[["android","Android (Play Store) link","url","https://play.google.com/store/apps/details?id=…",1,""],["ios","iPhone (App Store) link — kept for the smart version","url","https://apps.apple.com/app/…",0,""]],
-   build:function(v){ return ensureHttps(v.android); } },
  { id:"whatsapp", group:"B", label:"WhatsApp chat", h1:"WhatsApp QR Code Generator", hint:"Scanning opens a chat with you on WhatsApp, with your message ready.",
    fields:[["cc","Country code","text","91",1,""],["number","WhatsApp number","tel","98XXXXXXXX",1,""],["message","Prefilled message (optional)","text","Hi! I found you through your QR code.",0,""]],
    build:function(v){ var base="https://wa.me/"+String(v.cc||"").replace(/[^\d]/g,"")+String(v.number||"").replace(/[^\d]/g,""); return v.message? base+"?text="+enc(v.message) : base; } },
- { id:"whatsapp-group", group:"B", label:"WhatsApp group / channel", h1:"WhatsApp Group QR Code Generator", hint:"Paste your group or channel invite link.",
-   fields:[["url","Invite link","url","https://chat.whatsapp.com/…",1,""]],
-   build:function(v){ return ensureHttps(v.url); } },
- { id:"instagram", group:"B", label:"Instagram profile", h1:"Instagram QR Code Generator", hint:"Your Instagram username — no @ needed.",
-   fields:[["username","Instagram username","text","yourshopname",1,""]],
-   build:function(v){ return "https://instagram.com/"+stripAt(v.username); } },
- { id:"linkedin", group:"B", label:"LinkedIn profile", h1:"LinkedIn QR Code Generator", hint:"Paste your profile link, or just the name part after /in/.",
-   fields:[["profile","Profile URL or name","text","https://linkedin.com/in/yourname",1,""]],
-   build:function(v){ var s=slugFromUrl(v.profile,"/in/"); return "https://linkedin.com/in/"+(s||stripAt(v.profile)); } },
- { id:"linkedin-company", group:"B", label:"LinkedIn company", h1:"LinkedIn Company QR Code Generator", hint:"Your company page name, or its full link.",
-   fields:[["company","Company URL or name","text","https://linkedin.com/company/yourcompany",1,""]],
-   build:function(v){ var s=slugFromUrl(v.company,"/company/"); return "https://linkedin.com/company/"+(s||stripAt(v.company)); } },
- { id:"facebook", group:"B", label:"Facebook page", h1:"Facebook QR Code Generator", hint:"Your page name or its full link.",
-   fields:[["page","Page name or URL","text","https://facebook.com/yourpage",1,""]],
-   build:function(v){ var u=String(v.page||"").trim(); return /^https?:\/\//i.test(u)? u : "https://facebook.com/"+stripAt(u); } },
- { id:"x", group:"B", label:"X (Twitter)", h1:"X (Twitter) QR Code Generator", hint:"Your X username — no @ needed.",
-   fields:[["username","X username","text","yourhandle",1,""]],
-   build:function(v){ return "https://x.com/"+stripAt(v.username); } },
- { id:"youtube", group:"B", label:"YouTube channel / video", h1:"YouTube QR Code Generator", hint:"Paste a channel or video link.",
-   fields:[["url","YouTube link","url","https://youtube.com/@yourchannel",1,""]],
-   build:function(v){ return ensureHttps(v.url); } },
- { id:"telegram", group:"B", label:"Telegram", h1:"Telegram QR Code Generator", hint:"Your Telegram username or group name.",
-   fields:[["name","Username or group name","text","yourname",1,""]],
-   build:function(v){ var u=String(v.name||"").trim(); return /^https?:\/\//i.test(u)? u : "https://t.me/"+stripAt(u); } },
- { id:"snapchat", group:"B", label:"Snapchat", h1:"Snapchat QR Code Generator", hint:"Your Snapchat username.",
-   fields:[["username","Snapchat username","text","yourusername",1,""]],
-   build:function(v){ return "https://snapchat.com/add/"+stripAt(v.username); } },
- { id:"pinterest", group:"B", label:"Pinterest", h1:"Pinterest QR Code Generator", hint:"Your Pinterest username.",
-   fields:[["username","Pinterest username","text","yourusername",1,""]],
-   build:function(v){ return "https://pinterest.com/"+stripAt(v.username); } },
- { id:"threads", group:"B", label:"Threads", h1:"Threads QR Code Generator", hint:"Your Threads username — no @ needed.",
-   fields:[["username","Threads username","text","yourusername",1,""]],
-   build:function(v){ return "https://threads.net/@"+stripAt(v.username); } },
- { id:"spotify", group:"B", label:"Spotify", h1:"Spotify QR Code Generator", hint:"Paste a profile, song or playlist link.",
-   fields:[["url","Spotify link","url","https://open.spotify.com/…",1,""]],
-   build:function(v){ return ensureHttps(v.url); } },
- { id:"github", group:"B", label:"GitHub", h1:"GitHub QR Code Generator", hint:"Your GitHub username or profile link.",
-   fields:[["user","Username or profile URL","text","yourusername",1,""]],
-   build:function(v){ var u=String(v.user||"").trim(); return /^https?:\/\//i.test(u)? u : "https://github.com/"+stripAt(u); } },
- { id:"behance", group:"B", label:"Behance", h1:"Behance QR Code Generator", hint:"Paste your Behance profile or project link.",
-   fields:[["url","Behance link","url","https://behance.net/yourname",1,""]],
-   build:function(v){ return ensureHttps(v.url); } },
- { id:"vcard", group:"C", label:"Contact card (vCard)", h1:"vCard QR Code Generator — Contact Card", hint:"Scanning saves your contact to the phone.",
+ { id:"phone", group:"B", label:"Phone call", h1:"Phone Number QR Code Generator", hint:"Scanning starts a call to your number.",
+   fields:[["cc","Country code","text","+91",1,""],["number","Phone number","tel","98XXXXXXXX",1,""]],
+   build:function(v){ return "tel:"+String(v.cc||"").replace(/[^+\d]/g,"")+String(v.number||"").replace(/[^\d]/g,""); } },
+ { id:"vcard", group:"B", label:"Contact card (vCard)", h1:"vCard QR Code Generator — Contact Card", hint:"Scanning saves your contact to the phone.",
    fields:[["name","Full name","text","Your Name",1,""],["phone","Phone","tel","+91 98XXXXXXXX",1,""],["email","Email","email","name@example.com",0,""],["company","Company","text","Your Business",0,""],["title","Job title","text","Owner",0,""],["website","Website","url","https://yourwebsite.com",0,""],["address","Address","text","Shop 1, Main Market, Delhi",0,""]],
    build:function(v){ var L=["BEGIN:VCARD","VERSION:3.0","FN:"+v.name,"N:"+v.name+";;;;"]; if(v.company)L.push("ORG:"+v.company); if(v.title)L.push("TITLE:"+v.title); if(v.phone)L.push("TEL;TYPE=CELL:"+v.phone); if(v.email)L.push("EMAIL:"+v.email); if(v.website)L.push("URL:"+ensureHttps(v.website)); if(v.address)L.push("ADR:;;"+v.address+";;;;"); L.push("END:VCARD"); return L.join("\n"); } },
+ { id:"email", group:"B", label:"Email", h1:"Email QR Code Generator", hint:"Scanning opens a pre-written email.",
+   fields:[["to","Send to (email address)","email","name@example.com",1,""],["subject","Subject","text","Enquiry from your QR code",0,""],["body","Message","textarea","Hi, I saw your QR code and…",0,""]],
+   build:function(v){ var q=[]; if(v.subject) q.push("subject="+enc(v.subject)); if(v.body) q.push("body="+enc(v.body)); return "mailto:"+String(v.to||"").trim()+(q.length?"?"+q.join("&"):""); } },
  { id:"google-review", group:"C", label:"Google review request", h1:"Google Review QR Code Generator", hint:"Scanning opens your Google review form. Find your Place ID in Google's Place ID finder (search your business, copy the ID that starts with ChIJ).",
    fields:[["placeid","Google Place ID","text","ChIJ…",1,""]],
    build:function(v){ return "https://search.google.com/local/writereview?placeid="+enc(v.placeid); } },
  { id:"menu", group:"C", label:"Menu", h1:"Menu QR Code Generator", hint:"Link to your menu page or an online PDF. (Hosting the PDF for you arrives with paid plans.)",
    fields:[["url","Menu link","url","https://yourwebsite.com/menu",1,""]],
    build:function(v){ return ensureHttps(v.url); } },
- { id:"resume", group:"C", label:"Resume / portfolio", h1:"Resume QR Code Generator", hint:"Link to your resume or portfolio page — ideal on a visiting card or at the top of a printed CV.",
-   fields:[["url","Resume / portfolio link","url","https://yourwebsite.com/resume",1,""]],
-   build:function(v){ return ensureHttps(v.url); } },
- { id:"calendar", group:"C", label:"Calendar event", h1:"Calendar Event QR Code Generator", hint:"Scanning adds the event to the phone's calendar.",
-   fields:[["title","Event title","text","My Event",1,""],["start","Starts","datetime","",1,""],["end","Ends","datetime","",1,""],["location","Location","text","Venue, City",0,""],["desc","Description","text","",0,""]],
-   build:function(v){ function f(s){ return String(s||"").replace(/[-:]/g,"").replace("T","T")+"00"; } var L=["BEGIN:VEVENT","SUMMARY:"+v.title,"DTSTART:"+f(v.start),"DTEND:"+f(v.end)]; if(v.location)L.push("LOCATION:"+v.location); if(v.desc)L.push("DESCRIPTION:"+v.desc); L.push("END:VEVENT"); return L.join("\n"); } },
- { id:"upi", group:"D", label:"UPI payment", h1:"UPI QR Code Generator", hint:"For a plain payment QR. For shop posters, use the UPI poster maker from the menu.",
-   fields:[["pa","UPI ID","text","yourshop@okaxis",1,""],["pn","Name customers will see","text","Your Shop Name",1,""],["am","Amount ₹ (optional)","number","",0,""],["tn","Note (optional)","text","Bill payment",0,""]],
-   build:function(v){ return buildUpiPayload(v.pa, v.pn, v.am, v.tn); } },
- { id:"paypal", group:"D", label:"PayPal.me", h1:"PayPal QR Code Generator", hint:"Your PayPal.me link, with an optional amount.",
-   fields:[["user","PayPal.me username","text","yourname",1,""],["amount","Amount (optional)","number","",0,""],["currency","Currency","text","USD",0,""]],
-   build:function(v){ var u="https://paypal.me/"+stripAt(v.user); if(v.amount){ u+="/"+String(v.amount).trim(); if(v.currency) u+=String(v.currency).trim().toUpperCase(); } return u; } },
- { id:"payment-link", group:"D", label:"Payment link", h1:"Payment Link QR Code Generator", hint:"Paste a payment link from your payment provider (Razorpay, Stripe, Paytm or any other).",
-   fields:[["url","Payment link","url","https://rzp.io/l/…",1,""]],
-   build:function(v){ return ensureHttps(v.url); } },
- { id:"maps", group:"E", label:"Location (Google Maps)", h1:"Google Maps QR Code Generator — Location QR", hint:"Type your address or shop name, or paste a Maps link. Scanning opens directions.",
+ { id:"maps", group:"C", label:"Location (Google Maps)", h1:"Google Maps QR Code Generator — Location QR", hint:"Type your address or shop name, or paste a Maps link. Scanning opens directions.",
    fields:[["place","Address, shop name, or Maps link","text","Your Shop, Main Market, Delhi",1,""]],
    build:function(v){ var u=String(v.place||"").trim(); if(/^https?:\/\//i.test(u)) return u; return "https://www.google.com/maps/search/?api=1&query="+enc(u); } },
- { id:"geo", group:"E", label:"Coordinates", h1:"Location Coordinates QR Code Generator", hint:"Latitude and longitude — scanning opens the spot in the phone's map app.",
-   fields:[["lat","Latitude","text","28.6139",1,""],["lng","Longitude","text","77.2090",1,""]],
-   build:function(v){ return "geo:"+String(v.lat||"").trim()+","+String(v.lng||"").trim(); } },
+ { id:"url", group:"C", label:"Website / any link", h1:"Free QR Code Generator — Link to QR Code", hint:"Paste any link. Scanning the QR opens it. Works for any link — a Telegram, X, Spotify, Pinterest or portfolio page, and anything else with a web address.",
+   fields:[["url","Link (URL)","url","https://yourwebsite.com",1,"We add https:// if you leave it out. Use this for Telegram, X, Spotify, Pinterest, portfolio pages and any other link."]],
+   build:function(v){ return ensureHttps(v.url); } },
+ { id:"app", group:"C", label:"App download", h1:"App Download QR Code Generator", hint:"Free version: the QR opens your Play Store link. A smart QR that detects iPhone vs Android arrives with paid plans.",
+   fields:[["android","Android (Play Store) link","url","https://play.google.com/store/apps/details?id=…",1,""],["ios","iPhone (App Store) link — kept for the smart version","url","https://apps.apple.com/app/…",0,""]],
+   build:function(v){ return ensureHttps(v.android); } },
+ { id:"instagram", group:"D", label:"Instagram profile", h1:"Instagram QR Code Generator", hint:"Your Instagram username — no @ needed.",
+   fields:[["username","Instagram username","text","yourshopname",1,""]],
+   build:function(v){ return "https://instagram.com/"+stripAt(v.username); } },
+ { id:"facebook", group:"D", label:"Facebook page", h1:"Facebook QR Code Generator", hint:"Your page name or its full link.",
+   fields:[["page","Page name or URL","text","https://facebook.com/yourpage",1,""]],
+   build:function(v){ var u=String(v.page||"").trim(); return /^https?:\/\//i.test(u)? u : "https://facebook.com/"+stripAt(u); } },
+ { id:"youtube", group:"D", label:"YouTube channel / video", h1:"YouTube QR Code Generator", hint:"Paste a channel or video link.",
+   fields:[["url","YouTube link","url","https://youtube.com/@yourchannel",1,""]],
+   build:function(v){ return ensureHttps(v.url); } },
+ { id:"linkedin", group:"D", label:"LinkedIn profile", h1:"LinkedIn QR Code Generator", hint:"Paste your profile link, or just the name part after /in/.",
+   fields:[["profile","Profile URL or name","text","https://linkedin.com/in/yourname",1,""]],
+   build:function(v){ var s=slugFromUrl(v.profile,"/in/"); return "https://linkedin.com/in/"+(s||stripAt(v.profile)); } },
+ { id:"whatsapp-group", group:"D", label:"WhatsApp group / channel", h1:"WhatsApp Group QR Code Generator", hint:"Paste your group or channel invite link.",
+   fields:[["url","Invite link","url","https://chat.whatsapp.com/…",1,""]],
+   build:function(v){ return ensureHttps(v.url); } },
  { id:"wifi", group:"E", label:"Wi-Fi", h1:"Wi-Fi QR Code Generator", hint:"Guests scan and join — no spelling out the password. The password stays in the QR only; it is never sent to us.",
    fields:[["ssid","Network name (SSID)","text","MyWiFi",1,""],["password","Password","text","",0,""],["security","Security","select:WPA,WEP,None","WPA",1,""],["hidden","Hidden network","select:No,Yes","No",0,""]],
    build:function(v){ var sec = v.security==="None" ? "nopass" : v.security; var s="WIFI:T:"+sec+";S:"+escWifi(v.ssid)+";"; if(sec!=="nopass") s+="P:"+escWifi(v.password)+";"; s+="H:"+(v.hidden==="Yes"?"true":"false")+";;"; return s; } },
+ { id:"calendar", group:"E", label:"Calendar event", h1:"Calendar Event QR Code Generator", hint:"Scanning adds the event to the phone's calendar.",
+   fields:[["title","Event title","text","My Event",1,""],["start","Starts","datetime","",1,""],["end","Ends","datetime","",1,""],["location","Location","text","Venue, City",0,""],["desc","Description","text","",0,""]],
+   build:function(v){ function f(s){ return String(s||"").replace(/[-:]/g,"").replace("T","T")+"00"; } var L=["BEGIN:VEVENT","SUMMARY:"+v.title,"DTSTART:"+f(v.start),"DTEND:"+f(v.end)]; if(v.location)L.push("LOCATION:"+v.location); if(v.desc)L.push("DESCRIPTION:"+v.desc); L.push("END:VEVENT"); return L.join("\n"); } },
  { id:"linkpage-cat", group:"F", label:"Link-in-one-page", h1:"Link Page — One QR for All Your Links", hint:"Our paid product — the builder opens as a free preview.",
    fields:[], build:function(){ return ""; }, linkpage:true }
 ];
@@ -1043,12 +1001,13 @@ function buildUpiPayload(pa, pn, am, tn){
   if(tn) q.push("tn=" + enc(tn));
   return "upi://pay?" + q.join("&");
 }
-function catById(id){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].id===id) return CATEGORIES[i]; return CATEGORIES[0]; }
+function catById(id){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].id===id) return CATEGORIES[i]; for(var j=0;j<CATEGORIES.length;j++) if(CATEGORIES[j].id==="url") return CATEGORIES[j]; return CATEGORIES[0]; }
+function catExists(id){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].id===id) return true; return false; }
 </script>
 <script>
 /* ================= STATE ================= */
 var state = { cat:"url", payload:"", logoUrl:null, logoName:"", upiLogoUrl:null, debounce:null };
-try{ var last = localStorage.getItem("qrm_last_cat"); if(last && catById(last) && !catById(last).linkpage) state.cat = last; }catch(e){}
+try{ var last = localStorage.getItem("qrm_last_cat"); if(last && catExists(last) && !catById(last).linkpage) state.cat = last; }catch(e){}
 
 /* ================= CATEGORY CHIPS ================= */
 function renderChips(){
@@ -1140,6 +1099,7 @@ function updateQr(){
   $('smartPrompt').classList.toggle('show', !!payload);
 }
 function selectCategory(id, scroll){
+  if(!catExists(id)) id = "url";
   var cat = catById(id);
   if(cat.linkpage){ showView('linkpage'); return; }
   state.cat = id;
@@ -1773,7 +1733,7 @@ document.querySelectorAll('[data-nav]').forEach(function(el){
 
 /* ================= LEGAL & INFO PAGES ================= */
 var LEGAL = {
-  about:{ title:"About " + SITE_CONFIG.siteName, body:"<p>" + SITE_CONFIG.siteName + " is a free QR code maker for small Indian businesses and everyday people who want a working QR in under 30 seconds — no signup, no jargon, no watermark.</p><p>The free tools run entirely in your browser: a website link, WhatsApp chat, UPI payment, Wi-Fi, contact card and dozens more QR types, plus printable UPI posters for shop counters. Because static QR codes carry their destination inside the pattern itself, they never expire and never depend on this website.</p><p>Hosted link pages, smart QRs you can edit after printing, and scan analytics arrive in the next launch phase, with optional paid plans for people who need them. Basic QRs stay free forever.</p>" },
+  about:{ title:"About " + SITE_CONFIG.siteName, body:"<p>" + SITE_CONFIG.siteName + " is a free QR code maker for small Indian businesses and everyday people who want a working QR in under 30 seconds — no signup, no jargon, no watermark.</p><p>The free tools run entirely in your browser: a website link, WhatsApp chat, UPI payment, Wi-Fi, contact card and 18 focused QR types in all, plus printable UPI posters for shop counters. Because static QR codes carry their destination inside the pattern itself, they never expire and never depend on this website.</p><p>Hosted link pages, smart QRs you can edit after printing, and scan analytics arrive in the next launch phase, with optional paid plans for people who need them. Basic QRs stay free forever.</p>" },
   contact:{ title:"Contact us", body:"<p>Email us at <a href='mailto:" + SITE_CONFIG.contactEmail + "'>" + SITE_CONFIG.contactEmail + "</a> for help with a QR, a poster, or a question about the upcoming plans.</p><p>For anything about a payment itself — a failed transfer, a wrong amount — please contact your bank or UPI app. We create QR images only and never handle money, so we cannot trace or reverse a payment.</p>" },
   privacy:{ title:"Privacy Policy (summary)", body:"<p><strong>The short version:</strong> the free QR tools run in your browser. What you type — links, phone numbers, Wi-Fi passwords, UPI IDs — is never sent to or stored on our servers.</p><p>When hosted pages launch, we will store only what a page owner enters to build their page, and scan counts will record device type, operating system, country and city — never a full IP address. Page owners will be able to export or delete their account and data from their dashboard.</p><p>This summary will be replaced by the full policy, written to match India's Digital Personal Data Protection Act, 2023 and GDPR basics, and reviewed by a lawyer before the public launch of hosted pages.</p>" },
   terms:{ title:"Terms of Service (summary)", body:"<p>You are responsible for the content of every QR code and page you create. Do not create QRs or pages that impersonate a bank, a payment app, a government body or any brand; that promote fraud, KYC or refund scams, lotteries or other illegal activity; or that link to harmful or unlawful content. We may remove pages that break these rules.</p><p>Static QR codes are generated on your device and are yours to use. We provide the tools as-is and are not responsible for payments made by scanning a QR — always verify the payee name in your payment app.</p><p>This summary will be replaced by full terms before the public launch of hosted pages.</p>" },
@@ -1792,9 +1752,9 @@ function showLegal(key){
 /* ================= FOOTER ================= */
 (function buildFooter(){
   var cols = [
-    { h:"QR codes", links: CATEGORIES.filter(function(c){return c.group==="A"||c.group==="B";}).slice(0,10).map(function(c){ return { t:c.label, cat:c.id }; }) },
-    { h:"Business & payments", links: CATEGORIES.filter(function(c){return c.group==="C"||c.group==="D"||c.group==="E";}).slice(0,10).map(function(c){ return { t:c.label, cat:c.id }; }).concat([{ t:"UPI poster maker", nav:"upi" }]) },
-    { h:"Tools", links:[ { t:"UPI QR + poster", nav:"upi" }, { t:"Link page — one QR", nav:"linkpage" }, { t:"Pricing", nav:"pricing" }, { t:"Guides & knowledge base", nav:"blog" }, { t:"Home", nav:"home" } ] },
+    { h:"Get paid & contact", links: CATEGORIES.filter(function(c){return c.group==="A"||c.group==="B";}).map(function(c){ return { t:c.label, cat:c.id }; }) },
+    { h:"Grow & social", links: CATEGORIES.filter(function(c){return c.group==="C"||c.group==="D";}).map(function(c){ return { t:c.label, cat:c.id }; }) },
+    { h:"Handy & tools", links: CATEGORIES.filter(function(c){return c.group==="E";}).map(function(c){ return { t:c.label, cat:c.id }; }).concat([ { t:"UPI QR + poster", nav:"upi" }, { t:"Link page — one QR", nav:"linkpage" }, { t:"Pricing", nav:"pricing" }, { t:"Guides & knowledge base", nav:"blog" }, { t:"Home", nav:"home" } ]) },
     { h:"Company & legal", links:[ { t:"About", legal:"about" }, { t:"Contact", legal:"contact" }, { t:"Privacy Policy", legal:"privacy" }, { t:"Terms of Service", legal:"terms" }, { t:"Refund Policy", legal:"refund" }, { t:"Acceptable Use", legal:"acceptable" }, { t:"Disclaimer", legal:"disclaimer" }, { t:"Report a page", legal:"report" } ] }
   ];
   var host = $('footerGrid'); host.innerHTML = "";
