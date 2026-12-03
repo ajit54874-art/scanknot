@@ -60,15 +60,21 @@ header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);ba
 .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--primary);display:grid;place-items:center;flex:none}
 .logo-mark svg{width:20px;height:20px}
 nav.main-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-nav.main-nav a,nav.main-nav button.navlink{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;padding:10px 12px;border-radius:8px;background:none;border:0;cursor:pointer;min-height:44px}
-nav.main-nav a:hover,nav.main-nav button.navlink:hover{background:var(--bg-soft);color:var(--primary)}
+nav.main-nav a,.header-login{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;padding:10px 12px;border-radius:8px;background:none;border:0;cursor:pointer;min-height:44px}
+nav.main-nav a:hover,.header-login:hover{background:var(--bg-soft);color:var(--primary)}
 .login-soon{border:1px solid var(--line) !important;color:var(--ink-faint) !important}
+.header-login{white-space:nowrap;flex:none}
+.login-soon-txt::before{content:" · "}
 /* Hero */
 .hero{padding:34px 0 8px;text-align:left}
 .hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
 .hero p.sub{font-size:1.08rem;color:var(--ink-soft);margin:0 0 6px;max-width:640px}
 .lang-switch{margin:4px 0 0;font-size:.95rem}
 .lang-switch a{font-weight:600}
+.lang-toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex:none;background:#fff}
+.lang-toggle a{padding:7px 11px;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--ink-soft);min-height:38px;display:inline-flex;align-items:center;line-height:1.1;white-space:nowrap}
+.lang-toggle a.active{background:var(--primary);color:#fff}
+@media(max-width:560px){.header-in{gap:8px}.logo{font-size:1.02rem}.logo-mark{width:30px;height:30px}nav.main-nav a,nav.main-nav button.navlink{padding:9px 6px;font-size:.86rem}.lang-toggle a{padding:6px 8px;font-size:.8rem;min-height:36px}}
 /* Hindi (Devanagari) content: system font fallbacks only, no web font download.
    Inter has no Devanagari glyphs, so the browser falls back per character. */
 [lang="hi"]{font-family:'Inter',"Noto Sans Devanagari","Nirmala UI","Mangal","Devanagari MT",system-ui,-apple-system,'Segoe UI',sans-serif;overflow-wrap:break-word}
@@ -321,7 +327,31 @@ a.blog-card{text-decoration:none}
 .hosted-btn.light{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line)}
 .hosted-foot{color:var(--ink-faint);font-size:.82rem;margin-top:22px}
 body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .sticky-bar{display:none !important}
+/* Header on phones: one nowrap top row (logo, language switch, login) plus a
+   single scrollable nav row beneath it. Desktop layout above is unchanged. */
+@media(max-width:860px){
+  .header-in{flex-wrap:wrap;gap:4px 8px;min-height:0;padding-top:8px;padding-bottom:6px}
+  .logo{order:1;flex:none}
+  .lang-toggle{order:2;margin-left:auto}
+  .header-login{order:3}
+  nav.main-nav{order:4;flex:1 1 100%;width:100%;max-width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  nav.main-nav::-webkit-scrollbar{display:none;width:0;height:0}
+  nav.main-nav a{white-space:nowrap;flex:none}
+}
+@media(max-width:560px){
+  .header-in{gap:4px 6px;padding-top:7px;padding-bottom:5px}
+  .logo{font-size:.95rem;gap:6px}
+  .logo-mark{width:28px;height:28px}
+  .lang-toggle a{padding:6px 7px;font-size:.79rem;min-height:34px}
+  .header-login{padding:6px 6px;font-size:.82rem;min-height:36px;display:inline-flex;align-items:center;line-height:1.1}
+  .login-soon-txt::before{content:""}
+  .login-soon-txt{background:var(--warn-soft);color:#92400E;border-radius:999px;padding:3px 6px;font-size:.64rem;font-weight:700;margin-left:5px;white-space:nowrap;line-height:1.25}
+  nav.main-nav a{padding:7px 8px;font-size:.88rem;min-height:38px;display:inline-flex;align-items:center}
+}
 </style>
+<link rel="alternate" hreflang="en" href="https://scanknot.com/qr/whatsapp-group/" />
+<link rel="alternate" hreflang="hi" href="https://scanknot.com/hi/qr/whatsapp-group/" />
+<link rel="alternate" hreflang="x-default" href="https://scanknot.com/qr/whatsapp-group/" />
 <meta name="google-adsense-account" content="ca-pub-4808765396246591">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4808765396246591" crossorigin="anonymous"></script>
 <style id="sk-boot">main{visibility:hidden}</style>
@@ -332,14 +362,15 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 <header class="site">
   <div class="wrap header-in">
     <a class="logo" href="/" data-nav="home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 18h3v3h-3z"/></svg></span><span id="logoText">ScanKnot</span></a>
+    <div class="lang-toggle" role="group" aria-label="Language"><a href="/" id="langEn" class="active">EN</a><a href="/hi/" id="langHi" lang="hi">हिंदी</a></div>
     <nav class="main-nav" aria-label="Main">
       <a href="/" data-nav="home">QR Codes</a>
       <a href="/upi-poster/" data-nav="upi">UPI QR</a>
       <a href="/one-qr/" data-nav="linkpage">Link Page</a>
       <a href="/pricing/" data-nav="pricing">Pricing</a>
       <a href="/guides/" data-nav="blog">Guides</a>
-      <button type="button" class="navlink login-soon" id="loginBtn" title="Login is coming soon">Log in · Coming soon</button>
     </nav>
+    <button type="button" class="navlink login-soon header-login" id="loginBtn" title="Login is coming soon"><span class="login-main">Log in</span><span class="login-soon-txt">Coming soon</span></button>
   </div>
 </header>
 
@@ -353,12 +384,12 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
         <h1 id="toolH1">Free QR Code Generator: Link to QR Code</h1>
         <p class="sub" id="heroSub">Free QR codes for everything. Take payments, share links and print stands, with no signup.</p>
         <p class="lang-switch" id="langSwitch" hidden></p>
-        <div class="trust-row">
+        <div class="trust-row" id="trustRow">
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> No signup</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Made in your browser, nothing is uploaded</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Static QRs never expire</span>
         </div>
-        <div class="stats">
+        <div class="stats" id="statsRow">
           <div class="stat"><strong data-count="18">18</strong><span>QR types, all free</span></div>
           <div class="stat"><strong data-count="10">10</strong><span>poster languages</span></div>
           <div class="stat"><strong data-count="300">300</strong><span>DPI print posters</span></div>
@@ -383,9 +414,9 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
           </svg>
           <div class="scanline"></div>
         </div>
-        <span class="float-chip fc1">UPI payments</span>
-        <span class="float-chip fc2">WhatsApp chat</span>
-        <span class="float-chip fc3">Menus &amp; Wi-Fi</span>
+        <span class="float-chip fc1" id="fc1">UPI payments</span>
+        <span class="float-chip fc2" id="fc2">WhatsApp chat</span>
+        <span class="float-chip fc3" id="fc3">Menus &amp; Wi-Fi</span>
       </div>
     </div>
 
@@ -401,8 +432,8 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
       </div>
 
       <div class="panel preview-panel" id="previewPanel">
-        <h2>Your QR code</h2>
-        <p class="hint">Updates live as you type.</p>
+        <h2 id="previewTitle">Your QR code</h2>
+        <p class="hint" id="previewHint">Updates live as you type.</p>
         <div class="qr-stage">
           <div class="qr-frame" id="qrFrame">
             <div id="qrBox" role="img" aria-label="QR code preview"></div>
@@ -411,25 +442,25 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
           <span class="scan-badge ok" id="scanBadge">✓ Scan-safe</span>
           <p class="scan-notes" id="scanNotes">Good contrast, plain background, full quiet zone.</p>
           <div class="payload-box">
-            <label for="payloadText">What this QR contains (check before you print)</label>
+            <label for="payloadText" id="payloadLabel">What this QR contains (check before you print)</label>
             <textarea id="payloadText" readonly rows="2"></textarea>
             <div class="len-warn" id="lenWarn">This QR holds a lot of data (over 300 characters), so its dots are dense and some phones may struggle. Shorten the text, or use a shorter link.</div>
           </div>
         </div>
 
         <div class="designer">
-          <h3>Design it (free options)</h3>
+          <h3 id="designTitle">Design it (free options)</h3>
           <div class="row">
-            <label class="mini">QR colour <input type="color" id="fgColor" value="#0F172A" /></label>
-            <label class="mini">Background <input type="color" id="bgColor" value="#FFFFFF" /></label>
-            <label class="mini">Dot style
+            <label class="mini"><span id="dlFg">QR colour</span> <input type="color" id="fgColor" value="#0F172A" /></label>
+            <label class="mini"><span id="dlBg">Background</span> <input type="color" id="bgColor" value="#FFFFFF" /></label>
+            <label class="mini"><span id="dlDot">Dot style</span>
               <select id="dotStyle">
                 <option value="square">Square</option>
                 <option value="rounded">Rounded</option>
                 <option value="dots">Dots</option>
               </select>
             </label>
-            <label class="mini">Corners
+            <label class="mini"><span id="dlCorner">Corners</span>
               <select id="cornerStyle">
                 <option value="square">Square</option>
                 <option value="extra-rounded">Rounded</option>
@@ -437,23 +468,23 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
             </label>
           </div>
           <div class="row">
-            <label class="mini">Frame
+            <label class="mini"><span id="dlFrame">Frame</span>
               <select id="frameStyle">
                 <option value="none">No frame</option>
                 <option value="scanme">“Scan me”</option>
                 <option value="scantopay">“Scan to pay”</option>
               </select>
             </label>
-            <label class="mini">Download size
+            <label class="mini"><span id="dlSizeLbl">Download size</span>
               <select id="dlSize">
                 <option value="512">512 px: screen &amp; chat</option>
                 <option value="1024" selected>1024 px: print</option>
               </select>
             </label>
           </div>
-          <label class="field" style="margin-bottom:4px"><span>Logo in the centre (optional)</span>
+          <label class="field" style="margin-bottom:4px"><span id="logoLbl">Logo in the centre (optional)</span>
             <input type="file" id="logoFile" accept="image/png,image/jpeg" />
-            <small>Kept small (max 20% of the QR) and error protection is raised automatically so the code still scans. The logo never leaves your device.</small>
+            <small id="logoHelp">Kept small (max 20% of the QR) and error protection is raised automatically so the code still scans. The logo never leaves your device.</small>
           </label>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" id="downloadBtn">Download PNG</button>
@@ -476,25 +507,25 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     <div class="ad-slot" data-ad-slot="toolBelow" aria-hidden="true"></div>
 
     <section class="block">
-      <h2>Make a QR for your shop</h2>
-      <p class="lede">Two tools built for small businesses: the UPI poster is free, and the one-QR page is our paid product, preview it free below.</p>
+      <h2 id="shopTitle">Make a QR for your shop</h2>
+      <p class="lede" id="shopLede">Two tools built for small businesses: the UPI poster is free, and the one-QR page is our paid product, preview it free below.</p>
       <div class="feature-cards">
         <div class="feature-card">
-          <h3>UPI QR with printable poster <span class="badge-free">Free</span></h3>
-          <p>Enter your UPI ID and name, pick a sticker, counter card, poster or table stand, and download a print-ready PNG at 300 DPI, in English plus nine regional languages.</p>
-          <a class="btn btn-green" href="/upi-poster/" data-nav="upi">Make a UPI QR poster</a>
+          <h3 id="cardUpTitle">UPI QR with printable poster <span class="badge-free">Free</span></h3>
+          <p id="cardUpText">Enter your UPI ID and name, pick a sticker, counter card, poster or table stand, and download a print-ready PNG at 300 DPI, in English plus nine regional languages.</p>
+          <a class="btn btn-green" href="/upi-poster/" data-nav="upi" id="cardUpBtn">Make a UPI QR poster</a>
         </div>
         <div class="feature-card">
-          <h3>One QR for all your links <span class="badge-soon">Paid: Pro</span></h3>
-          <p>Pay, WhatsApp, location, menu and social links on one clean mobile page behind a single QR. This is our paid product (<span class="lp-price">Pro plan</span>): build and preview it free, and publishing the QR and poster for your customers is part of the plan. Payments are not connected yet, so plans can't be bought on this page today.</p>
-          <a class="btn btn-ghost" href="/one-qr/" data-nav="linkpage">Preview the one-QR builder</a>
+          <h3 id="cardOneTitle">One QR for all your links <span class="badge-soon">Paid: Pro</span></h3>
+          <p id="cardOneText">Pay, WhatsApp, location, menu and social links on one clean mobile page behind a single QR. This is our paid product (<span class="lp-price">Pro plan</span>): build and preview it free, and publishing the QR and poster for your customers is part of the plan. Payments are not connected yet, so plans can't be bought on this page today.</p>
+          <a class="btn btn-ghost" href="/one-qr/" data-nav="linkpage" id="cardOneBtn">Preview the one-QR builder</a>
         </div>
       </div>
     </section>
 
     <section class="block">
-      <h2>How it works</h2>
-      <div class="steps">
+      <h2 id="howTitle">How it works</h2>
+      <div class="steps" id="howSteps">
         <div class="step"><div class="num">1</div><h3>Pick a type &amp; fill the form</h3><p>Choose what the QR should do, open a link, start a WhatsApp chat, take a UPI payment, join Wi-Fi and more. The form checks your entry as you type.</p></div>
         <div class="step"><div class="num">2</div><h3>Style it &amp; check it scans</h3><p>Add your colours and a logo. The scan-safety check warns you if colours are too light or too close to scan reliably.</p></div>
         <div class="step"><div class="num">3</div><h3>Download &amp; print</h3><p>Download a crisp PNG up to 1024 px, free. Print it, stick it, share it, a static QR never expires and never depends on this website.</p></div>
@@ -513,7 +544,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     <div class="ad-slot" data-ad-slot="toolAfterFaq" aria-hidden="true"></div>
 
     <section class="block">
-      <h2>Related QR types</h2>
+      <h2 id="relatedTitle">Related QR types</h2>
       <div class="related" id="relatedList"></div>
     </section>
 
@@ -523,16 +554,16 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     </section>
 
     <section class="block">
-      <h2>From the knowledge base</h2>
-      <p class="lede">Short, practical guides on making QR codes that scan first time, printing them at the right size, and taking UPI payments safely.</p>
+      <h2 id="kbTitle">From the knowledge base</h2>
+      <p class="lede" id="kbLede">Short, practical guides on making QR codes that scan first time, printing them at the right size, and taking UPI payments safely.</p>
       <div class="blog-grid" id="homeBlogGrid"></div>
       <div class="btn-row"><button type="button" class="btn btn-ghost" id="allGuidesBtn">Browse all guides</button></div>
     </section>
 
     <section class="block">
-      <h2>Simple pricing</h2>
-      <p class="lede">Free is enough for most people, every QR type above stays free forever. Paid plans, coming soon, add editing a printed QR later, scan counts and print files.</p>
-      <a class="btn btn-ghost" href="/pricing/" data-nav="pricing">Compare Free, Pro and Business</a>
+      <h2 id="priceStripTitle">Simple pricing</h2>
+      <p class="lede" id="priceStripLede">Free is enough for most people, every QR type above stays free forever. Paid plans, coming soon, add editing a printed QR later, scan counts and print files.</p>
+      <a class="btn btn-ghost" href="/pricing/" data-nav="pricing" id="priceStripBtn">Compare Free, Pro and Business</a>
     </section>
   </div>
 </div>
@@ -961,7 +992,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 <footer class="site">
   <div class="wrap">
     <div class="footer-grid" id="footerGrid"></div>
-    <p class="footer-note"><span class="site-name">ScanKnot</span> creates QR images in your browser. Static QR codes work forever and never depend on this site. We never handle payments, a UPI QR simply tells the payer's app where to pay. Always check the payee name in your UPI app before paying.</p>
+    <p class="footer-note" id="footerNote"><span class="site-name">ScanKnot</span> creates QR images in your browser. Static QR codes work forever and never depend on this site. We never handle payments, a UPI QR simply tells the payer's app where to pay. Always check the payee name in your UPI app before paying.</p>
   </div>
 </footer>
 <script>
@@ -1107,6 +1138,8 @@ function catExists(id){ for(var i=0;i<CATEGORIES.length;i++) if(CATEGORIES[i].id
 <script>
 /* ================= STATE ================= */
 var state = { cat:"url", payload:"", logoUrl:null, logoName:"", upiLogoUrl:null, debounce:null };
+var SK_HINDI = false;
+function TT(en, hi){ return SK_HINDI ? hi : en; }
 /* The home page always opens in its default state (Website / any link). The last-used
    QR type is never restored on load; dedicated tool pages pick their tool from the
    sk-route meta instead. Clear any value stored by older versions. */
@@ -1119,10 +1152,10 @@ function renderChips(){
     var cats = CATEGORIES.filter(function(c){ return c.group===g.id; });
     if(!cats.length) return;
     var div = document.createElement('div'); div.className="cat-group";
-    var h = document.createElement('h3'); h.textContent = g.name + (g.id==="F" ? ": paid product, free preview" : ""); div.appendChild(h);
+    var h = document.createElement('h3'); var gname = (SK_HINDI && typeof HI_GROUPS!=="undefined" && HI_GROUPS[g.id]) ? HI_GROUPS[g.id] : g.name; h.textContent = gname + (g.id==="F" ? (SK_HINDI ? ": paid product, preview free है" : ": paid product, free preview") : ""); div.appendChild(h);
     var chips = document.createElement('div'); chips.className="chips";
     cats.forEach(function(c){
-      var b = document.createElement('a'); b.href = c.linkpage ? "/one-qr/" : "/qr/"+c.id+"/"; b.className="chip"+(c.id===state.cat?" active":""); b.textContent=c.label; b.setAttribute('data-cat', c.id);
+      var b = document.createElement('a'); b.href = c.linkpage ? "/one-qr/" : (SK_HINDI ? "/hi/qr/"+c.id+"/" : "/qr/"+c.id+"/"); b.className="chip"+(c.id===state.cat?" active":""); b.textContent = (SK_HINDI && typeof HI_LABELS!=="undefined" && HI_LABELS[c.id]) ? HI_LABELS[c.id] : c.label; b.setAttribute('data-cat', c.id);
       b.addEventListener('click', function(){ selectCategory(c.id, true); });
       chips.appendChild(b);
     });
@@ -1172,10 +1205,10 @@ function validate(cat, v){
   cat.fields.forEach(function(f){
     var key=f[0], req=f[4], err=$("err_"+key), msg="";
     var val = String(v[key]||"").trim();
-    if(req && !val) msg = "Please fill this in.";
-    if(!msg && val && (f[2]==="url") && isBadUrl(val)) msg = "That kind of link is not allowed. Please use a normal web link (https://…).";
-    if(!msg && cat.id==="upi" && key==="pa" && !/^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}/.test(val)) msg = "UPI IDs look like shopname@okaxis.";
-    if(!msg && cat.id==="upi" && key==="am" && val && (isNaN(parseFloat(val)) || parseFloat(val)<1 || parseFloat(val)>100000)) msg = "Amount must be between ₹1 and ₹1,00,000.";
+    if(req && !val) msg = TT("Please fill this in.", "कृपया यह भरें।");
+    if(!msg && val && (f[2]==="url") && isBadUrl(val)) msg = TT("That kind of link is not allowed. Please use a normal web link (https://…).", "इस तरह का link नहीं चलेगा। कृपया कोई आम web link (https://…) डालें।");
+    if(!msg && cat.id==="upi" && key==="pa" && !/^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z]{2,}/.test(val)) msg = TT("UPI IDs look like shopname@okaxis.", "UPI ID shopname@okaxis जैसा होता है।");
+    if(!msg && cat.id==="upi" && key==="am" && val && (isNaN(parseFloat(val)) || parseFloat(val)<1 || parseFloat(val)>100000)) msg = TT("Amount must be between ₹1 and ₹1,00,000.", "राशि ₹1 से ₹1,00,000 के बीच होनी चाहिए।");
     if(err){ err.textContent = msg; err.classList.toggle('show', !!msg); }
     if(msg) ok = false;
   });
@@ -1194,7 +1227,7 @@ function updateQr(){
   try{ payload = valid ? cat.build(v) : ""; }catch(e){ payload = ""; }
   if(payload && isBadUrl(payload) && cat.id!=="text") payload = "";
   state.payload = payload;
-  $('payloadText').value = payload || "Fill the form correctly and your QR contents will appear here.";
+  $('payloadText').value = payload || TT("Fill the form correctly and your QR contents will appear here.", "Form सही से भरें और आपके QR में क्या है, वह यहाँ दिखेगा।");
   $('lenWarn').classList.toggle('show', payload.length > 300);
   $('qrBox').setAttribute('aria-label', payload ? ("QR code for " + payload.slice(0,80)) : "QR code preview");
   renderQrPreview();
@@ -1217,7 +1250,7 @@ function currentDesign(){
 function renderQrPreview(){
   var box = $('qrBox'); box.innerHTML = "";
   applyFrame();
-  if(!state.payload){ box.innerHTML = '<p style="color:var(--ink-faint);font-size:.9rem;line-height:1.4;text-align:center;padding:0 12px">Your QR will appear here</p>'; return; }
+  if(!state.payload){ box.innerHTML = '<p style="color:var(--ink-faint);font-size:.9rem;line-height:1.4;text-align:center;padding:0 12px">' + TT("Your QR will appear here", "आपका QR यहाँ दिखेगा") + '</p>'; return; }
   var d = currentDesign();
   makeQrInto(box, 264);
 }
@@ -1304,22 +1337,22 @@ function updateScanGuard(){
   var d = currentDesign();
   var badge = $('scanBadge'), notes = $('scanNotes');
   if(!state.payload){
-    badge.className = "scan-badge warn"; badge.textContent = "Not generated yet";
-    notes.textContent = "Fill the form correctly and the scan-safety check will run on your QR.";
+    badge.className = "scan-badge warn"; badge.textContent = TT("Not generated yet", "अभी बना नहीं है");
+    notes.textContent = TT("Fill the form correctly and the scan-safety check will run on your QR.", "Form सही से भरें, फिर आपके QR पर scan की जांच अपने आप होगी।");
     return;
   }
   var ratio = contrastRatio(d.fg, d.bg);
   var inverted = luminance(d.fg) > luminance(d.bg);
   var problems = [];
-  if(inverted) problems.push("The QR is lighter than its background, many phones cannot scan light-on-dark codes.");
-  if(ratio < 4) problems.push("Colour contrast is " + ratio.toFixed(1) + ":1, below the safe 4:1. Darken the QR colour or lighten the background.");
-  if(state.payload && state.payload.length > 300) problems.push("Long content makes a dense QR, print it bigger.");
+  if(inverted) problems.push(TT("The QR is lighter than its background, many phones cannot scan light-on-dark codes.", "QR उसके background से हल्का है, गहरे रंग पर हल्का code कई phones scan नहीं कर पाते।"));
+  if(ratio < 4) problems.push(TT("Colour contrast is " + ratio.toFixed(1) + ":1, below the safe 4:1. Darken the QR colour or lighten the background.", "रंगों का contrast " + ratio.toFixed(1) + ":1 है, जो सुरक्षित 4:1 से कम है। QR का रंग गहरा करें या background हल्का करें।"));
+  if(state.payload && state.payload.length > 300) problems.push(TT("Long content makes a dense QR, print it bigger.", "लंबी जानकारी से QR घना बनता है, इसे बड़ा print करें।"));
   if(problems.length){
-    badge.className = "scan-badge warn"; badge.textContent = "⚠ Check before printing";
+    badge.className = "scan-badge warn"; badge.textContent = TT("⚠ Check before printing", "⚠ Print करने से पहले जांचें");
     notes.textContent = problems.join(" ");
   } else {
     badge.className = "scan-badge ok"; badge.textContent = "✓ Scan-safe";
-    notes.textContent = "Good contrast (" + ratio.toFixed(1) + ":1), plain background, full quiet zone" + (state.logoUrl ? ", logo kept small with high error protection." : ".");
+    notes.textContent = SK_HINDI ? ("अच्छा contrast (" + ratio.toFixed(1) + ":1), सादी background, चारों ओर पूरा सफेद हिस्सा" + (state.logoUrl ? ", logo छोटा रखा गया है और error protection ऊंचा है।" : "।")) : ("Good contrast (" + ratio.toFixed(1) + ":1), plain background, full quiet zone" + (state.logoUrl ? ", logo kept small with high error protection." : "."));
   }
 }
 
@@ -1336,16 +1369,16 @@ function qrCanvasAt(size, cb){
   if(canvas) cb(canvas); else toast("Could not prepare the image. Please try again.");
 }
 function downloadQrPng(){
-  if(!state.payload){ toast("Add your details first, there is nothing to download yet."); return; }
+  if(!state.payload){ toast(TT("Add your details first, there is nothing to download yet.", "पहले अपनी जानकारी भरें, अभी download करने को कुछ नहीं है।")); return; }
   var size = parseInt($('dlSize').value, 10) || 1024;
   qrCanvasAt(size, function(canvas){
-    if(canvas.toBlob){ canvas.toBlob(function(b){ if(b){ downloadBlob(b, state.cat + "-qr-" + dateStamp() + ".png"); toast("QR downloaded (" + size + " px PNG). Test-scan it before printing."); showSmartPromptOnce(); } }, "image/png"); }
+    if(canvas.toBlob){ canvas.toBlob(function(b){ if(b){ downloadBlob(b, state.cat + "-qr-" + dateStamp() + ".png"); toast(TT("QR downloaded (" + size + " px PNG). Test-scan it before printing.", "QR download हो गया (" + size + " px PNG)। Print करने से पहले scan करके जांच लें।")); showSmartPromptOnce(); } }, "image/png"); }
     else { var a=document.createElement('a'); a.href=canvas.toDataURL("image/png"); a.download=state.cat+"-qr-"+dateStamp()+".png"; a.click(); }
   });
 }
 function showSmartPromptOnce(){ $('smartPrompt').classList.add('show'); }
 function copyQrImage(){
-  if(!state.payload){ toast("Add your details first."); return; }
+  if(!state.payload){ toast(TT("Add your details first.", "पहले अपनी जानकारी भरें।")); return; }
   qrCanvasAt(512, function(canvas){
     if(canvas.toBlob && navigator.clipboard && window.ClipboardItem){
       canvas.toBlob(function(b){
@@ -1400,8 +1433,8 @@ function renderRelated(cat){
   var rel = CATEGORIES.filter(function(c){ return c.id!==cat.id && !c.linkpage; });
   rel.sort(function(a,b){ return (b.group===cat.group) - (a.group===cat.group); });
   rel = rel.slice(0,6);
-  $('relatedList').innerHTML = rel.map(function(c){ return '<a href="/qr/'+c.id+'/" data-rel="'+c.id+'">'+c.label+'</a>'; }).join("");
-  $('relatedList').querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); selectCategory(a.getAttribute('data-rel'), true); window.scrollTo({top:0,behavior:"smooth"}); }); });
+  $('relatedList').innerHTML = rel.map(function(c){ var lbl = (SK_HINDI && typeof HI_LABELS!=="undefined" && HI_LABELS[c.id]) ? HI_LABELS[c.id] : c.label; return '<a href="'+(SK_HINDI ? "/hi/qr/"+c.id+"/" : "/qr/"+c.id+"/")+'" data-rel="'+c.id+'">'+lbl+'</a>'; }).join("");
+  $('relatedList').querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); if(SK_HINDI && typeof navigateRoute==="function"){ navigateRoute("hi/qr/"+a.getAttribute('data-rel')); } else { selectCategory(a.getAttribute('data-rel'), true); } window.scrollTo({top:0,behavior:"smooth"}); }); });
 }
 function renderAbout(cat){
   $('aboutToolTitle').textContent = "About the " + cat.label.toLowerCase() + " QR code";
@@ -1890,24 +1923,32 @@ function showLegal(key){
 }
 
 /* ================= FOOTER ================= */
-(function buildFooter(){
+function renderFooter(){
+  var hi = (typeof SK_HINDI!=="undefined" && SK_HINDI);
+  function toolLink(c){
+    if(hi) return { t:(typeof HI_LABELS!=="undefined" && HI_LABELS[c.id]) ? HI_LABELS[c.id] : c.label, href:"/hi/qr/"+c.id+"/", hroute:"hi/qr/"+c.id };
+    return { t:c.label, cat:c.id };
+  }
   var cols = [
-    { h:"Get paid & contact", links: CATEGORIES.filter(function(c){return c.group==="A"||c.group==="B";}).map(function(c){ return { t:c.label, cat:c.id }; }) },
-    { h:"Grow & social", links: CATEGORIES.filter(function(c){return c.group==="C"||c.group==="D";}).map(function(c){ return { t:c.label, cat:c.id }; }) },
-    { h:"Handy & tools", links: CATEGORIES.filter(function(c){return c.group==="E";}).map(function(c){ return { t:c.label, cat:c.id }; }).concat([ { t:"UPI QR + poster", nav:"upi" }, { t:"Link page: one QR", nav:"linkpage" }, { t:"Pricing", nav:"pricing" }, { t:"Guides & knowledge base", nav:"blog" }, { t:"Home", nav:"home" } ]) },
-    { h:"Company & legal", links:[ { t:"About", legal:"about" }, { t:"Contact", legal:"contact" }, { t:"Privacy Policy", legal:"privacy" }, { t:"Terms of Service", legal:"terms" }, { t:"Refund Policy", legal:"refund" }, { t:"Acceptable Use", legal:"acceptable" }, { t:"Disclaimer", legal:"disclaimer" }, { t:"Report a page", legal:"report" } ] },
-    { h:"हिंदी", links:[ { t:"UPI QR code कैसे बनाएं", href:"/hi/qr/upi/", route:"hi/qr/upi" }, { t:"WhatsApp QR code कैसे बनाएं", href:"/hi/qr/whatsapp/", route:"hi/qr/whatsapp" }, { t:"Google review QR code कैसे बनाएं", href:"/hi/qr/google-review/", route:"hi/qr/google-review" } ] }
+    { h: hi ? "Payment और संपर्क" : "Get paid & contact", links: CATEGORIES.filter(function(c){return c.group==="A"||c.group==="B";}).map(toolLink) },
+    { h: hi ? "Business बढ़ाएं और social" : "Grow & social", links: CATEGORIES.filter(function(c){return c.group==="C"||c.group==="D";}).map(toolLink) },
+    { h: hi ? "काम के और tools" : "Handy & tools", links: CATEGORIES.filter(function(c){return c.group==="E";}).map(toolLink).concat( hi ?
+      [ { t:"UPI QR + poster", nav:"upi" }, { t:"Link page: एक QR", nav:"linkpage" }, { t:"कीमत", nav:"pricing" }, { t:"Guides और जानकारी", nav:"blog" }, { t:"Home", href:"/hi/", hroute:"hi" } ] :
+      [ { t:"UPI QR + poster", nav:"upi" }, { t:"Link page: one QR", nav:"linkpage" }, { t:"Pricing", nav:"pricing" }, { t:"Guides & knowledge base", nav:"blog" }, { t:"Home", nav:"home" } ]) },
+    { h: hi ? "Company और legal" : "Company & legal", links: hi ?
+      [ { t:"हमारे बारे में", legal:"about" }, { t:"संपर्क करें", legal:"contact" }, { t:"Privacy Policy", legal:"privacy" }, { t:"Terms of Service", legal:"terms" }, { t:"Refund Policy", legal:"refund" }, { t:"Acceptable Use", legal:"acceptable" }, { t:"Disclaimer", legal:"disclaimer" }, { t:"Page की report करें", legal:"report" } ] :
+      [ { t:"About", legal:"about" }, { t:"Contact", legal:"contact" }, { t:"Privacy Policy", legal:"privacy" }, { t:"Terms of Service", legal:"terms" }, { t:"Refund Policy", legal:"refund" }, { t:"Acceptable Use", legal:"acceptable" }, { t:"Disclaimer", legal:"disclaimer" }, { t:"Report a page", legal:"report" } ] }
   ];
   var host = $('footerGrid'); host.innerHTML = "";
   cols.forEach(function(col){
     var div = document.createElement('div');
-    var h = document.createElement('h4'); h.textContent = col.h; if(col.links[0] && col.links[0].route) h.setAttribute('lang','hi'); div.appendChild(h);
+    var h = document.createElement('h4'); h.textContent = col.h; if(hi) h.setAttribute('lang','hi'); div.appendChild(h);
     var ul = document.createElement('ul');
     col.links.forEach(function(l){
       var li = document.createElement('li'); var a = document.createElement('a'); var _np={home:"/",upi:"/upi-poster/",linkpage:"/one-qr/",pricing:"/pricing/",blog:"/guides/"}; a.href = l.href ? l.href : (l.cat ? "/qr/"+l.cat+"/" : (l.nav ? (_np[l.nav]||"/") : "/"+l.legal+"/")); a.textContent=l.t;
-      if(l.route) a.setAttribute('lang','hi');
+      if(l.hroute) a.setAttribute('lang','hi');
       a.addEventListener('click', function(e){ e.preventDefault();
-        if(l.route){ navigateRoute(l.route); window.scrollTo({top:0,behavior:"smooth"}); }
+        if(l.hroute){ navigateRoute(l.hroute); window.scrollTo({top:0,behavior:"smooth"}); }
         else if(l.cat){ showView('home'); selectCategory(l.cat, false); window.scrollTo({top:0,behavior:"smooth"}); }
         else if(l.nav){ showView(l.nav); }
         else if(l.legal){ showLegal(l.legal); }
@@ -1916,7 +1957,8 @@ function showLegal(key){
     });
     div.appendChild(ul); host.appendChild(div);
   });
-})();
+}
+renderFooter();
 
 /* ================= PRICING TOGGLE ================= */
 function setBilling(yearly){
@@ -2494,6 +2536,7 @@ var SK_LIVE = !!document.querySelector('meta[name="sk-site"][content="live"]');
 var NAV_PATHS = { home:"/", upi:"/upi-poster/", linkpage:"/one-qr/", pricing:"/pricing/", blog:"/guides/", p:"/p/" };
 function routeToPath(route){
   if(!route || route==="home") return "/";
+  if(route==="hi") return "/hi/";
   if(route.indexOf("hi/qr/")===0) return "/hi/qr/"+route.slice(6)+"/";
   if(route.indexOf("qr/")===0) return "/qr/"+route.slice(3)+"/";
   if(route==="guides") return "/guides/";
@@ -2507,6 +2550,7 @@ function routeToPath(route){
 function pathToRoute(path){
   path = String(path||"/").split(/[?#]/)[0];
   if(path==="/"||path==="") return "home";
+  if(/^\/hi\/?$/.test(path)) return "hi";
   var m = path.match(/^\/hi\/qr\/([a-z0-9-]+)\/?$/); if(m) return "hi/qr/"+m[1];
   m = path.match(/^\/qr\/([a-z0-9-]+)\/?$/); if(m) return "qr/"+m[1];
   if(/^\/guides\/?$/.test(path)) return "guides";
@@ -2562,7 +2606,7 @@ renderAbout = function(cat){
    page copy (heading, intro, labels, help, steps, FAQs) is Hindi. SK_HI holds
    the tool id while a Hindi route is showing, and is null everywhere else. */
 var SK_HI = null;
-var SK_PAIR_IDS = { "upi":1, "whatsapp":1, "google-review":1 };
+var SK_PAIR_IDS = {}; CATEGORIES.forEach(function(c){ if(!c.linkpage) SK_PAIR_IDS[c.id] = 1; });
 var HINDI_ABOUT_EXTRA = [
   "यह generator code आपके अपने device पर बनाता है: आप जो लिखते हैं वह कहीं upload नहीं होता, और download किया गया PNG एक static QR है। जानकारी उसके अपने pattern के अंदर रहती है, वह कभी expire नहीं होता और इस website के online रहने पर निर्भर नहीं करता।",
   "ज़्यादा print करने से पहले एक copy print करके दो अलग phones से scan करें और आखिर तक जांचें। Code को हल्की, सादी background पर गहरे रंग में रखें, उसके चारों ओर का सफेद हिस्सा पूरा रखें, और पास से scan के लिए कम से कम 2.5 cm चौड़ा print करें। दूरी ज़्यादा हो तो आकार भी बड़ा रखें।"
@@ -2639,8 +2683,492 @@ var HINDI_TOOLS = {
   ],
   aboutTitle:"Google review QR code के बारे में",
   intro:"दुकान से खुश होकर गया customer अक्सर review लिखना चाहता भी है, पर घर जाकर भूल जाता है। Google review QR code उसी पल काम आता है जब customer दुकान पर ही खड़ा हो। Billing counter पर रखा code scan करते ही आपकी दुकान का review form खुल जाता है, customer को दुकान का नाम search करने की मेहनत नहीं करनी पड़ती। इसके लिए आपको अपनी दुकान की Google Place ID चाहिए, जो ChIJ से शुरू होती है। यह ID Google के Place ID finder में अपनी दुकान search करके मिल जाती है। Code आपके अपने browser में बनता है और print करके counter, table या delivery box पर लगाया जा सकता है। लगाने से पहले एक बार खुद scan करके ज़रूर देख लें कि form आपकी ही दुकान का खुल रहा है, किसी हमनाम दुकान का नहीं। याद रखें, review के बदले discount या कोई लालच देना Google के नियमों के खिलाफ है, इसलिए हर customer से एक ही सीधे तरीके से review मांगें।"
+},
+
+"payment-link":{
+  title:"Payment Link QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Payment link QR code कैसे बनाएं, जानिए आसान तरीके से। अपने payment provider का link डालें, QR बनाएं, customer scan करके सीधे payment page पर पहुंचेगा। फ्री, बिना साइनअप।",
+  h1:"Payment Link QR Code कैसे बनाएं",
+  sub:"अपने payment link को QR बनाएं, customer scan करके सीधे payment page पर पहुंचेगा।",
+  formTitle:"Payment link",
+  hint:"अपने payment provider (Razorpay, Stripe, Paytm या किसी और) का payment link यहाँ डालें।",
+  fields:{ "url":["Payment link",""] },
+  howtoTitle:"Payment link QR code कैसे बनाएं",
+  steps:[
+    ["अपना payment link डालें","अपने payment provider के दिए link को ऊपर form में डालें। QR उसी link को खोलेगा, इसलिए link पूरा और सही होना चाहिए।"],
+    ["Design चुनें और scan जांचें","रंग और dot style चुनें। Preview के नीचे हरा Scan-safe badge दिखे तो समझिए code आसानी से scan होगा।"],
+    ["Download करके share करें","PNG download करें और invoice, poster या message में लगाएं। पहले खुद scan करके देख लें कि सही payment page खुल रहा है।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["कौन से payment link यहाँ काम करेंगे?","कोई भी आम web payment link काम करेगा, जैसे Razorpay, Paytm या Stripe के link। पूरा link डालें, QR बस उसे खोलता है।"],
+    ["क्या एक ही code अलग अलग राशि के लिए काम करेगा?","यह आपके provider के link पर निर्भर करता है। दोबारा इस्तेमाल होने वाला payment page link अलग अलग राशि ले सकता है, पर एक तय invoice के लिए बना link नहीं। Link की अपनी settings जांच लें।"],
+    ["क्या यह code expire होगा?","QR खुद कभी expire नहीं होता। यह तब तक काम करता है जब तक आपके provider के पास वह payment link चालू रहता है।"],
+    ["क्या पैसा इस website से होकर जाता है?","नहीं। Payment आपके provider के page पर होता है। यह tool सिर्फ आपके browser में QR की image बनाता है, आपका link कहीं upload नहीं होता।"]
+  ],
+  aboutTitle:"Payment link QR code के बारे में",
+  intro:"कई बार customer को payment link भेजना पड़ता है, पर लंबा link message में टूट जाता है या गलत type हो जाता है। Payment link QR code इस परेशानी को आसान कर देता है। अपने payment provider, जैसे Razorpay, Paytm या Stripe, का link डालिए और QR तैयार कर लीजिए। Customer code scan करेगा तो सीधे वही payment page खुल जाएगा, जहाँ वह जानकारी भरकर payment कर सकेगा। यह तरीका invoice, order form और social media posts पर खूब काम आता है, जहाँ payment दुकान के counter से दूर होता है। एक बात साफ समझ लें: QR सिर्फ आपके link को खोलता है, payment आपके provider के page पर ही होता है और पैसा भी वहीं से आपके account में आता है। यह tool सिर्फ QR की image बनाता है। Code आपके अपने browser में बनता है, आपका link कहीं upload नहीं होता। Print या share करने से पहले एक बार खुद scan करके देख लें कि सही payment page खुल रहा है।"
+},
+"phone":{
+  title:"Phone Call QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Phone number QR code कैसे बनाएं, जानिए आसान तरीके से। अपना number डालें, scan करते ही call लगने लगेगी। Visiting card और service sticker के लिए बढ़िया। फ्री, बिना साइनअप।",
+  h1:"Phone Call QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपके number पर call लगेगी, number type करने की गलती नहीं होगी।",
+  formTitle:"Phone call",
+  hint:"Scan करने पर आपके number पर call शुरू होती है।",
+  fields:{ "cc":["Country code",""], "number":["Phone number",""] },
+  howtoTitle:"Phone call QR code कैसे बनाएं",
+  steps:[
+    ["अपना number डालें","Country code के साथ अपना phone number लिखें, बिल्कुल वैसे जैसे वह विदेश से dial होता है।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके visiting card, sticker या board पर लगाएं। पहले खुद scan करके call जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["Number किस format में लिखूं?","Country code और number अलग अलग लिखें, बिल्कुल वैसे जैसे वे विदेश से dial होते हैं। Code में standard tel: link रहता है।"],
+    ["क्या हर phone पर call तुरंत लग जाएगी?","ज़्यादातर phones number दिखाकर call करने के लिए tap मांगते हैं। यह पुष्टि वाला कदम आम है और गलती से call लगने से बचाता है।"],
+    ["क्या phone QR सार्वजनिक दीवार पर लगाना ठीक है?","तभी लगाएं जब आप चाहते हों कि वहाँ से गुजरने वाला कोई भी उस number पर call कर सके। Personal number के लिए सार्वजनिक जगहों पर business वाली line बेहतर रहती है।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपका number वही रहता है, print किया code काम करता रहेगा। Number बदल जाए तो नया code बनाना होगा।"]
+  ],
+  aboutTitle:"Phone call QR code के बारे में",
+  intro:"कई कामों में सबसे बड़ी दिक्कत यही होती है कि customer number गलत type कर देता है और call कहीं और लग जाती है। Phone call QR code इस गलती को खत्म कर देता है। Code scan करते ही phone पर आपका number आ जाता है और call के लिए तैयार रहता है, ज़्यादातर phones में बस एक tap और करना होता है। यह code visiting card, service sticker और machine के label पर खूब काम आता है, जहाँ आदमी जल्दी में होता है। Number लिखते समय country code सही डालें, क्योंकि code उसी format में number रखता है जैसे वह dial होता है। Code आपके अपने browser में बनता है, आपका number कहीं upload नहीं होता। एक सलाह: यह code वहीं लगाएं जहाँ आप सच में चाहते हों कि लोग call करें। Personal number को सार्वजनिक दीवार पर लगाने से पहले सोच लें, क्योंकि वहाँ से गुजरने वाला कोई भी call कर सकता है। Print करने से पहले खुद scan करके देख लें कि call सही number पर जा रही है।"
+},
+"vcard":{
+  title:"Contact Card (vCard) QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"vCard QR code कैसे बनाएं, जानिए आसान तरीके से। नाम, number और email डालें, scan करते ही आपकी contact जानकारी phone में save हो जाएगी। फ्री, बिना साइनअप।",
+  h1:"Contact Card (vCard) QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपका नाम, number और email सीधे customer के phone में save हो जाएगा।",
+  formTitle:"Contact card (vCard)",
+  hint:"Scan करने पर आपकी contact जानकारी phone में save हो जाती है।",
+  fields:{ "name":["पूरा नाम",""], "phone":["Phone",""], "email":["Email",""], "company":["Company",""], "title":["पद (Job title)",""], "website":["Website",""], "address":["पता",""] },
+  howtoTitle:"Contact card QR code कैसे बनाएं",
+  steps:[
+    ["अपनी जानकारी भरें","नाम और phone number ज़रूर भरें। Email, company, पद, website और पता तभी जोड़ें जब वे काम के हों।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। जानकारी ज़्यादा हो तो code घना बनता है, इसलिए scan badge पर ध्यान दें।"],
+    ["Download करके card पर लगाएं","PNG download करके visiting card या नाम वाले badge पर लगाएं। पहले खुद scan करके देख लें कि contact सही save हो रहा है।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["कौन सी जानकारी शामिल करूं?","नाम, mobile number और email से ज़्यादातर काम चल जाता है। Company, पद, website और पता तभी जोड़ें जब वे काम के हों, हर extra line से pattern घना होता है, इसलिए इसे थोड़ा बड़ा print करें।"],
+    ["क्या यह Android और iPhone दोनों पर काम करता है?","हां। दोनों ही code में रखे standard vCard format को पहचानते हैं और contact save करने का option देते हैं।"],
+    ["क्या बाद में जानकारी बदल सकती है?","Print किया vCard QR बदला नहीं जा सकता। अगर आपकी जानकारी अक्सर बदलती है, तो लोगों को किसी स्थिर profile page पर भेजें, या card दोबारा print करें।"],
+    ["क्या मेरी जानकारी कहीं upload होती है?","नहीं। Code आपके अपने browser में बनता है और आपकी जानकारी सिर्फ print किए pattern के अंदर रहती है।"]
+  ],
+  aboutTitle:"Contact card QR code के बारे में",
+  intro:"Visiting card मिलने के बाद अक्सर वह जेब या दराज़ में रह जाता है और number कभी phone में save नहीं होता। Contact card, यानी vCard QR code, यही काम scan से कर देता है। Code scan करते ही आपका नाम, phone number, email, company और पद सीधे सामने वाले के phone में save हो जाता है, कुछ भी type नहीं करना पड़ता। यह code visiting card, email signature और नाम वाले badge के लिए सबसे सही है। जानकारी भरते समय संयम रखें: नाम, number और email से ज़्यादातर काम चल जाता है। हर extra line pattern को घना करती है, इसलिए जानकारी ज़्यादा हो तो code थोड़ा बड़ा print करें। Android और iPhone दोनों इस standard format को पहचानते हैं। Code आपके अपने browser में बनता है, आपकी जानकारी कहीं upload नहीं होती। Print करने से पहले अपने phone से scan करके देख लें कि contact सही नाम और number के साथ save हो रहा है। जानकारी बदल जाए तो card दोबारा print करना होगा, क्योंकि print किया code बदला नहीं जा सकता।"
+},
+"email":{
+  title:"Email QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Email QR code कैसे बनाएं, जानिए आसान तरीके से। अपना email पता डालें, scan करते ही तैयार email खुलेगा, subject और message पहले से लिखा मिलेगा। फ्री, बिना साइनअप।",
+  h1:"Email QR Code कैसे बनाएं",
+  sub:"Scan करते ही तैयार email खुलेगा, आपका पता, subject और message पहले से लिखा मिलेगा।",
+  formTitle:"Email",
+  hint:"Scan करने पर पहले से लिखा हुआ email खुलता है।",
+  fields:{ "to":["किसे भेजें (email address)",""], "subject":["Subject",""], "body":["Message",""] },
+  howtoTitle:"Email QR code कैसे बनाएं",
+  steps:[
+    ["अपना email पता डालें","जिस पते पर email आना चाहिए वह लिखें। Subject और message पहले से लिख दें, ताकि भेजने वाले का काम आसान हो।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके feedback poster, support point या form पर लगाएं। पहले खुद scan करके email जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["Scan करने पर असल में क्या होता है?","व्यक्ति के mail app में पहले से लिखा email खुलता है। Send दबाए बिना कुछ नहीं जाता, इसलिए वह पहले message बदल भी सकता है।"],
+    ["Subject में क्या लिखना सबसे अच्छा रहेगा?","छोटा और साफ subject रखें, जिससे पता चले कि code कहाँ देखा गया था, जैसे शाखा या product का नाम। इससे आए हुए emails छांटने में आसानी होती है।"],
+    ["अगर phone में mail app set ही न हो तो?","तब code से कुछ नहीं भेजा जा सकेगा। Code के साथ पता सादे अक्षरों में भी लिख दें, ताकि लोग फिर भी आप तक पहुंच सकें।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपका email पता वही रहता है, print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"Email QR code के बारे में",
+  intro:"कई जगह customer कुछ पूछना या बताना चाहता है, पर लंबा email पता type करना उसे भारी लगता है और बात वहीं रुक जाती है। Email QR code इस रुकावट को हटाता है। Code scan करते ही व्यक्ति के mail app में एक तैयार email खुल जाता है, जिसमें आपका पता, subject और message पहले से लिखा होता है। भेजने वाले को बस अपनी बात जोड़कर send दबाना होता है, और वह message पहले पढ़ और बदल भी सकता है। यह code feedback poster, support point और print किए forms पर खूब काम आता है। Subject छोटा और साफ रखें, जैसे उस जगह या product का नाम जहाँ code लगा है, ताकि आए हुए emails आसानी से छांटे जा सकें। Code आपके अपने browser में बनता है, आपका email पता कहीं upload नहीं होता। एक बात ध्यान रखें: जिस phone में mail app set ही न हो, वहाँ code काम नहीं करेगा, इसलिए code के साथ अपना email पता सादे अक्षरों में भी ज़रूर लिखें। Print करने से पहले खुद scan करके जांच लें।"
+},
+"menu":{
+  title:"Menu QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Menu QR code कैसे बनाएं, जानिए आसान तरीके से। अपने menu page या PDF का link डालें, QR print करके table पर लगाएं। Link वही रहे तो दाम बदलने पर भी QR काम करेगा।",
+  h1:"Menu QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपका menu customer के phone पर खुलेगा, बिना छुए, बिना इंतज़ार किए।",
+  formTitle:"Menu",
+  hint:"अपने menu page या online PDF का link डालें। (PDF को हमारे पास रखना paid plans के साथ आएगा।)",
+  fields:{ "url":["Menu का link",""] },
+  howtoTitle:"Menu QR code कैसे बनाएं",
+  steps:[
+    ["अपने menu का link डालें","ऊपर form में अपने menu page या online PDF का link डालें। Link का पता स्थिर रखें, ताकि print किए code लंबे समय तक काम करें।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके table पर लगाएं","PNG download करके table card या counter पर लगाएं। पहले खुद scan करके देख लें कि menu phone पर साफ खुल रहा है।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["Menu link से क्या खुलना चाहिए?","तेज़ खुलने वाला mobile web page सबसे अच्छा है, उसके बाद साफ, phone पर पढ़ने लायक PDF। Print किए menu की photo सबसे खराब option है, क्योंकि customer को पढ़ने के लिए उंगलियों से बड़ा करना पड़ता है।"],
+    ["Menu बदलने पर क्या होगा?","अगर नया menu उसी link पते पर रहता है, तो कुछ नहीं बदलता, print किया QR काम करता रहेगा। अगर पता बदल जाए, तो table cards दोबारा print करने होंगे।"],
+    ["क्या कागज़ के menu भी रखने चाहिए?","हां, कुछ ज़रूर रखें। Battery खत्म होना, पुराना phone और कमज़ोर signal असली बातें हैं, QR सुविधा होनी चाहिए, मजबूरी नहीं।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपके menu का link वही रहता है, print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"Menu QR code के बारे में",
+  intro:"Restaurant, café और ढाबों पर menu QR code अब आम हो गया है। Customer table पर बैठकर code scan करता है और menu उसके अपने phone पर खुल जाता है। न menu card का इंतज़ार, न एक ही card कई हाथों में घूमने की चिंता। इस page पर आप अपने menu का QR free बना सकते हैं। बस अपने menu page या online PDF का link डालें। सबसे काम की बात link के पते की है: अगर menu उसी पते पर बना रहता है, तो दाम और items बदलने पर भी print किया code काम करता रहेगा। Menu बदलते समय file नई डालें, पर पता वही रखें। खुलने वाला menu phone पर तेज़ और साफ पढ़ने लायक होना चाहिए, print किए menu की photo सबसे खराब रहती है। Code आपके अपने browser में बनता है, आपका link कहीं upload नहीं होता। कुछ कागज़ के menu फिर भी रखें, क्योंकि हर customer के पास ठीक phone या signal नहीं होता। Print करने से पहले खुद scan करके देख लें कि menu जल्दी और साफ खुल रहा है।"
+},
+"maps":{
+  title:"Location (Google Maps) QR Code कैसे बनाएं: फ्री | ScanKnot",
+  desc:"Google Maps QR code कैसे बनाएं, जानिए आसान तरीके से। अपनी दुकान का पता डालें, scan करते ही Maps में रास्ता खुल जाएगा। दो शाखाओं के लिए अलग अलग code बनाएं।",
+  h1:"Location (Google Maps) QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपकी दुकान Google Maps में खुलेगी, रास्ता देखने के लिए तैयार।",
+  formTitle:"Location (Google Maps)",
+  hint:"अपना पता या दुकान का नाम लिखें, या Maps link डालें। Scan करने पर रास्ता खुलता है।",
+  fields:{ "place":["पता, दुकान का नाम, या Maps link",""] },
+  howtoTitle:"Location QR code कैसे बनाएं",
+  steps:[
+    ["अपना पता या दुकान का नाम डालें","दुकान का नाम, इलाका और शहर लिखें, या तैयार Maps link डालें। जितना साफ पता होगा, pin उतना ही सही लगेगा।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके card, poster या पैकेट पर लगाएं। पहले खुद scan करके देख लें कि pin आपके दरवाज़े पर ही लगता है।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["Place वाले खाने में क्या लिखूं?","दुकान का नाम, साथ में इलाका और शहर लिखना अच्छा रहता है, या तैयार Maps link हो तो वह डाल दें। Code को test करके देख लें कि pin आपके दरवाज़े पर ही लगता है।"],
+    ["क्या यह सीधे रास्ता देता है या सिर्फ जगह दिखाता है?","यह जगह को Maps में खोलता है, वहाँ से आने वाला Directions दबाता है। फिर उसका app उसकी मौजूदा जगह से रास्ता बनाता है।"],
+    ["हमारी दो शाखाएं हैं। एक code या दो?","दो। हर शाखा के लिए अलग code बनाएं और साफ लिखें कि कौन सा किस शाखा का है, ताकि कोई गलत counter की तरफ न निकल जाए।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। आपकी दुकान उसी पते पर रहे तो print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"Location QR code के बारे में",
+  intro:"नए customer के लिए दुकान तक पहुंचना अक्सर सबसे मुश्किल कदम होता है। नाम सही याद रहता है, पर शाखा या गली गलत हो जाती है और आदमी कहीं और पहुंच जाता है। Location QR code इस परेशानी को खत्म करता है। Code scan करते ही आपकी दुकान या पता Google Maps में खुल जाता है और वहाँ से एक tap में रास्ता शुरू हो जाता है। Form में दुकान का नाम, इलाका और शहर लिखें, या तैयार Maps link डाल दें। जितना साफ और पूरा पता होगा, pin उतना ही सही जगह लगेगा। यह code visiting card, poster, invitation और delivery के पैकेट पर खूब काम आता है। अगर आपकी दो शाखाएं हैं, तो हर शाखा के लिए अलग code बनाएं और हर code के पास साफ लिखें कि वह किस शाखा का है। Code आपके अपने browser में बनता है, आपका पता कहीं upload नहीं होता। Print करने से पहले अपने phone से scan करके ज़रूर देख लें कि pin आपके दरवाज़े पर ही लग रहा है, किसी हमनाम दुकान पर नहीं।"
+},
+"url":{
+  title:"Link से QR Code कैसे बनाएं: Free QR Code Generator | ScanKnot",
+  desc:"किसी भी link का QR code कैसे बनाएं, जानिए आसान तरीके से। Link डालें, QR बनाएं और print या share करें। Telegram, Spotify, portfolio, किसी भी link के लिए। फ्री।",
+  h1:"Link से QR Code कैसे बनाएं",
+  sub:"कोई भी link डालें, scan करते ही वह खुल जाएगा।",
+  formTitle:"Website / कोई भी link",
+  hint:"कोई भी link डालें। Scan करने पर QR उसे खोलता है। Telegram, X, Spotify, Pinterest, portfolio page और web पते वाली हर चीज़ पर काम करता है।",
+  fields:{ "url":["Link (URL)","हम https:// अपने आप जोड़ देते हैं। इसे Telegram, X, Spotify, Pinterest, portfolio pages और किसी भी दूसरे link के लिए इस्तेमाल करें।"] },
+  howtoTitle:"Link QR code कैसे बनाएं",
+  steps:[
+    ["अपना link डालें","ऊपर form में वह link डालें जो scan करने पर खुलना चाहिए। https:// न लिखा हो तो हम अपने आप जोड़ देते हैं।"],
+    ["Design चुनें और scan जांचें","रंग और dot style चुनें। Preview के नीचे हरा Scan-safe badge दिखे तो समझिए code आसानी से scan होगा।"],
+    ["Download करके इस्तेमाल करें","PNG download करें और print या share करें। Print करने से पहले खुद scan करके सही page जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["कौन से link इस्तेमाल कर सकता हूं?","कोई भी आम web link। अगर आप https:// छोड़ दें तो हम अपने आप जोड़ देते हैं। छोटे link से code सरल बनता है और आसानी से scan होता है।"],
+    ["क्या print करने के बाद link बदल सकता हूं?","नहीं। Static QR में link खुद pattern के अंदर होता है। अगर page कहीं और चला जाए, तो पुराने पते से उसे मोड़ें (redirect करें), या code दोबारा print करें।"],
+    ["मुझे कैसे पता चलेगा कि code काम करता है?","Print करने से पहले preview को अपने phone से scan करें और ठीक उसी page तक जाएं जिसकी आप उम्मीद कर रहे हैं।"],
+    ["क्या मेरा link कहीं upload होता है?","नहीं। Code आपके अपने browser में बनता है, आपका link किसी server पर नहीं जाता।"]
+  ],
+  aboutTitle:"Link QR code के बारे में",
+  intro:"Website या किसी भी link का QR code सबसे आम और सबसे काम का code है। लंबा web पता type करने की जगह आदमी बस scan करता है और सीधे सही page पर पहुंच जाता है। यह किसी product page, booking form, Telegram या Spotify page, portfolio, या web पते वाली किसी भी चीज़ के लिए काम करता है। Link डालते समय पूरा और सही पता लिखें, और हो सके तो छोटा link रखें, क्योंकि छोटा link सरल pattern बनाता है जो पुराने phones पर भी आसानी से scan होता है। Code आपके अपने browser में बनता है, आपका link कहीं upload नहीं होता। एक बात याद रखें: static QR में link pattern के अंदर ही रहता है, इसलिए print के बाद वह बदला नहीं जा सकता। अगर आपका page बाद में कहीं और जाए, तो पुराने पते से redirect रखना या code दोबारा print करना होगा। Print करने से पहले preview को अपने phone से scan करें और ठीक उसी page तक जाकर देखें जो customer को दिखना चाहिए। यही छोटी जांच सबसे ज़्यादा काम की है।"
+},
+"app":{
+  title:"App Download QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"App download QR code कैसे बनाएं, जानिए आसान तरीके से। अपने app का Play Store link डालें, scan करते ही store page खुलेगा और install का button तैयार मिलेगा। फ्री।",
+  h1:"App Download QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपका app store page पर खुलेगा, खोजने की झंझट नहीं।",
+  formTitle:"App download",
+  hint:"Free version में QR आपका Play Store link खोलता है। iPhone और Android खुद पहचानने वाला smart QR paid plans के साथ आएगा।",
+  fields:{ "android":["Android (Play Store) link",""], "ios":["iPhone (App Store) link, smart version के लिए रखा गया",""] },
+  howtoTitle:"App download QR code कैसे बनाएं",
+  steps:[
+    ["अपने app का Play Store link डालें","ऊपर form में अपने app का पूरा Play Store link डालें। चाहें तो App Store link भी साथ रख सकते हैं।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके poster, पैकेट या counter पर लगाएं। पहले खुद scan करके देख लें कि ठीक आपका app खुल रहा है।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["कौन सा link डालूं?","अपने app का पूरा Play Store link। एक App Store link भी साथ रखा जा सकता है, भविष्य के smart version के लिए, जो iPhone और Android खुद पहचान लेगा।"],
+    ["सिर्फ app का नाम print क्यों न करूं?","Store में खोजने पर मिलते जुलते app और गलत नाम आते हैं। सीधा link ठीक आपकी listing पर ले जाता है, install के button के साथ।"],
+    ["क्या यह code expire होगा?","नहीं। यह तब तक काम करता है जब तक आपकी store listing उसी पते पर चालू रहती है।"],
+    ["क्या यह iPhone पर भी काम करेगा?","Free version Play Store link खोलता है, जो Android के लिए है। iPhone और Android खुद पहचानने वाला smart version paid plans के साथ आएगा।"]
+  ],
+  aboutTitle:"App download QR code के बारे में",
+  intro:"App का नाम बताकर download करवाना अक्सर असफल रहता है, क्योंकि store में खोजने पर मिलते जुलते नाम और गलत app सामने आ जाते हैं। App download QR code आदमी को सीधे आपके app की store listing पर ले जाता है, जहाँ install का button तैयार मिलता है। इस free version में QR आपका Play Store link खोलता है। आप चाहें तो App Store link भी साथ रख सकते हैं, वह भविष्य के smart version के काम आएगा, जो iPhone और Android खुद पहचान लेगा। यह code poster, product के पैकेट, counter और exhibition stall पर खूब काम आता है, जहाँ आदमी के पास खोजने का समय नहीं होता। Code आपके अपने browser में बनता है, आपका link कहीं upload नहीं होता। Print करने से पहले अपने phone से scan करके देख लें कि ठीक आपकी listing खुल रही है, किसी मिलते जुलते app की नहीं। Store पर नाम या link बदल जाए तो नया code बनाना होगा, इसलिए बदलाव print के बाद कम से कम रखें और पहले एक copy test ज़रूर करें।"
+},
+"instagram":{
+  title:"Instagram QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Instagram QR code कैसे बनाएं, जानिए आसान तरीके से। अपना username डालें, scan करते ही आपकी profile खुलेगी और follow करना एक tap का काम होगा। फ्री, बिना साइनअप।",
+  h1:"Instagram QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपकी Instagram profile खुलेगी, follow करना एक tap का काम होगा।",
+  formTitle:"Instagram profile",
+  hint:"अपना Instagram username लिखें, @ लगाने की ज़रूरत नहीं।",
+  fields:{ "username":["Instagram username",""] },
+  howtoTitle:"Instagram QR code कैसे बनाएं",
+  steps:[
+    ["अपना username डालें","ऊपर form में अपना Instagram username लिखें, @ लगाने की ज़रूरत नहीं। Code पूरा profile link खुद बना लेगा।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके counter, पैकेट या stall पर लगाएं। पहले खुद scan करके profile जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["क्या मुझे @ लगाना होगा?","नहीं। सिर्फ अपना username लिखें, code पूरा instagram.com link खुद बना देता है।"],
+    ["Code के नीचे क्या line लिखूं?","Follower को कोई फायदा बताएं, जैसे नया stock या रोज़ के offers, और वह वादा निभाएं भी। सिर्फ follow us लिखने से scan बहुत कम मिलते हैं।"],
+    ["अगर मैं username बदल लूं तो?","हो सके तो print करने से पहले बदल लें। Print किए code उसी नाम पर जाते हैं जिससे वे बने थे, इसलिए बाद में बदलाव का मतलब है दोबारा print करना।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपका username वही रहता है, print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"Instagram QR code के बारे में",
+  intro:"दुकान पर खड़ा customer अगर उसी समय आपकी Instagram profile खोल ले, तो follow करना उसके लिए एक tap का काम रह जाता है। घर जाकर नाम खोजने की बात अक्सर भूल जाती है। Instagram QR code यही काम आसान करता है। बस अपना username डालें, @ लगाने की ज़रूरत नहीं, code पूरा profile link खुद बना देता है। यह code packing, counter और बाज़ार की stall पर सबसे ज़्यादा काम आता है, जहाँ customer के पास लौटकर आने की कोई दुकान नहीं होती। Code के नीचे सिर्फ follow us न लिखें, follower को कोई वजह दें, जैसे नया stock, रोज़ के offers या काम की जानकारी, और वह वादा निभाएं भी। Code आपके अपने browser में बनता है, आपका username कहीं upload नहीं होता। एक बात ध्यान रखें: print किए code उसी username पर जाते हैं, इसलिए username बदलने की सोच रहे हों तो पहले बदल लें, फिर print करें। Print करने से पहले अपने phone से scan करके देख लें कि ठीक आपकी profile खुल रही है।"
+},
+"facebook":{
+  title:"Facebook QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Facebook QR code कैसे बनाएं, जानिए आसान तरीके से। अपने page का नाम या link डालें, scan करते ही आपका page खुलेगा। मिलते जुलते नामों की खोज से छुटकारा। फ्री।",
+  h1:"Facebook QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपका Facebook page खुलेगा, खोजने की झंझट नहीं।",
+  formTitle:"Facebook page",
+  hint:"अपने page का नाम या उसका पूरा link डालें।",
+  fields:{ "page":["Page का नाम या URL",""] },
+  howtoTitle:"Facebook QR code कैसे बनाएं",
+  steps:[
+    ["अपने page का नाम या link डालें","ऊपर form में अपने Facebook page का नाम लिखें या उसका पूरा link डालें। पूरा link सबसे सुरक्षित रहता है।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके counter, poster या पैकेट पर लगाएं। पहले खुद scan करके page जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["Page का नाम डालूं या पूरा link?","दोनों चलते हैं। अगर आपके page का नाम अजीब है या हाल में बदला है, तो पूरा facebook.com link सबसे सुरक्षित है।"],
+    ["यह app में खुलेगा या browser में?","Facebook app लगा हो तो app में, वरना browser में। दोनों ही आपके page पर ले जाते हैं, जहाँ follow और message के option दिखते हैं।"],
+    ["क्या इसे personal profile के लिए इस्तेमाल कर सकता हूं?","कर सकते हैं, पर business के लिए Page बेहतर रहता है: वह सबके लिए खुला होता है, follow किया जा सकता है और अनजान लोगों से friend request नहीं मांगता।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपके page का पता वही रहता है, print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"Facebook QR code के बारे में",
+  intro:"Facebook पर एक ही नाम के कई pages होते हैं, और customer खोजते खोजते किसी गलत page पर पहुंच जाता है या थककर छोड़ देता है। Facebook QR code इस खोज को खत्म कर देता है। Code scan करते ही आपका page सीधे खुल जाता है, जहाँ follow और message के option सामने होते हैं। Form में page का नाम भी चलता है और पूरा link भी, पर नाम अजीब हो या हाल में बदला हो तो पूरा link डालना सबसे सुरक्षित रहता है। यह code उन दुकानों और services के लिए काम का है जिनकी जानकारी, events और updates Facebook पर रहते हैं। Business के लिए personal profile की जगह Page ही रखें, क्योंकि Page सबके लिए खुला होता है और अनजान customer को friend request नहीं भेजनी पड़ती। Code आपके अपने browser में बनता है, आपकी जानकारी कहीं upload नहीं होती। Print करने से पहले अपने phone से, हो सके तो अपने account से बाहर निकलकर, scan करके देख लें कि ठीक आपका page खुल रहा है, क्योंकि customer की नज़र से जांच ही असली जांच होती है।"
+},
+"youtube":{
+  title:"YouTube QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"YouTube QR code कैसे बनाएं, जानिए आसान तरीके से। Channel या video का link डालें, scan करते ही video खुलेगा। Poster, पैकेट और visiting card के लिए बढ़िया। फ्री।",
+  h1:"YouTube QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपका channel या video खुलेगा, poster से सीधे देखने की शुरुआत।",
+  formTitle:"YouTube channel / video",
+  hint:"Channel या video का link डालें।",
+  fields:{ "url":["YouTube link",""] },
+  howtoTitle:"YouTube QR code कैसे बनाएं",
+  steps:[
+    ["अपना YouTube link डालें","ऊपर form में channel या किसी video का link डालें। सोचकर चुनें कि code कहाँ लगेगा और वहाँ आदमी क्या देखना चाहेगा।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके poster, पैकेट या card पर लगाएं। पहले खुद scan करके, अपने account से बाहर निकलकर, जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["Code channel खोले या video?","जब एक मज़बूत video आपको बेचता हो, जैसे demo, tour या recipe, तो video खोलें। जब आप नियमित video डालते हों और subscriber चाहिए, तो channel खोलें।"],
+    ["YouTube code कहाँ सबसे अच्छा काम करते हैं?","समझाने वाले products की packing पर, exhibition stalls पर, और classes व tutorials के print किए सामान पर।"],
+    ["यह सही जगह खुल रहा है, कैसे जांचूं?","Print किया नमूना अपने account से बाहर निकलकर scan करें, ठीक वैसे जैसे किसी अनजान के phone पर खुलेगा।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपका channel या video उसी link पर रहता है, print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"YouTube QR code के बारे में",
+  intro:"Poster, पैकेट या visiting card पर YouTube QR code लगते ही वह छपी हुई चीज़ video दिखाने लगती है। Customer code scan करता है और आपका channel या कोई video सीधे खुल जाता है, नाम खोजने की मेहनत नहीं करनी पड़ती। चुनना यह है कि code क्या खोले। अगर एक मज़बूत video आपका काम बेचता है, जैसे किसी product का demo, दुकान का tour या कोई recipe, तो उसी video का link डालें। अगर आप नियमित video डालते हैं और subscriber बनाना चाहते हैं, तो channel का link सही रहेगा। यह code समझाने वाले products की packing, exhibition stalls और classes के print किए सामान पर सबसे अच्छा काम करता है। Code आपके अपने browser में बनता है, आपका link कहीं upload नहीं होता। Print करने से पहले नमूना अपने account से बाहर निकलकर scan करें, क्योंकि customer का phone आपके account में नहीं होता और उसे video बिल्कुल अनजान की नज़र से दिखेगा। Code के साथ एक छोटी line में यह भी लिख दें कि scan करने पर क्या देखने को मिलेगा, साफ वादा scan बढ़ाता है।"
+},
+"linkedin":{
+  title:"LinkedIn QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"LinkedIn QR code कैसे बनाएं, जानिए आसान तरीके से। अपने profile का link डालें, scan करते ही profile खुलेगी। Visiting card, badge और slides के लिए बढ़िया। फ्री।",
+  h1:"LinkedIn QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपकी LinkedIn profile खुलेगी, लंबा पता बोलने की ज़रूरत नहीं।",
+  formTitle:"LinkedIn profile",
+  hint:"अपने profile का link डालें, या /in/ के बाद वाला नाम वाला हिस्सा ही लिखें।",
+  fields:{ "profile":["Profile URL या नाम",""] },
+  howtoTitle:"LinkedIn QR code कैसे बनाएं",
+  steps:[
+    ["अपना profile link डालें","ऊपर form में अपना पूरा profile link डालें, या /in/ के बाद वाला नाम ही लिखें। Code standard पता खुद बना लेगा।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके card पर लगाएं","PNG download करके visiting card, badge या slides पर लगाएं। पहले खुद scan करके profile जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["क्या डालूं?","अपना पूरा profile link, या /in/ के बाद वाला नाम वाला हिस्सा। Code standard linkedin.com/in/ पता खुद बना देता है।"],
+    ["Profile या company page?","यह tool personal profile का code बनाता है, जो मिलने जुलने के काम का है। Company page के लिए Website / कोई भी link वाला type लेकर page का पूरा पता डालें।"],
+    ["क्या लोगों को LinkedIn app चाहिए होगा?","नहीं। Link app हो तो app में, वरना browser में खुलता है, जुड़ने या message करने के लिए ही sign in चाहिए होता है।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपकी profile का पता वही रहता है, print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"LinkedIn QR code के बारे में",
+  intro:"किसी meeting या कार्यक्रम के बाद जुड़ना अक्सर इसलिए रह जाता है क्योंकि LinkedIn profile का लंबा पता बोलना और लिखना मुश्किल होता है। LinkedIn QR code इस झंझट को खत्म करता है। Code scan करते ही आपकी profile खुल जाती है और सामने वाला वहीं से आपको save या connect कर सकता है। Form में पूरा profile link डालें या सिर्फ /in/ के बाद वाला नाम लिखें, code standard पता खुद बना देता है। यह tool personal profile का code बनाता है, जो मिलने जुलने और पहचान बनाने के काम का है। Company page के लिए Website / कोई भी link वाला type लेकर page का पूरा पता डालें। यह code visiting card, conference के badge और presentation की slides पर सबसे सही रहता है। सामने वाले को LinkedIn app की ज़रूरत नहीं, link browser में भी खुलता है। Code आपके अपने browser में बनता है, आपकी जानकारी कहीं upload नहीं होती। Print करने से पहले अपने phone से scan करके देख लें कि ठीक आपकी profile खुल रही है, किसी और की नहीं।"
+},
+"whatsapp-group":{
+  title:"WhatsApp Group QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"WhatsApp group या channel QR code कैसे बनाएं, जानिए आसान तरीके से। अपना invite link डालें, poster से लोग सीधे group से जुड़ेंगे। Link reset करने पर नया code बनाएं।",
+  h1:"WhatsApp Group QR Code कैसे बनाएं",
+  sub:"Scan करते ही लोग आपके group या channel से जुड़ सकेंगे, link आगे भेजने की ज़रूरत नहीं।",
+  formTitle:"WhatsApp group / channel",
+  hint:"अपने group या channel का invite link डालें।",
+  fields:{ "url":["Invite link",""] },
+  howtoTitle:"WhatsApp group QR code कैसे बनाएं",
+  steps:[
+    ["अपना invite link डालें","WhatsApp में group या channel की जानकारी खोलकर invite link लें और ऊपर form में डालें।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके poster, class की notice या community board पर लगाएं। पहले खुद scan करके जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["Invite link कहाँ मिलेगा?","WhatsApp के अंदर group या channel की जानकारी खोलें और वहाँ invite link का option इस्तेमाल करें। वही पूरा link यहाँ डालें।"],
+    ["Invite link reset करने पर क्या होगा?","Reset करने से पुराना link बेकार हो जाता है और उससे बने print किए code काम करना बंद कर देते हैं। Reset तभी करें जब दोबारा print करने को तैयार हों।"],
+    ["इस code से कौन जुड़ सकता है?","जो भी code देख सकता है, वह invite खोल सकता है, group की अपनी settings के हिसाब से। इसे वहीं लगाएं जहाँ आपके चाहे हुए लोग हों।"],
+    ["क्या यह QR code expire होगा?","QR खुद static है, पर वह invite link पर टिका है। जब तक वह link चालू रहता है, code काम करता है।"]
+  ],
+  aboutTitle:"WhatsApp group QR code के बारे में",
+  intro:"किसी class, society या community group से लोगों को जोड़ना हो तो हर आदमी को invite link भेजना थकाने वाला काम है। WhatsApp group QR code यह काम poster से कर देता है। Code scan करते ही invite खुल जाता है और आदमी सीधे group या channel से जुड़ सकता है। Invite link आपको WhatsApp के अंदर group या channel की जानकारी में मिलता है, वही पूरा link यहाँ डालें। यह code class की notice, community board और कार्यक्रम की जगह पर खूब काम आता है। दो बातों का ध्यान रखें। पहली, जो भी code देख सकता है वह invite खोल सकता है, इसलिए इसे वहीं लगाएं जहाँ आपके चाहे हुए लोग आते हों। दूसरी, invite link reset करने से पुराना link बेकार हो जाता है और उससे बने सारे print किए code काम करना बंद कर देते हैं, इसलिए reset तभी करें जब दोबारा print करने को तैयार हों। Code आपके अपने browser में बनता है, आपका link कहीं upload नहीं होता। Print करने से पहले खुद scan करके देख लें कि सही group खुल रहा है।"
+},
+"wifi":{
+  title:"Wi-Fi QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Wi-Fi QR code कैसे बनाएं, जानिए आसान तरीके से। Network का नाम और password डालें, guest scan करके सीधे जुड़ जाएगा, password बोलना नहीं पड़ेगा। फ्री, बिना साइनअप।",
+  h1:"Wi-Fi QR Code कैसे बनाएं",
+  sub:"Guest scan करके सीधे आपके Wi-Fi से जुड़ जाएगा, password बोलना नहीं पड़ेगा।",
+  formTitle:"Wi-Fi",
+  hint:"Guest scan करके जुड़ जाते हैं, password बोलने की ज़रूरत नहीं। Password सिर्फ QR के अंदर रहता है, हमें कभी नहीं भेजा जाता।",
+  fields:{ "ssid":["Network का नाम (SSID)",""], "password":["Password",""], "security":["Security",""], "hidden":["Hidden network",""] },
+  howtoTitle:"Wi-Fi QR code कैसे बनाएं",
+  steps:[
+    ["अपने network की जानकारी डालें","ऊपर form में network का नाम (SSID) और password लिखें और security type चुनें। ज़्यादातर घरों और दुकानों के लिए WPA सही रहता है।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके सही जगह लगाएं","PNG download करके वहाँ लगाएं जहाँ guest बैठते हैं। पहले अपने phone से scan करके जुड़कर देख लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["क्या मेरा password कहीं upload होता है?","नहीं। Code आपके browser में बनता है और password सिर्फ print किए pattern के अंदर रहता है। जो भी इसे scan कर सकता है, उसके पास password है, इसलिए इसे सड़क की तरफ न लगाएं।"],
+    ["दुकान के लिए सबसे अच्छी व्यवस्था क्या है?","QR के लिए अपने router का अलग guest network इस्तेमाल करें। Guests को internet मिलता है, जबकि आपके billing वाले devices मुख्य network पर रहते हैं, और guest password बदलने का मतलब है सिर्फ एक card दोबारा print करना।"],
+    ["कौन सा security type चुनूं?","WPA ज़्यादातर घरों और दुकानों के routers पर चलता है। None सिर्फ सच में खुले network के लिए चुनें, जिसमें कोई password न हो।"],
+    ["Password बदलने पर क्या होगा?","Print किया code नया password नहीं सीख सकता। Password बदलें तो उसी दिन नया code बनाकर पुराने cards हटा दें।"]
+  ],
+  aboutTitle:"Wi-Fi QR code के बारे में",
+  intro:"घर आए मेहमान हों या दुकान पर बैठे ग्राहक, Wi-Fi का password बोलना और फिर अक्षर अक्षर समझाना सबको थकाता है। Wi-Fi QR code इस झंझट को एक scan में खत्म कर देता है। Guest code scan करता है और phone सीधे आपके network से जुड़ जाता है, password type ही नहीं करना पड़ता। Form में network का नाम और password डालें और security type चुनें, ज़्यादातर routers के लिए WPA सही रहता है। दुकान के लिए सबसे अच्छी व्यवस्था router का अलग guest network है: guests को internet मिलता है, जबकि आपकी billing machine और computer मुख्य network पर सुरक्षित रहते हैं, और guest password बदलने पर सिर्फ एक card दोबारा print करना पड़ता है। एक बात हमेशा याद रखें: यह code उतना ही गुप्त है जितना password खुद, क्योंकि scan करने वाले को password मिल जाता है। इसलिए इसे guests की जगह पर लगाएं, सड़क की तरफ नहीं। Code आपके अपने browser में बनता है, password कहीं upload नहीं होता। Password बदलें तो उसी दिन नया code बनाएं और पुराने cards हटा दें।"
+},
+"calendar":{
+  title:"Calendar Event QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Calendar event QR code कैसे बनाएं, जानिए आसान तरीके से। Event का नाम और समय डालें, scan करते ही event guest के phone calendar में जुड़ जाएगा। फ्री, बिना साइनअप।",
+  h1:"Calendar Event QR Code कैसे बनाएं",
+  sub:"Scan करते ही event guest के phone calendar में जुड़ जाएगा, समय याद रखने की चिंता नहीं।",
+  formTitle:"Calendar event",
+  hint:"Scan करने पर event phone के calendar में जुड़ जाता है।",
+  fields:{ "title":["Event का नाम",""], "start":["शुरू होने का समय",""], "end":["खत्म होने का समय",""], "location":["जगह",""], "desc":["जानकारी (Description)",""] },
+  howtoTitle:"Calendar event QR code कैसे बनाएं",
+  steps:[
+    ["Event की जानकारी भरें","ऊपर form में event का नाम, शुरू और खत्म होने का समय भरें। जगह और जानकारी चाहें तो जोड़ें। समय print से पहले दोबारा जांच लें।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करके invitation, notice या schedule पर लगाएं। पहले खुद scan करके देख लें कि event सही समय पर जुड़ रहा है।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["Scan करने पर क्या होता है?","Phone standard calendar format को पहचानता है और event को उसके शुरू, खत्म, जगह और जानकारी के साथ save करने का option देता है।"],
+    ["अगर event की जानकारी बदल जाए तो?","Print किए code से guests के phones में save हो चुकी copies नहीं बदली जा सकतीं। Print करने से पहले समय दोबारा जांच लें, और बदलने वाली जानकारी के लिए code की जगह किसी page का link दें।"],
+    ["क्या जगह में पूरा पता लिखूं?","हां, अगर guests को वहाँ आना है। पूरी जगह लिखने से calendar उस दिन रास्ता दिखाने का option भी दे पाता है।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। Event की जानकारी pattern के अंदर रहती है, इसलिए समय और जगह बिल्कुल सही भरें।"]
+  ],
+  aboutTitle:"Calendar event QR code के बारे में",
+  intro:"कार्यक्रम का समय बताने के बाद भी आधे लोग तारीख भूल जाते हैं या गलत लिख लेते हैं। Calendar event QR code इस भूल को खत्म करता है। Code scan करते ही event guest के phone calendar में जुड़ने के लिए तैयार हो जाता है और phone समय पर याद दिला देता है। यह code invitations, class के schedules, appointments और community की notices पर खूब काम आता है। जगह में पूरा पता लिखें, ताकि calendar उस दिन रास्ता दिखाने का option भी दे सके। एक बात का खास ध्यान रखें: print किया code बाद में बदला नहीं जा सकता और guests के phones में save हो चुकी copies भी नहीं बदलतीं। इसलिए print करने से पहले तारीख और समय दो बार जांच लें। अगर जानकारी बदलने की संभावना ज़्यादा हो, तो code की जगह किसी page का link देना बेहतर रहता है, जहाँ जानकारी बदली जा सके। Code आपके अपने browser में बनता है, आपकी जानकारी कहीं upload नहीं होती। पहले खुद scan करके देख लें कि event ठीक उसी समय पर जुड़ रहा है जो आपने सोचा था।"
 }
+
 };
+
+/* ---- Hindi names for the type picker (groups + short labels) ---- */
+var HI_GROUPS = { "A":"Payment लें", "B":"Customer आपसे संपर्क करें", "C":"अपना business बढ़ाएं", "D":"Social profile", "E":"घर और event में काम के", "F":"सब कुछ के लिए एक QR" };
+var HI_LABELS = {
+  "upi":"UPI payment", "payment-link":"Payment link", "whatsapp":"WhatsApp chat", "phone":"Phone call",
+  "vcard":"Contact card (vCard)", "email":"Email", "google-review":"Google review", "menu":"Menu",
+  "maps":"Location (Google Maps)", "url":"Website / कोई भी link", "app":"App download", "instagram":"Instagram profile",
+  "facebook":"Facebook page", "youtube":"YouTube channel / video", "linkedin":"LinkedIn profile",
+  "whatsapp-group":"WhatsApp group / channel", "wifi":"Wi-Fi", "calendar":"Calendar event", "linkpage-cat":"Link-in-one-page"
+};
+var HINDI_HOME = {
+  title:"Free QR Code Generator और UPI QR Poster Maker | ScanKnot",
+  desc:"Free QR code generator: link, WhatsApp, UPI payment, Wi-Fi, contact card और भी बहुत कुछ के लिए QR code बनाएं। बिल्कुल free, बिना signup। दुकान के लिए print होने वाले UPI QR poster भी बनाएं।"
+};
+var HINDI_HOME_INTRO = "ScanKnot पर आप हर काम के लिए free QR code बना सकते हैं: दुकान के लिए UPI payment QR, ग्राहकों के लिए WhatsApp chat, Google review, menu, दुकान का location, Wi-Fi, contact card और कोई भी link। ऊपर से type चुनें, जानकारी भरें, design चुनें और PNG download करके print कर लें। हर code आपके अपने browser में बनता है, आप जो लिखते हैं वह कहीं upload नहीं होता। ये static QR हैं, इसलिए कभी expire नहीं होते और इस website के online रहने पर निर्भर नहीं करते। दुकान के लिए print होने वाला UPI poster भी यहीं से बनता है। पहले एक copy print करके अपने phone से scan करके जांच लें, फिर बाकी print करें।";
+
+/* ---- Header language switch ---- */
+function langPair(route){
+  if(!route || route==="home" || route==="hi") return { en:"/", hi:"/hi/" };
+  if(route.indexOf("hi/qr/")===0){ var id = route.slice(6); return { en:"/qr/"+id+"/", hi:"/hi/qr/"+id+"/" }; }
+  if(route.indexOf("qr/")===0){ var id2 = route.slice(3); return { en:"/qr/"+id2+"/", hi:"/hi/qr/"+id2+"/" }; }
+  return { en:routeToPath(route), hi:"/hi/" };
+}
+function updateLangToggle(route){
+  var en = $('langEn'), hi = $('langHi'); if(!en || !hi) return;
+  var pair = langPair(route || "home");
+  en.setAttribute('href', pair.en); hi.setAttribute('href', pair.hi);
+  var isHi = (route==="hi" || (route && route.indexOf("hi/")===0));
+  en.classList.toggle('active', !isHi); hi.classList.toggle('active', !!isHi);
+}
+
+/* ---- Shared blocks in Hindi on Hindi routes (English restored elsewhere) ---- */
+var SK_CHROME = null;
+var SK_ORIG = {};
+function swapHTML(id, hiHTML, isHi){
+  var el = $(id); if(!el) return;
+  var k = "h:"+id; if(!(k in SK_ORIG)) SK_ORIG[k] = el.innerHTML;
+  el.innerHTML = isHi ? hiHTML : SK_ORIG[k];
+}
+function setPair(id, en, hi, isHi){ var el = $(id); if(el) el.textContent = isHi ? hi : en; }
+function setOpts(id, pairs, isHi){
+  var sel = $(id); if(!sel) return;
+  for(var i=0;i<pairs.length && i<sel.options.length;i++) sel.options[i].textContent = isHi ? pairs[i][1] : pairs[i][0];
+}
+var HI_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> ';
+function applyChrome(isHi){
+  SK_HINDI = !!isHi;
+  if(SK_CHROME === isHi) return;
+  SK_CHROME = isHi;
+  /* Header */
+  var navMap = { "home":"QR Code", "pricing":"कीमत", "blog":"गाइड" };
+  document.querySelectorAll('header.site nav.main-nav a[data-nav]').forEach(function(a){
+    var k = "n:"+a.getAttribute('data-nav'); if(!(k in SK_ORIG)) SK_ORIG[k] = a.textContent;
+    a.textContent = isHi ? (navMap[a.getAttribute('data-nav')] || SK_ORIG[k]) : SK_ORIG[k];
+  });
+  var lb = $('loginBtn'); if(lb){ var lsTxt = lb.querySelector('.login-soon-txt'); if(lsTxt) lsTxt.textContent = isHi ? "जल्द आ रहा है" : "Coming soon"; else lb.textContent = isHi ? "Log in · जल्द आ रहा है" : "Log in · Coming soon"; }
+  var logo = document.querySelector('a.logo'); if(logo) logo.setAttribute('href', isHi ? "/hi/" : "/");
+  var navHome = document.querySelector('header.site nav.main-nav a[data-nav="home"]'); if(navHome) navHome.setAttribute('href', isHi ? "/hi/" : "/");
+  /* Hero trust bullets + stats + floating chips */
+  swapHTML('trustRow',
+    '<span>'+HI_CHECK+'बिना signup</span><span>'+HI_CHECK+'आपके browser में बनता है, कुछ upload नहीं होता</span><span>'+HI_CHECK+'Static QR कभी expire नहीं होते</span>', isHi);
+  var statHi = ["QR type, सब free","poster की भाषाएँ","DPI print poster","से शुरू, बिना signup"];
+  var statEn = ["QR types, all free","poster languages","DPI print posters","to start, no signup"];
+  document.querySelectorAll('#statsRow .stat span').forEach(function(sp, i){ if(statEn[i]) sp.textContent = isHi ? statHi[i] : statEn[i]; });
+  setPair('fc1', "UPI payments", "UPI payment", isHi);
+  setPair('fc2', "WhatsApp chat", "WhatsApp chat", isHi);
+  setPair('fc3', "Menus & Wi-Fi", "Menu और Wi-Fi", isHi);
+  /* Preview panel */
+  setPair('previewTitle', "Your QR code", "आपका QR code", isHi);
+  setPair('previewHint', "Updates live as you type.", "आप जैसे जैसे लिखेंगे, यह साथ साथ बदलता रहेगा।", isHi);
+  setPair('payloadLabel', "What this QR contains (check before you print)", "इस QR में क्या है (print करने से पहले जांचें)", isHi);
+  var lw = $('lenWarn'); if(lw) lw.textContent = isHi ? "इस QR में बहुत जानकारी है (300 अक्षरों से ज़्यादा), इसलिए इसके बिंदु घने हैं और कुछ phones को दिक्कत हो सकती है। जानकारी छोटी करें, या छोटा link इस्तेमाल करें।" : "This QR holds a lot of data (over 300 characters), so its dots are dense and some phones may struggle. Shorten the text, or use a shorter link.";
+  /* Designer */
+  setPair('designTitle', "Design it (free options)", "Design करें (free options)", isHi);
+  setPair('dlFg', "QR colour", "QR का रंग", isHi);
+  setPair('dlBg', "Background", "Background", isHi);
+  setPair('dlDot', "Dot style", "Dot style", isHi);
+  setPair('dlCorner', "Corners", "Corners", isHi);
+  setPair('dlFrame', "Frame", "Frame", isHi);
+  setPair('dlSizeLbl', "Download size", "Download size", isHi);
+  setOpts('dotStyle', [["Square","चौकोर"],["Rounded","गोल किनारे"],["Dots","बिंदु (Dots)"]], isHi);
+  setOpts('cornerStyle', [["Square","चौकोर"],["Rounded","ज़्यादा गोल"]], isHi);
+  setOpts('frameStyle', [["No frame","कोई frame नहीं"],["“Scan me”","“Scan me”"],["“Scan to pay”","“Scan to pay”"]], isHi);
+  setOpts('dlSize', [["512 px: screen & chat","512 px: screen और chat"],["1024 px: print","1024 px: print के लिए"]], isHi);
+  setPair('logoLbl', "Logo in the centre (optional)", "बीच में logo (अगर चाहें तो)", isHi);
+  setPair('logoHelp', "Kept small (max 20% of the QR) and error protection is raised automatically so the code still scans. The logo never leaves your device.", "छोटा रखा जाता है (QR का ज़्यादा से ज़्यादा 20%) और error protection अपने आप बढ़ जाता है, ताकि code फिर भी scan हो। Logo आपके device से बाहर नहीं जाता।", isHi);
+  setPair('copyBtn', "Copy image", "Image copy करें", isHi);
+  setPair('testScanBtn', "Test scan", "Scan test करें", isHi);
+  swapHTML('scanChecklist',
+    '<strong>Print करने से पहले scan जांचें:</strong><ul><li>अपने phone का camera खोलकर दूसरे screen पर दिख रहे preview पर रखें, या एक test copy print करें।</li><li>हो सके तो दूसरे phone से भी जांचें, पुराने camera ही असली test हैं।</li><li>UPI code के लिए, अपने payment app में दिख रहा payee का नाम सही जांचें।</li><li>सादे कागज़ पर 2.5 cm या उससे बड़े size में print करें, खींचकर बड़ा न करें।</li></ul>', isHi);
+  swapHTML('smartPrompt',
+    'क्या आप चाहते हैं कि बाद में यह QR जहाँ ले जाता है, वह बिना दोबारा print किए बदल जाए? वह <strong>smart QR</strong> है, जो हमारे paid plans के साथ आता है। <a href="/pricing/" data-nav="pricing">Plans देखें</a>', isHi);
+  /* Shop cards */
+  setPair('shopTitle', "Make a QR for your shop", "अपनी दुकान के लिए QR बनाएं", isHi);
+  setPair('shopLede', "Two tools built for small businesses: the UPI poster is free, and the one-QR page is our paid product, preview it free below.", "छोटे business के लिए बने दो tools: UPI poster free है, और one-QR page हमारा paid product है, नीचे उसका preview free में देखें।", isHi);
+  swapHTML('cardUpTitle', 'UPI QR के साथ print होने वाला poster <span class="badge-free">Free</span>', isHi);
+  setPair('cardUpText', "Enter your UPI ID and name, pick a sticker, counter card, poster or table stand, and download a print-ready PNG at 300 DPI, in English plus nine regional languages.", "अपनी UPI ID और नाम डालें, sticker, counter card, poster या table stand चुनें, और 300 DPI पर print के लिए तैयार PNG download करें, English के साथ नौ क्षेत्रीय भाषाओं में।", isHi);
+  setPair('cardUpBtn', "Make a UPI QR poster", "UPI QR poster बनाएं", isHi);
+  swapHTML('cardOneTitle', 'आपके सभी links के लिए एक QR <span class="badge-soon">Paid: Pro</span>', isHi);
+  swapHTML('cardOneText', 'Payment, WhatsApp, location, menu और social links एक साफ mobile page पर, एक ही QR के पीछे। यह हमारा paid product है (<span class="lp-price">Pro plan</span>): इसे free में बनाकर preview देखें, और ग्राहकों के लिए QR और poster publish करना plan का हिस्सा है। Payments अभी जुड़े नहीं हैं, इसलिए plans आज इस page पर खरीदे नहीं जा सकते।', isHi);
+  setPair('cardOneBtn', "Preview the one-QR builder", "One-QR builder का preview देखें", isHi);
+  /* How it works */
+  setPair('howTitle', "How it works", "यह कैसे काम करता है", isHi);
+  swapHTML('howSteps',
+    '<div class="step"><div class="num">1</div><h3>Type चुनें और form भरें</h3><p>चुनें कि QR को क्या करना है: link खोलना, WhatsApp chat शुरू करना, UPI payment लेना, Wi-Fi से जोड़ना और भी बहुत कुछ। Form लिखते समय आपकी entry जांचता रहता है।</p></div><div class="step"><div class="num">2</div><h3>Style करें और scan जांचें</h3><p>अपने रंग और logo लगाएं। Scan safety check आपको चेतावनी देगा अगर रंग बहुत हल्के हैं या scan के लिए ठीक नहीं हैं।</p></div><div class="step"><div class="num">3</div><h3>Download करें और print करें</h3><p>1024 px तक का साफ PNG free में download करें। Print करें, चिपकाएं, share करें। Static QR कभी expire नहीं होता और इस website पर निर्भर नहीं करता।</p></div>', isHi);
+  setPair('relatedTitle', "Related QR types", "ऐसे ही और QR type", isHi);
+  /* Knowledge base */
+  setPair('kbTitle', "From the knowledge base", "जानकारी वाले guides", isHi);
+  setPair('kbLede', "Short, practical guides on making QR codes that scan first time, printing them at the right size, and taking UPI payments safely.", "QR code पहली बार में scan हो, सही size में print हो और UPI payment सुरक्षित रहे, इस पर छोटे और काम के guides। (Guides अभी English में हैं।)", isHi);
+  setPair('allGuidesBtn', "Browse all guides", "सभी guides देखें", isHi);
+  /* Pricing strip */
+  setPair('priceStripTitle', "Simple pricing", "आसान कीमत", isHi);
+  setPair('priceStripLede', "Free is enough for most people, every QR type above stays free forever. Paid plans, coming soon, add editing a printed QR later, scan counts and print files.", "ज़्यादातर लोगों के लिए free ही काफी है, ऊपर के सभी QR type हमेशा free रहेंगे। Paid plans, जो जल्द आ रहे हैं, उनमें print किए QR को बाद में बदलना, scan की गिनती और print files मिलेंगे।", isHi);
+  setPair('priceStripBtn', "Compare Free, Pro and Business", "Free, Pro और Business की तुलना करें", isHi);
+  /* Footer note */
+  swapHTML('footerNote',
+    '<span class="site-name">ScanKnot</span> आपके browser में QR image बनाता है। Static QR code हमेशा काम करते हैं और इस site पर निर्भर नहीं करते। हम payment कभी handle नहीं करते, UPI QR सिर्फ payer के app को बताता है कि payment कहाँ करना है। Payment करने से पहले अपने UPI app में payee का नाम हमेशा जांचें।', isHi);
+  /* Re-render the language-aware builders in the new language */
+  renderChips();
+  renderFooter();
+  if(typeof updateQr==="function" && $('view-home') && $('view-home').classList.contains('active')) updateQr();
+}
 function hindiFor(cat){ return (SK_HI && SK_HI===cat.id) ? HINDI_TOOLS[cat.id] : null; }
 function altFor(id){
   var en = "https://scanknot.com/qr/"+id+"/", hi = "https://scanknot.com/hi/qr/"+id+"/";
@@ -2679,13 +3207,7 @@ renderAbout = function(cat){
    field labels to Hindi on Hindi routes (and restore English everywhere else),
    and refresh the language switch link under the heading. */
 var SK_LANG_IDS = ["toolH1","heroSub","formTitle","formHint","toolForm","howtoTitle","howtoSteps","faqTitle","faqList","aboutToolTitle","aboutTool"];
-function updateLangSwitch(){
-  var el = $('langSwitch'); if(!el) return;
-  var id = state.cat;
-  if(SK_HI && SK_HI===id && HINDI_TOOLS[id]){ el.innerHTML = '<a href="/qr/'+id+'/">Read in English</a>'; el.hidden = false; }
-  else if(HINDI_TOOLS[id]){ el.innerHTML = '<a href="/hi/qr/'+id+'/" lang="hi">हिंदी में पढ़ें</a>'; el.hidden = false; }
-  else { el.innerHTML = ""; el.hidden = true; }
-}
+function updateLangSwitch(){ var el = $('langSwitch'); if(el){ el.innerHTML = ""; el.hidden = true; } }
 var _hiRenderForm = renderForm;
 renderForm = function(){
   _hiRenderForm();
@@ -2704,20 +3226,30 @@ renderForm = function(){
       if(hf[1]){ var sm = wrap.querySelector('small'); if(sm) sm.textContent = hf[1]; }
     });
     SK_LANG_IDS.forEach(function(i){ var e = $(i); if(e) e.setAttribute('lang','hi'); });
+    if(cat.id==="wifi"){ var hs = $('f_hidden'); if(hs && hs.options.length>1){ hs.options[0].textContent = "नहीं"; hs.options[1].textContent = "हां"; } }
   } else {
     if($('heroSub').textContent !== SITE_CONFIG.tagline) $('heroSub').textContent = SITE_CONFIG.tagline;
     SK_LANG_IDS.forEach(function(i){ var e = $(i); if(e) e.removeAttribute('lang'); });
+    var hs2 = $('f_hidden'); if(hs2 && hs2.options.length>1){ hs2.options[0].textContent = "No"; hs2.options[1].textContent = "Yes"; }
   }
   updateLangSwitch();
 };
 /* hreflang alternates for the three bilingual tool pairs, set per route */
+function altForHome(){
+  return [ { hreflang:"en", href:"https://scanknot.com/" }, { hreflang:"hi", href:"https://scanknot.com/hi/" }, { hreflang:"x-default", href:"https://scanknot.com/" } ];
+}
 function setAlternates(route){
   document.querySelectorAll('link[rel="alternate"][data-sk-alt]').forEach(function(l){ l.parentNode.removeChild(l); });
-  var id = null;
-  if(route.indexOf("hi/qr/")===0) id = route.slice(6);
-  else if(route.indexOf("qr/")===0) id = route.slice(3);
-  if(!id || !SK_PAIR_IDS[id]) return;
-  altFor(id).forEach(function(p){
+  var pairs = null;
+  if(route==="home" || route==="hi") pairs = altForHome();
+  else {
+    var id = null;
+    if(route.indexOf("hi/qr/")===0) id = route.slice(6);
+    else if(route.indexOf("qr/")===0) id = route.slice(3);
+    if(id && SK_PAIR_IDS[id]) pairs = altFor(id);
+  }
+  if(!pairs) return;
+  pairs.forEach(function(p){
     var l = document.createElement('link'); l.rel = "alternate"; l.setAttribute('hreflang', p.hreflang); l.href = p.href; l.setAttribute('data-sk-alt','1');
     document.head.appendChild(l);
   });
@@ -2730,6 +3262,7 @@ function setPageMeta(title, desc){
 }
 function metaForRoute(route){
   if(!route || route==="home") return { title:"ScanKnot: Free QR Code Generator & UPI QR Poster Maker", desc:"Free QR code generator for links, WhatsApp, UPI payments, Wi-Fi, contact cards and more. No signup. Plus printable UPI QR posters for shops." };
+  if(route==="hi") return { title:HINDI_HOME.title, desc:HINDI_HOME.desc };
   if(route.indexOf("hi/qr/")===0){ var hp = HINDI_TOOLS[route.slice(6)]; if(hp) return { title:hp.title, desc:hp.desc }; }
   if(route.indexOf("qr/")===0){ var cat = catById(route.slice(3)); return { title:cat.h1+", Free, No Signup | ScanKnot", desc:toolDesc(cat) }; }
   if(route==="guides") return { title:"QR Guides & Knowledge Base | ScanKnot", desc:"Practical guides on making QR codes that scan first time, printing them at the right size, UPI payments, menus, reviews and staying safe." };
@@ -2741,12 +3274,14 @@ function metaForRoute(route){
   if(typeof LEGAL!=="undefined" && LEGAL[route]) return { title:LEGAL[route].title+" | ScanKnot", desc:(LEGAL[route].body.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,152)+"...") };
   return { title:"ScanKnot: Free QR Code Generator", desc:"Free QR codes for links, WhatsApp, UPI payments, Wi-Fi and more. No signup." };
 }
-function applyMeta(route){ var mm = metaForRoute(route); setPageMeta(mm.title, mm.desc); setAlternates(route); document.documentElement.lang = (route.indexOf("hi/")===0) ? "hi" : "en"; }
+function applyMeta(route){ var mm = metaForRoute(route); setPageMeta(mm.title, mm.desc); setAlternates(route); document.documentElement.lang = (route==="hi" || route.indexOf("hi/")===0) ? "hi" : "en"; updateLangToggle(route); applyChrome(route==="hi" || route.indexOf("hi/")===0); }
 /* ---- Navigation by route ---- */
 function navigateRoute(route){
   if(!route) route = "home";
-  SK_HI = (route.indexOf("hi/qr/")===0 && HINDI_TOOLS[route.slice(6)]) ? route.slice(6) : null;
-  if(route==="home"){ state.cat = "url"; renderChips(); renderForm(); showView('home'); }
+  SK_HINDI = (route==="hi" || route.indexOf("hi/qr/")===0);
+  SK_HI = (route==="hi") ? "url" : ((route.indexOf("hi/qr/")===0 && HINDI_TOOLS[route.slice(6)]) ? route.slice(6) : null);
+  if(route==="hi"){ state.cat = "url"; renderChips(); renderForm(); showView('home'); }
+  else if(route==="home"){ state.cat = "url"; renderChips(); renderForm(); showView('home'); }
   else if(route.indexOf("hi/qr/")===0){ var hid = route.slice(6); showView('home'); selectCategory(catExists(hid)?hid:"url", false); }
   else if(route.indexOf("qr/")===0){ var id = route.slice(3); showView('home'); selectCategory(catExists(id)?id:"url", false); }
   else if(route==="guides"){ showView('blog'); }
@@ -2762,7 +3297,7 @@ function navigateRoute(route){
 }
 /* Wrap view functions so in-page navigation also refreshes the head */
 var _showView = showView;
-showView = function(name){ _showView(name); applyMeta(name==="home" ? (state && state.cat && state.cat!=="url" ? ((SK_HI && SK_HI===state.cat) ? "hi/qr/"+state.cat : "qr/"+state.cat) : "home") : name==="upi" ? "upi-poster" : name==="blog" ? "guides" : name); };
+showView = function(name){ if(name!=="home") SK_HI = null; _showView(name); applyMeta(name==="home" ? (state && state.cat && state.cat!=="url" ? ((SK_HI && SK_HI===state.cat) ? "hi/qr/"+state.cat : "qr/"+state.cat) : ((SK_HI && SK_HI===state.cat) ? "hi" : "home")) : name==="upi" ? "upi-poster" : name==="blog" ? "guides" : name); };
 var _selectCategory = selectCategory;
 selectCategory = function(id, scroll){ _selectCategory(id, scroll); applyMeta((SK_HI && SK_HI===state.cat) ? "hi/qr/"+state.cat : "qr/"+state.cat); };
 var _openArticle = openArticle;
@@ -2792,7 +3327,8 @@ document.addEventListener('click', function(e){
     return h;
   }
   var home = metaForRoute("home");
-  pages.push({ route:"home", path:"/", title:home.title, description:home.desc, html:"<h1>Free QR Code Generator</h1><p>"+SITE_CONFIG.tagline+" Pick from 18 QR types, UPI payment, WhatsApp chat, Google reviews, menus, Wi-Fi, contact cards and more, or make a printable UPI poster.</p>" });
+  pages.push({ route:"home", path:"/", title:home.title, description:home.desc, html:"<h1>Free QR Code Generator</h1><p>"+SITE_CONFIG.tagline+" Pick from 18 QR types, UPI payment, WhatsApp chat, Google reviews, menus, Wi-Fi, contact cards and more, or make a printable UPI poster.</p>", alternates:altForHome() });
+  var hm = metaForRoute("hi"); pages.push({ route:"hi", path:"/hi/", title:hm.title, description:hm.desc, html:'<div lang="hi"><h1>Free QR Code Generator</h1><p>'+HINDI_HOME_INTRO+'</p></div>', alternates:altForHome() });
   CATEGORIES.forEach(function(cat){ if(cat.linkpage) return; var mm = metaForRoute("qr/"+cat.id); pages.push({ route:"qr/"+cat.id, path:routeToPath("qr/"+cat.id), title:mm.title, description:mm.desc, html:toolHtml(cat) }); });
   Object.keys(HINDI_TOOLS).forEach(function(id){ var mm = metaForRoute("hi/qr/"+id); pages.push({ route:"hi/qr/"+id, path:routeToPath("hi/qr/"+id), title:mm.title, description:mm.desc, html:hindiToolHtml(id), alternates:altFor(id) }); });
   pages.forEach(function(p){ if(p.route.indexOf("qr/")===0 && SK_PAIR_IDS[p.route.slice(3)]) p.alternates = altFor(p.route.slice(3)); });

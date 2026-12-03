@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://scanknot.com/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://scanknot.com/qr/upi/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://scanknot.com/qr/payment-link/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://scanknot.com/qr/whatsapp/</loc><lastmod>2026-12-03</lastmod></url>
@@ -22,6 +23,21 @@
   <url><loc>https://scanknot.com/hi/qr/upi/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://scanknot.com/hi/qr/whatsapp/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://scanknot.com/hi/qr/google-review/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/payment-link/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/phone/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/vcard/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/email/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/menu/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/maps/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/url/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/app/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/instagram/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/facebook/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/youtube/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/linkedin/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/whatsapp-group/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/wifi/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://scanknot.com/hi/qr/calendar/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://scanknot.com/upi-poster/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://scanknot.com/one-qr/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://scanknot.com/pricing/</loc><lastmod>2026-12-03</lastmod></url>
