@@ -67,6 +67,11 @@ nav.main-nav a:hover,nav.main-nav button.navlink:hover{background:var(--bg-soft)
 .hero{padding:34px 0 8px;text-align:left}
 .hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
 .hero p.sub{font-size:1.08rem;color:var(--ink-soft);margin:0 0 6px;max-width:640px}
+.lang-switch{margin:4px 0 0;font-size:.95rem}
+.lang-switch a{font-weight:600}
+/* Hindi (Devanagari) content: system font fallbacks only, no web font download.
+   Inter has no Devanagari glyphs, so the browser falls back per character. */
+[lang="hi"]{font-family:'Inter',"Noto Sans Devanagari","Nirmala UI","Mangal","Devanagari MT",system-ui,-apple-system,'Segoe UI',sans-serif;overflow-wrap:break-word}
 .trust-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;color:var(--ink-soft);font-size:.9rem}
 .trust-row span{display:flex;align-items:center;gap:6px}
 .trust-row svg{width:16px;height:16px;stroke:var(--accent)}
@@ -317,6 +322,9 @@ a.blog-card{text-decoration:none}
 .hosted-foot{color:var(--ink-faint);font-size:.82rem;margin-top:22px}
 body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .sticky-bar{display:none !important}
 </style>
+<link rel="alternate" hreflang="en" href="https://scanknot.com/qr/whatsapp/" />
+<link rel="alternate" hreflang="hi" href="https://scanknot.com/hi/qr/whatsapp/" />
+<link rel="alternate" hreflang="x-default" href="https://scanknot.com/qr/whatsapp/" />
 <meta name="google-adsense-account" content="ca-pub-4808765396246591">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4808765396246591" crossorigin="anonymous"></script>
 <style id="sk-boot">main{visibility:hidden}</style>
@@ -346,7 +354,8 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     <div class="hero hero-grid">
       <div>
         <h1 id="toolH1">Free QR Code Generator: Link to QR Code</h1>
-        <p class="sub">Free QR codes for everything. Take payments, share links and print stands, with no signup.</p>
+        <p class="sub" id="heroSub">Free QR codes for everything. Take payments, share links and print stands, with no signup.</p>
+        <p class="lang-switch" id="langSwitch" hidden></p>
         <div class="trust-row">
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> No signup</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Made in your browser, nothing is uploaded</span>
@@ -1889,17 +1898,20 @@ function showLegal(key){
     { h:"Get paid & contact", links: CATEGORIES.filter(function(c){return c.group==="A"||c.group==="B";}).map(function(c){ return { t:c.label, cat:c.id }; }) },
     { h:"Grow & social", links: CATEGORIES.filter(function(c){return c.group==="C"||c.group==="D";}).map(function(c){ return { t:c.label, cat:c.id }; }) },
     { h:"Handy & tools", links: CATEGORIES.filter(function(c){return c.group==="E";}).map(function(c){ return { t:c.label, cat:c.id }; }).concat([ { t:"UPI QR + poster", nav:"upi" }, { t:"Link page: one QR", nav:"linkpage" }, { t:"Pricing", nav:"pricing" }, { t:"Guides & knowledge base", nav:"blog" }, { t:"Home", nav:"home" } ]) },
-    { h:"Company & legal", links:[ { t:"About", legal:"about" }, { t:"Contact", legal:"contact" }, { t:"Privacy Policy", legal:"privacy" }, { t:"Terms of Service", legal:"terms" }, { t:"Refund Policy", legal:"refund" }, { t:"Acceptable Use", legal:"acceptable" }, { t:"Disclaimer", legal:"disclaimer" }, { t:"Report a page", legal:"report" } ] }
+    { h:"Company & legal", links:[ { t:"About", legal:"about" }, { t:"Contact", legal:"contact" }, { t:"Privacy Policy", legal:"privacy" }, { t:"Terms of Service", legal:"terms" }, { t:"Refund Policy", legal:"refund" }, { t:"Acceptable Use", legal:"acceptable" }, { t:"Disclaimer", legal:"disclaimer" }, { t:"Report a page", legal:"report" } ] },
+    { h:"हिंदी", links:[ { t:"UPI QR code कैसे बनाएं", href:"/hi/qr/upi/", route:"hi/qr/upi" }, { t:"WhatsApp QR code कैसे बनाएं", href:"/hi/qr/whatsapp/", route:"hi/qr/whatsapp" }, { t:"Google review QR code कैसे बनाएं", href:"/hi/qr/google-review/", route:"hi/qr/google-review" } ] }
   ];
   var host = $('footerGrid'); host.innerHTML = "";
   cols.forEach(function(col){
     var div = document.createElement('div');
-    var h = document.createElement('h4'); h.textContent = col.h; div.appendChild(h);
+    var h = document.createElement('h4'); h.textContent = col.h; if(col.links[0] && col.links[0].route) h.setAttribute('lang','hi'); div.appendChild(h);
     var ul = document.createElement('ul');
     col.links.forEach(function(l){
-      var li = document.createElement('li'); var a = document.createElement('a'); var _np={home:"/",upi:"/upi-poster/",linkpage:"/one-qr/",pricing:"/pricing/",blog:"/guides/"}; a.href = l.cat ? "/qr/"+l.cat+"/" : (l.nav ? (_np[l.nav]||"/") : "/"+l.legal+"/"); a.textContent=l.t;
+      var li = document.createElement('li'); var a = document.createElement('a'); var _np={home:"/",upi:"/upi-poster/",linkpage:"/one-qr/",pricing:"/pricing/",blog:"/guides/"}; a.href = l.href ? l.href : (l.cat ? "/qr/"+l.cat+"/" : (l.nav ? (_np[l.nav]||"/") : "/"+l.legal+"/")); a.textContent=l.t;
+      if(l.route) a.setAttribute('lang','hi');
       a.addEventListener('click', function(e){ e.preventDefault();
-        if(l.cat){ showView('home'); selectCategory(l.cat, false); window.scrollTo({top:0,behavior:"smooth"}); }
+        if(l.route){ navigateRoute(l.route); window.scrollTo({top:0,behavior:"smooth"}); }
+        else if(l.cat){ showView('home'); selectCategory(l.cat, false); window.scrollTo({top:0,behavior:"smooth"}); }
         else if(l.nav){ showView(l.nav); }
         else if(l.legal){ showLegal(l.legal); }
       });
@@ -2485,6 +2497,7 @@ var SK_LIVE = !!document.querySelector('meta[name="sk-site"][content="live"]');
 var NAV_PATHS = { home:"/", upi:"/upi-poster/", linkpage:"/one-qr/", pricing:"/pricing/", blog:"/guides/", p:"/p/" };
 function routeToPath(route){
   if(!route || route==="home") return "/";
+  if(route.indexOf("hi/qr/")===0) return "/hi/qr/"+route.slice(6)+"/";
   if(route.indexOf("qr/")===0) return "/qr/"+route.slice(3)+"/";
   if(route==="guides") return "/guides/";
   if(route.indexOf("guides/")===0) return "/guides/"+route.slice(7)+"/";
@@ -2497,7 +2510,8 @@ function routeToPath(route){
 function pathToRoute(path){
   path = String(path||"/").split(/[?#]/)[0];
   if(path==="/"||path==="") return "home";
-  var m = path.match(/^\/qr\/([a-z0-9-]+)\/?$/); if(m) return "qr/"+m[1];
+  var m = path.match(/^\/hi\/qr\/([a-z0-9-]+)\/?$/); if(m) return "hi/qr/"+m[1];
+  m = path.match(/^\/qr\/([a-z0-9-]+)\/?$/); if(m) return "qr/"+m[1];
   if(/^\/guides\/?$/.test(path)) return "guides";
   m = path.match(/^\/guides\/([a-z0-9-]+)\/?$/); if(m) return "guides/"+m[1];
   if(/^\/one-qr\/?$/.test(path)) return "linkpage";
@@ -2546,6 +2560,171 @@ renderAbout = function(cat){
   $('aboutToolTitle').textContent = "About the " + cat.label.toLowerCase() + " QR code";
   $('aboutTool').innerHTML = "<p>"+ex.intro+"</p><p>"+cat.hint+" This generator builds the code on your own device: nothing you type is uploaded, and the downloaded PNG is a static QR, it carries its destination inside its own pattern, never expires, and never depends on this website staying online.</p><p>Before printing in quantity, print one copy and scan it with two different phones, following it all the way to the destination. Keep the code dark on a light, plain background, keep its white border intact, and print it at least 2.5 cm wide for close-up scanning, bigger when people scan from further away.</p>";
 };
+/* ---- Hindi pages for the top three tools (routes hi/qr/<id>) ----
+   Same generator, same fields and downloads as the English tool page; only the
+   page copy (heading, intro, labels, help, steps, FAQs) is Hindi. SK_HI holds
+   the tool id while a Hindi route is showing, and is null everywhere else. */
+var SK_HI = null;
+var SK_PAIR_IDS = { "upi":1, "whatsapp":1, "google-review":1 };
+var HINDI_ABOUT_EXTRA = [
+  "यह generator code आपके अपने device पर बनाता है: आप जो लिखते हैं वह कहीं upload नहीं होता, और download किया गया PNG एक static QR है। जानकारी उसके अपने pattern के अंदर रहती है, वह कभी expire नहीं होता और इस website के online रहने पर निर्भर नहीं करता।",
+  "ज़्यादा print करने से पहले एक copy print करके दो अलग phones से scan करें और आखिर तक जांचें। Code को हल्की, सादी background पर गहरे रंग में रखें, उसके चारों ओर का सफेद हिस्सा पूरा रखें, और पास से scan के लिए कम से कम 2.5 cm चौड़ा print करें। दूरी ज़्यादा हो तो आकार भी बड़ा रखें।"
+];
+var HINDI_TOOLS = {
+"upi":{
+  title:"UPI QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"UPI QR code कैसे बनाएं, जानिए आसान तरीके से। अपनी UPI ID और नाम डालें, QR तैयार करें, download करके दुकान पर लगाएं। बिल्कुल फ्री, बिना साइनअप, QR कभी expire नहीं होता।",
+  h1:"UPI QR Code कैसे बनाएं",
+  sub:"अपनी UPI ID से payment QR बनाएं, download करें और दुकान के counter पर लगाएं।",
+  formTitle:"UPI पेमेंट",
+  hint:"सादा payment QR के लिए। दुकान के poster के लिए menu से UPI poster maker इस्तेमाल करें।",
+  fields:{ "pa":["UPI ID",""], "pn":["नाम जो customer को दिखेगा",""], "am":["राशि ₹ (अगर चाहें तो)",""], "tn":["Note (अगर चाहें तो)",""] },
+  howtoTitle:"UPI QR code कैसे बनाएं",
+  steps:[
+    ["अपनी UPI ID और नाम डालें","ऊपर form में अपनी UPI ID और वह नाम लिखें जो customer को दिखना चाहिए। राशि तभी भरें जब कीमत तय हो, वरना वह खाना खाली छोड़ दें।"],
+    ["Design चुनें और scan जांचें","रंग और dot style चुनें। Preview के नीचे हरा Scan-safe badge दिखे तो समझिए code आसानी से scan होगा।"],
+    ["Download करके print करें","PNG download करें और print करके counter पर लगाएं। पहले खुद scan करके नाम जांच लें, फिर ग्राहकों के लिए लगाएं।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["कौन से UPI app इस code को scan कर सकते हैं?","कोई भी UPI app इसे scan कर सकता है, क्योंकि code में आपकी UPI ID, नाम और currency के साथ standard upi://pay link होता है। Payment confirm करने से पहले app में दिख रहा नाम हमेशा जांच लें।"],
+    ["क्या मुझे QR में राशि fix करनी चाहिए?","सिर्फ तय कीमत वाली चीज़ों के लिए। दुकान के आम counter के लिए राशि खाली छोड़ें, ताकि एक ही print किया code हर bill पर काम करे और हर customer अपनी राशि खुद डाले।"],
+    ["क्या पैसा इस website से होकर जाता है?","नहीं। Payment सीधे customer के app और आपके bank के बीच होता है। यह tool सिर्फ आपके browser में QR की image बनाता है।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है, जानकारी code के pattern के अंदर ही होती है। जब तक आपकी UPI ID वही रहती है, print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"UPI QR code के बारे में",
+  intro:"दुकान पर payment लेना हो तो UPI QR code सबसे आसान तरीका है। Customer अपने phone से code scan करता है, राशि डालता है और पैसा सीधे आपके bank account में आ जाता है। न cash गिनने की झंझट, न खुले पैसे की चिंता। इस page पर आप अपना UPI QR code बिल्कुल free बना सकते हैं। बस अपनी UPI ID और वह नाम डालें जो payment के समय customer को दिखना चाहिए। अगर QR दुकान के counter के लिए है, तो राशि वाला खाना खाली छोड़ दें, ताकि हर customer अपने bill की राशि खुद डाल सके। किसी तय कीमत की चीज़ के लिए राशि पहले से भी भरी जा सकती है। Code आपके अपने browser में बनता है, आपकी UPI ID कहीं upload नहीं होती। बन जाने पर PNG download करें, print करके counter पर लगाएं। लगाने से पहले एक बार खुद scan करके देख लें कि payment app में आपका नाम सही दिख रहा है। यही छोटी सी जांच बाद की परेशानी से बचाती है।"
+},
+"whatsapp":{
+  title:"WhatsApp QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"WhatsApp QR code कैसे बनाएं, जानिए आसान तरीके से। अपना number डालें, scan करते ही chat खुलेगी और आपका message पहले से लिखा मिलेगा। फ्री, बिना साइनअप, QR कभी expire नहीं होता।",
+  h1:"WhatsApp QR Code कैसे बनाएं",
+  sub:"Scan करते ही ग्राहक की chat सीधे आपके number पर खुलेगी, number save करने की ज़रूरत नहीं।",
+  formTitle:"WhatsApp चैट",
+  hint:"Scan करने पर आपके साथ WhatsApp chat खुलती है, आपका message पहले से लिखा मिलता है।",
+  fields:{ "cc":["Country code",""], "number":["WhatsApp number",""], "message":["पहले से लिखा message (अगर चाहें तो)",""] },
+  howtoTitle:"WhatsApp QR code कैसे बनाएं",
+  steps:[
+    ["अपना number डालें","Country code के साथ अपना WhatsApp number लिखें। चाहें तो पहला message भी पहले से लिख दें, जो chat खुलते ही तैयार मिलेगा।"],
+    ["Design चुनें और scan जांचें","रंग और style चुनें। Preview के नीचे हरा Scan-safe badge रहे तो code ठीक है।"],
+    ["Download करके लगाएं","PNG download करें और counter, packing या board पर लगाएं। पहले खुद scan करके chat जांच लें।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["क्या customer को मेरा number save करना होगा?","नहीं। Scan करते ही आपके साथ WhatsApp पर chat खुल जाती है, चाहे आपका number उनकी contacts में हो या न हो।"],
+    ["पहले से लिखे message में क्या लिखूं?","Message customer की तरफ से लिखें और वही पहली जानकारी मांगें जो आपको चाहिए, जैसे कोई order या booking। Packing और counter पर अलग wording रखें तो पता भी चलता है कि chat कहाँ से शुरू हुई।"],
+    ["क्या यह WhatsApp Business पर काम करता है?","हां। वही wa.me link format personal और Business, दोनों numbers पर chat खोलता है।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपका number वही रहता है, print किया code काम करता रहेगा। Number बदल जाए तो नया code बनाकर फिर से print करना होगा।"]
+  ],
+  aboutTitle:"WhatsApp QR code के बारे में",
+  intro:"दुकान पर आने वाले हर customer से number exchange करना आसान नहीं होता। कई बार number गलत type हो जाता है, कई बार customer number save करना ही भूल जाता है। WhatsApp QR code इस झंझट को खत्म कर देता है। Code scan करते ही आपके number पर chat खुल जाती है, number save करने की ज़रूरत नहीं पड़ती। आप चाहें तो पहला message पहले से लिखा हुआ रख सकते हैं, जैसे कोई order या booking की जानकारी मांगने वाला message। Customer को बस scan करना है और send दबाना है। यह code counter, packing, delivery note और दुकान के board पर खूब काम आता है। Code आपके अपने browser में बनता है, आपका number कहीं upload नहीं होता। Print करने से पहले अपने phone से scan करके देख लें कि chat सही number पर खुल रही है। Packing और counter पर अलग अलग message रखें तो यह भी पता चलता है कि customer कहाँ से आया।"
+},
+"google-review":{
+  title:"Google Review QR Code कैसे बनाएं: फ्री, बिना साइनअप | ScanKnot",
+  desc:"Google review QR code कैसे बनाएं, जानिए आसान तरीके से। अपनी दुकान की Place ID डालें, QR print करें, customer scan करके सीधे review form पर पहुंचेगा। बिना साइनअप।",
+  h1:"Google Review QR Code कैसे बनाएं",
+  sub:"Scan करते ही आपकी दुकान का review form खुलेगा, ताकि खुश customer उसी समय rating दे सके।",
+  formTitle:"Google review के लिए QR",
+  hint:"Scan करने पर आपकी दुकान का Google review form खुलता है। अपनी Place ID Google के Place ID finder में मिलेगी (अपनी दुकान search करें, ChIJ से शुरू होने वाली ID copy करें)।",
+  fields:{ "placeid":["Google Place ID",""] },
+  howtoTitle:"Google review QR code कैसे बनाएं",
+  steps:[
+    ["अपनी Place ID खोजें","Google के Place ID finder में अपनी दुकान search करें और ChIJ से शुरू होने वाली ID copy करें।"],
+    ["ID डालकर QR बनाएं","ऊपर form में Place ID डालें, design चुनें और preview के नीचे scan badge जांचें।"],
+    ["Print करके सही जगह लगाएं","PNG download करके billing counter, table या delivery box पर लगाएं। पहले खुद scan करके देख लें कि form आपकी दुकान का ही खुलता है।"]
+  ],
+  faqTitle:"आम सवालों के जवाब",
+  faqs:[
+    ["मुझे अपनी Place ID कहाँ मिलेगी?","Google के Place ID finder में अपनी दुकान search करें। ID ChIJ से शुरू होती है। हमारी guides में पूरी प्रक्रिया समझाई गई है, जिसमें पहले Business Profile claim करना भी शामिल है।"],
+    ["क्या मैं review के बदले discount दे सकता हूँ?","नहीं। Google reviews के बदले किसी तरह के लालच की इजाज़त नहीं देता, और सिर्फ खुश customers से review मांगना (review gating) भी उसके नियमों के खिलाफ है। हर किसी से एक ही सीधे तरीके से मांगें।"],
+    ["Review QR कहाँ लगाऊं?","जहाँ अच्छा अनुभव खत्म होता है: billing counter, table या delivery box। एक बार test करके देख लें कि यह आपकी दुकान का form खोलता है, किसी हमनाम का नहीं।"],
+    ["क्या यह QR code expire होगा?","नहीं। यह static QR है। जब तक आपकी दुकान की Place ID वही रहती है, print किया code काम करता रहेगा।"]
+  ],
+  aboutTitle:"Google review QR code के बारे में",
+  intro:"दुकान से खुश होकर गया customer अक्सर review लिखना चाहता भी है, पर घर जाकर भूल जाता है। Google review QR code उसी पल काम आता है जब customer दुकान पर ही खड़ा हो। Billing counter पर रखा code scan करते ही आपकी दुकान का review form खुल जाता है, customer को दुकान का नाम search करने की मेहनत नहीं करनी पड़ती। इसके लिए आपको अपनी दुकान की Google Place ID चाहिए, जो ChIJ से शुरू होती है। यह ID Google के Place ID finder में अपनी दुकान search करके मिल जाती है। Code आपके अपने browser में बनता है और print करके counter, table या delivery box पर लगाया जा सकता है। लगाने से पहले एक बार खुद scan करके ज़रूर देख लें कि form आपकी ही दुकान का खुल रहा है, किसी हमनाम दुकान का नहीं। याद रखें, review के बदले discount या कोई लालच देना Google के नियमों के खिलाफ है, इसलिए हर customer से एक ही सीधे तरीके से review मांगें।"
+}
+};
+function hindiFor(cat){ return (SK_HI && SK_HI===cat.id) ? HINDI_TOOLS[cat.id] : null; }
+function altFor(id){
+  var en = "https://scanknot.com/qr/"+id+"/", hi = "https://scanknot.com/hi/qr/"+id+"/";
+  return [ { hreflang:"en", href:en }, { hreflang:"hi", href:hi }, { hreflang:"x-default", href:en } ];
+}
+function hindiToolHtml(id){
+  var hp = HINDI_TOOLS[id];
+  var h = '<div lang="hi"><h1>'+hp.h1+'</h1><p>'+hp.intro+'</p>';
+  h += "<h2>"+hp.howtoTitle+"</h2><ol>"+hp.steps.map(function(s){ return "<li>"+s[0]+": "+s[1]+"</li>"; }).join("")+"</ol>";
+  h += "<h2>"+hp.faqTitle+"</h2>" + hp.faqs.map(function(f){ return "<h3>"+f[0]+"</h3><p>"+f[1]+"</p>"; }).join("");
+  return h + "</div>";
+}
+/* Hindi rendering: wrap the English renderers, delegate when not on a Hindi route */
+var _hiRenderHowto = renderHowto;
+renderHowto = function(cat){
+  var hi = hindiFor(cat);
+  if(!hi){ _hiRenderHowto(cat); return; }
+  $('howtoTitle').textContent = hi.howtoTitle;
+  $('howtoSteps').innerHTML = hi.steps.map(function(s,i){ return '<div class="step"><div class="num">'+(i+1)+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'; }).join("");
+};
+var _hiRenderFaq = renderFaq;
+renderFaq = function(cat){
+  var hi = hindiFor(cat);
+  if(!hi){ $('faqTitle').textContent = "Questions, answered"; _hiRenderFaq(cat); return; }
+  $('faqTitle').textContent = hi.faqTitle;
+  $('faqList').innerHTML = hi.faqs.map(function(f){ return "<details><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"; }).join("");
+};
+var _hiRenderAbout = renderAbout;
+renderAbout = function(cat){
+  var hi = hindiFor(cat);
+  if(!hi){ _hiRenderAbout(cat); return; }
+  $('aboutToolTitle').textContent = hi.aboutTitle;
+  $('aboutTool').innerHTML = "<p>"+hi.intro+"</p><p>"+HINDI_ABOUT_EXTRA[0]+"</p><p>"+HINDI_ABOUT_EXTRA[1]+"</p>";
+};
+/* After each form render, swap the heading, intro line, form title, hint and
+   field labels to Hindi on Hindi routes (and restore English everywhere else),
+   and refresh the language switch link under the heading. */
+var SK_LANG_IDS = ["toolH1","heroSub","formTitle","formHint","toolForm","howtoTitle","howtoSteps","faqTitle","faqList","aboutToolTitle","aboutTool"];
+function updateLangSwitch(){
+  var el = $('langSwitch'); if(!el) return;
+  var id = state.cat;
+  if(SK_HI && SK_HI===id && HINDI_TOOLS[id]){ el.innerHTML = '<a href="/qr/'+id+'/">Read in English</a>'; el.hidden = false; }
+  else if(HINDI_TOOLS[id]){ el.innerHTML = '<a href="/hi/qr/'+id+'/" lang="hi">हिंदी में पढ़ें</a>'; el.hidden = false; }
+  else { el.innerHTML = ""; el.hidden = true; }
+}
+var _hiRenderForm = renderForm;
+renderForm = function(){
+  _hiRenderForm();
+  var cat = catById(state.cat);
+  var hi = hindiFor(cat);
+  if(hi){
+    $('toolH1').textContent = hi.h1;
+    $('heroSub').textContent = hi.sub;
+    $('formTitle').textContent = hi.formTitle;
+    $('formHint').textContent = hi.hint;
+    cat.fields.forEach(function(f){
+      var hf = hi.fields[f[0]]; if(!hf) return;
+      var input = $(fieldInputId(f[0])); if(!input || !input.closest) return;
+      var wrap = input.closest('label.field'); if(!wrap) return;
+      var span = wrap.querySelector('span'); if(span) span.textContent = hf[0] + (f[4] ? " *" : "");
+      if(hf[1]){ var sm = wrap.querySelector('small'); if(sm) sm.textContent = hf[1]; }
+    });
+    SK_LANG_IDS.forEach(function(i){ var e = $(i); if(e) e.setAttribute('lang','hi'); });
+  } else {
+    if($('heroSub').textContent !== SITE_CONFIG.tagline) $('heroSub').textContent = SITE_CONFIG.tagline;
+    SK_LANG_IDS.forEach(function(i){ var e = $(i); if(e) e.removeAttribute('lang'); });
+  }
+  updateLangSwitch();
+};
+/* hreflang alternates for the three bilingual tool pairs, set per route */
+function setAlternates(route){
+  document.querySelectorAll('link[rel="alternate"][data-sk-alt]').forEach(function(l){ l.parentNode.removeChild(l); });
+  var id = null;
+  if(route.indexOf("hi/qr/")===0) id = route.slice(6);
+  else if(route.indexOf("qr/")===0) id = route.slice(3);
+  if(!id || !SK_PAIR_IDS[id]) return;
+  altFor(id).forEach(function(p){
+    var l = document.createElement('link'); l.rel = "alternate"; l.setAttribute('hreflang', p.hreflang); l.href = p.href; l.setAttribute('data-sk-alt','1');
+    document.head.appendChild(l);
+  });
+}
 /* ---- Titles & descriptions per page ---- */
 function setPageMeta(title, desc){
   document.title = title;
@@ -2554,6 +2733,7 @@ function setPageMeta(title, desc){
 }
 function metaForRoute(route){
   if(!route || route==="home") return { title:"ScanKnot: Free QR Code Generator & UPI QR Poster Maker", desc:"Free QR code generator for links, WhatsApp, UPI payments, Wi-Fi, contact cards and more. No signup. Plus printable UPI QR posters for shops." };
+  if(route.indexOf("hi/qr/")===0){ var hp = HINDI_TOOLS[route.slice(6)]; if(hp) return { title:hp.title, desc:hp.desc }; }
   if(route.indexOf("qr/")===0){ var cat = catById(route.slice(3)); return { title:cat.h1+", Free, No Signup | ScanKnot", desc:toolDesc(cat) }; }
   if(route==="guides") return { title:"QR Guides & Knowledge Base | ScanKnot", desc:"Practical guides on making QR codes that scan first time, printing them at the right size, UPI payments, menus, reviews and staying safe." };
   if(route.indexOf("guides/")===0){ var id=route.slice(7), a=null; ARTICLES.forEach(function(x){ if(x.id===id) a=x; }); if(a) return { title:a.title+" | ScanKnot", desc:(a.excerpt.length>155? a.excerpt.slice(0,152).trim()+"..." : a.excerpt) }; }
@@ -2564,11 +2744,13 @@ function metaForRoute(route){
   if(typeof LEGAL!=="undefined" && LEGAL[route]) return { title:LEGAL[route].title+" | ScanKnot", desc:(LEGAL[route].body.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,152)+"...") };
   return { title:"ScanKnot: Free QR Code Generator", desc:"Free QR codes for links, WhatsApp, UPI payments, Wi-Fi and more. No signup." };
 }
-function applyMeta(route){ var mm = metaForRoute(route); setPageMeta(mm.title, mm.desc); }
+function applyMeta(route){ var mm = metaForRoute(route); setPageMeta(mm.title, mm.desc); setAlternates(route); document.documentElement.lang = (route.indexOf("hi/")===0) ? "hi" : "en"; }
 /* ---- Navigation by route ---- */
 function navigateRoute(route){
   if(!route) route = "home";
+  SK_HI = (route.indexOf("hi/qr/")===0 && HINDI_TOOLS[route.slice(6)]) ? route.slice(6) : null;
   if(route==="home"){ state.cat = "url"; renderChips(); renderForm(); showView('home'); }
+  else if(route.indexOf("hi/qr/")===0){ var hid = route.slice(6); showView('home'); selectCategory(catExists(hid)?hid:"url", false); }
   else if(route.indexOf("qr/")===0){ var id = route.slice(3); showView('home'); selectCategory(catExists(id)?id:"url", false); }
   else if(route==="guides"){ showView('blog'); }
   else if(route.indexOf("guides/")===0){ openArticle(route.slice(7)); }
@@ -2583,9 +2765,9 @@ function navigateRoute(route){
 }
 /* Wrap view functions so in-page navigation also refreshes the head */
 var _showView = showView;
-showView = function(name){ _showView(name); applyMeta(name==="home" ? (state && state.cat && state.cat!=="url" ? "qr/"+state.cat : "home") : name==="upi" ? "upi-poster" : name==="blog" ? "guides" : name); };
+showView = function(name){ _showView(name); applyMeta(name==="home" ? (state && state.cat && state.cat!=="url" ? ((SK_HI && SK_HI===state.cat) ? "hi/qr/"+state.cat : "qr/"+state.cat) : "home") : name==="upi" ? "upi-poster" : name==="blog" ? "guides" : name); };
 var _selectCategory = selectCategory;
-selectCategory = function(id, scroll){ _selectCategory(id, scroll); applyMeta("qr/"+state.cat); };
+selectCategory = function(id, scroll){ _selectCategory(id, scroll); applyMeta((SK_HI && SK_HI===state.cat) ? "hi/qr/"+state.cat : "qr/"+state.cat); };
 var _openArticle = openArticle;
 openArticle = function(id){ _openArticle(id); applyMeta("guides/"+id); };
 var _showLegal = showLegal;
@@ -2615,6 +2797,8 @@ document.addEventListener('click', function(e){
   var home = metaForRoute("home");
   pages.push({ route:"home", path:"/", title:home.title, description:home.desc, html:"<h1>Free QR Code Generator</h1><p>"+SITE_CONFIG.tagline+" Pick from 18 QR types, UPI payment, WhatsApp chat, Google reviews, menus, Wi-Fi, contact cards and more, or make a printable UPI poster.</p>" });
   CATEGORIES.forEach(function(cat){ if(cat.linkpage) return; var mm = metaForRoute("qr/"+cat.id); pages.push({ route:"qr/"+cat.id, path:routeToPath("qr/"+cat.id), title:mm.title, description:mm.desc, html:toolHtml(cat) }); });
+  Object.keys(HINDI_TOOLS).forEach(function(id){ var mm = metaForRoute("hi/qr/"+id); pages.push({ route:"hi/qr/"+id, path:routeToPath("hi/qr/"+id), title:mm.title, description:mm.desc, html:hindiToolHtml(id), alternates:altFor(id) }); });
+  pages.forEach(function(p){ if(p.route.indexOf("qr/")===0 && SK_PAIR_IDS[p.route.slice(3)]) p.alternates = altFor(p.route.slice(3)); });
   var up = metaForRoute("upi-poster"); pages.push({ route:"upi-poster", path:"/upi-poster/", title:up.title, description:up.desc, html:"<h1>UPI QR Code Generator: with printable poster</h1><p>Make a payment QR with your name on it, then print it as a sticker, counter card, poster or table stand for your shop. Downloads export at 300 DPI at the exact paper size, with the heading in English or nine regional languages. Scan your own poster once and check the payee name before putting it out.</p>" });
   var lp = metaForRoute("linkpage"); pages.push({ route:"linkpage", path:"/one-qr/", title:lp.title, description:lp.desc, html:"<h1>One QR for All Your Links</h1><p>One QR, one clean mobile page: Pay with UPI, WhatsApp, directions, menu, reviews and more. This is the paid product, the builder is a free preview, publishing is part of the Pro plan, and payments are not connected yet.</p>" });
   pages.push({ route:"p", path:"/p/", title:"ScanKnot Page", description:"A shop page on ScanKnot with pay, WhatsApp, directions, menu and review buttons behind one QR code.", html:"<h1>ScanKnot Page</h1><p>A hosted shop page on ScanKnot. One QR opens the page, where customers can pay with UPI, chat on WhatsApp, get directions, see the menu and leave a review.</p>" });
