@@ -326,6 +326,13 @@ a.blog-card{text-decoration:none}
 .hosted-btn.green{background:var(--accent)}
 .hosted-btn.light{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line)}
 .hosted-foot{color:var(--ink-faint);font-size:.82rem;margin-top:22px}
+.hosted-payqr{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px 14px;margin:2px 0 12px}
+.hosted-payqr.show{display:block}
+.hosted-payqr canvas{width:216px;height:216px;max-width:78vw}
+.hosted-payqr .pq-title{margin:10px 0 2px;font-weight:700;font-size:1rem}
+.hosted-payqr .pq-sub{margin:0;color:var(--ink-soft);font-size:.88rem}
+.hosted-payqr .pq-id{margin:2px 0 0;color:var(--ink-faint);font-size:.8rem;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.hosted-qr-link{display:inline-block;background:none;border:0;color:var(--primary);font-weight:600;font-size:.9rem;cursor:pointer;padding:6px 10px;margin:-6px 0 8px;text-decoration:underline;min-height:40px}
 body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .sticky-bar{display:none !important}
 /* Header on phones: one nowrap top row (logo, language switch, login) plus a
    single scrollable nav row beneath it. Desktop layout above is unchanged. */
@@ -3858,7 +3865,7 @@ function skHostedButtons(d){
   var btns = [];
   function on(v){ return v !== false; }
   if(on(t.pay) && d.upiId && d.payee && /^[A-Za-z0-9._-]{2,64}@[A-Za-z]{2,64}$/.test(d.upiId)){
-    btns.push({ label: "Pay with UPI", href: buildUpiPayload(d.upiId, d.payee, "", ""), cls: "hosted-btn green" });
+    btns.push({ label: "Pay with UPI", href: buildUpiPayload(d.upiId, d.payee, "", ""), cls: "hosted-btn green", pay: true });
   }
   if(on(t.wa) && d.waNum){
     var wa = "https://wa.me/" + String(d.waCc || "91").replace(/[^\d]/g, "") + String(d.waNum).replace(/[^\d]/g, "");
@@ -3886,6 +3893,75 @@ function skHostedButtons(d){
   }
   return btns;
 }
+/* Pay button behaviour: phones open the UPI app directly; computers (where a
+   upi:// link does nothing) get a scannable QR instead. Phones also get a
+   small "Show QR instead" link as a safety net. Detection is a best guess
+   from the user agent plus touch/screen signals, and the QR fallback means
+   a wrong guess never leaves the customer stuck. */
+function skIsPhone(){
+  var ua = navigator.userAgent || "";
+  if(/iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(ua)) return true;
+  if(/Android/i.test(ua)) return /Mobile/i.test(ua);
+  if(window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(window.screen.width || 9999, window.screen.height || 9999) <= 480) return true;
+  return false;
+}
+function skDrawPayQr(canvas, payload){
+  try{
+    var qr = makeQrObj(payload, "M");
+    var count = qr.getModuleCount(), quiet = 4, total = count + quiet * 2;
+    var size = 264, cell = size / total;
+    canvas.width = size; canvas.height = size;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#000000";
+    for(var r = 0; r < count; r++) for(var c = 0; c < count; c++){
+      if(qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+    }
+  }catch(e){ /* leave the panel blank rather than break the page */ }
+}
+function skPayExtras(host, a, b, d){
+  var panel = document.createElement('div');
+  panel.className = "hosted-payqr";
+  var cv = document.createElement('canvas');
+  cv.setAttribute('role', 'img');
+  cv.setAttribute('aria-label', 'UPI QR code for ' + (d.payee || 'this shop'));
+  panel.appendChild(cv);
+  var t = document.createElement('p'); t.className = "pq-title"; t.textContent = "Scan with any UPI app";
+  panel.appendChild(t);
+  var s = document.createElement('p'); s.className = "pq-sub";
+  s.textContent = "Paying " + (d.payee || "") + ". Point your phone camera or UPI app at the code.";
+  panel.appendChild(s);
+  var idp = document.createElement('p'); idp.className = "pq-id"; idp.textContent = d.upiId || "";
+  panel.appendChild(idp);
+  host.appendChild(panel);
+  var drawn = false;
+  function toggle(force){
+    var show = typeof force === "boolean" ? force : !panel.classList.contains('show');
+    if(show && !drawn){ skDrawPayQr(cv, b.href); drawn = true; }
+    panel.classList.toggle('show', show);
+    a.setAttribute('aria-expanded', show ? "true" : "false");
+    return show;
+  }
+  if(skIsPhone()){
+    /* Button keeps its upi:// href; add the safety-net link under it. */
+    var link = document.createElement('button');
+    link.type = "button"; link.className = "hosted-qr-link"; link.textContent = "Show QR instead";
+    link.setAttribute('aria-expanded', "false");
+    link.addEventListener('click', function(){
+      var now = toggle();
+      link.textContent = now ? "Hide QR" : "Show QR instead";
+      link.setAttribute('aria-expanded', now ? "true" : "false");
+    });
+    host.appendChild(link);
+  } else {
+    /* Desktop: the upi:// link cannot open anything, so the button reveals the QR. */
+    a.setAttribute('aria-expanded', "false");
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      toggle();
+    });
+  }
+}
 function skRenderHosted(d){
   $('hostedName').textContent = d.name || "Shop";
   var tg = $('hostedTagline');
@@ -3898,6 +3974,7 @@ function skRenderHosted(d){
     a.className = b.cls; a.href = b.href; a.textContent = b.label;
     if(/^https:/i.test(b.href)){ a.target = "_blank"; a.rel = "noopener"; }
     host.appendChild(a);
+    if(b.pay) skPayExtras(host, a, b, d);
   });
   if(!btns.length){
     var p = document.createElement('p'); p.className = "hosted-tag";
