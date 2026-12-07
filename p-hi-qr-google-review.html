@@ -303,6 +303,9 @@ a.blog-card{text-decoration:none}
 .article-body p{margin:0 0 12px}
 .article-body ul{margin:0 0 14px;padding-left:22px}
 .article-body li{margin-bottom:6px}
+.article-body table{border-collapse:collapse;width:100%;margin:0 0 14px;font-size:.95rem}
+.article-body th,.article-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.article-body th{background:var(--bg-soft);color:var(--ink)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   html{scroll-behavior:auto}
@@ -326,6 +329,13 @@ a.blog-card{text-decoration:none}
 .hosted-btn.green{background:var(--accent)}
 .hosted-btn.light{background:var(--bg-soft);color:var(--ink);border:1px solid var(--line)}
 .hosted-foot{color:var(--ink-faint);font-size:.82rem;margin-top:22px}
+.hosted-payqr{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px 14px;margin:2px 0 12px}
+.hosted-payqr.show{display:block}
+.hosted-payqr canvas{width:216px;height:216px;max-width:78vw}
+.hosted-payqr .pq-title{margin:10px 0 2px;font-weight:700;font-size:1rem}
+.hosted-payqr .pq-sub{margin:0;color:var(--ink-soft);font-size:.88rem}
+.hosted-payqr .pq-id{margin:2px 0 0;color:var(--ink-faint);font-size:.8rem;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+.hosted-qr-link{display:inline-block;background:none;border:0;color:var(--primary);font-weight:600;font-size:.9rem;cursor:pointer;padding:6px 10px;margin:-6px 0 8px;text-decoration:underline;min-height:40px}
 body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .sticky-bar{display:none !important}
 /* Header on phones: one nowrap top row (logo, language switch, login) plus a
    single scrollable nav row beneath it. Desktop layout above is unchanged. */
@@ -354,6 +364,8 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 <link rel="alternate" hreflang="x-default" href="https://scanknot.com/qr/google-review/" />
 <meta name="google-adsense-account" content="ca-pub-4808765396246591">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4808765396246591" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Google Review QR Code कैसे बनाएं","url":"https://scanknot.com/hi/qr/google-review/","description":"दुकान से खुश होकर गया customer अक्सर review लिखना चाहता भी है, पर घर जाकर भूल जाता है। Google review QR code उसी पल काम आता है जब customer दुकान पर ही खड़ा हो। Billing counter पर रखा code scan करते ही आपकी दुकान का review form खुल जाता है, customer को दुकान का नाम search करने की मेहनत नहीं करनी पड़ती। इसके लिए आपको अपनी दुकान की Google Place ID चाहिए, जो ChIJ से शुरू होती है। यह ID Google के Place ID finder में अपनी दुकान search करके मिल जाती है। Code आपके अपने browser में बनता है और print करके counter, table या delivery box पर लगाया जा सकता है। लगाने से पहले एक बार खुद scan करके ज़रूर देख लें कि form आपकी ही दुकान का खुल रहा है, किसी हमनाम दुकान का नहीं। याद रखें, review के बदले discount या कोई लालच देना Google के नियमों के खिलाफ है, इसलिए हर customer से एक ही सीधे तरीके से review मांगें।","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"hi","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"provider":{"@type":"Organization","name":"ScanKnot","url":"https://scanknot.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"hi","mainEntity":[{"@type":"Question","name":"मुझे अपनी Place ID कहाँ मिलेगी?","acceptedAnswer":{"@type":"Answer","text":"Google के Place ID finder में अपनी दुकान search करें। ID ChIJ से शुरू होती है। हमारी guides में पूरी प्रक्रिया समझाई गई है, जिसमें पहले Business Profile claim करना भी शामिल है।"}},{"@type":"Question","name":"क्या मैं review के बदले discount दे सकता हूँ?","acceptedAnswer":{"@type":"Answer","text":"नहीं। Google reviews के बदले किसी तरह के लालच की इजाज़त नहीं देता, और सिर्फ खुश customers से review मांगना (review gating) भी उसके नियमों के खिलाफ है। हर किसी से एक ही सीधे तरीके से मांगें।"}},{"@type":"Question","name":"Review QR कहाँ लगाऊं?","acceptedAnswer":{"@type":"Answer","text":"जहाँ अच्छा अनुभव खत्म होता है: billing counter, table या delivery box। एक बार test करके देख लें कि यह आपकी दुकान का form खोलता है, किसी हमनाम का नहीं।"}},{"@type":"Question","name":"क्या यह QR code expire होगा?","acceptedAnswer":{"@type":"Answer","text":"नहीं। यह static QR है। जब तक आपकी दुकान की Place ID वही रहती है, print किया code काम करता रहेगा।"}}]}</script>
 <style id="sk-boot">main{visibility:hidden}</style>
 <noscript><style>main{visibility:visible!important}</style></noscript>
 <script>setTimeout(function(){var b=document.getElementById("sk-boot");if(b)b.parentNode.removeChild(b);},3000);</script>
@@ -2020,10 +2032,10 @@ var ARTICLES = [
    + "<li><strong>A property board outside a building under construction:</strong> dynamic can help, because the enquiry form or the broker’s number may change mid-campaign, and scan counts tell the builder which location is drawing interest. Print it knowing the board’s life is months, not years.</li>"
    + "<li><strong>A product manual or warranty card:</strong> static, pointing at a page on your own domain. Customers may scan it five years from now, long after any campaign tool has been forgotten.</li></ul>"
    + "<p>If you remember one line, make it this: print static for anything that must simply keep working, and choose dynamic only when changing the destination or counting scans is worth paying for, every year, for as long as the print stays out in the world.</p>" },
- { id:"qr-wont-scan", tag:"Troubleshooting", green:false, mins:6, cta:{ label:"Make a scan-safe QR code", nav:"home" },
-   title:"Why your QR code won’t scan, and how to fix it",
-   excerpt:"A code that fails at the counter is worse than no code. The seven usual causes, in the order they actually happen, and the fix for each.",
-   body:"<p>A QR code has one job: scan on the first try, on a cheap phone, in bad light, held by someone in a hurry. When it fails, it is almost never the phone’s fault. It is one of these seven things.</p>"
+ { id:"qr-wont-scan", tag:"Troubleshooting", green:false, mins:7, cta:{ label:"Make a scan-safe QR code", nav:"home" },
+   title:"QR code not scanning? Why codes fail, and why your phone will not scan",
+   excerpt:"A code that fails at the counter is worse than no code. The causes on the code maker's side, the causes on the phone side, and the fix for each.",
+   body:"<p>A QR code has one job: scan on the first try, on a cheap phone, in bad light, held by someone in a hurry. When it fails, the cause sits on one of two sides: the printed code, or the phone trying to read it. Here are the code-side causes first, in the order they actually happen, then the phone-side ones.</p>"
    + "<h3>1. The colours are too close</h3>"
    + "<p>Phone cameras read contrast, not colour. A pale grey code on white, or a brand-colour code that is too light, may look elegant and be unreadable. Keep the code dark on a light background with a contrast ratio of at least 4:1, the scan badge under our preview measures this for you. Light codes on dark backgrounds (inverted codes) fail on many phones entirely; avoid them.</p>"
    + "<h3>2. The white border got trimmed</h3>"
@@ -2044,13 +2056,28 @@ var ARTICLES = [
    + "<p>A QR is a square grid, and it assumes it will be read as one. Wrap it tightly around a bottle, stick it on a crumpled bag, or print it on fabric that stretches, and the grid warps beyond what error correction can rescue. The same happens with codes on vehicles or doors that are moving or vibrating while someone tries to scan. Give the code a flat home wherever you can. If the surface must curve, a jar, a helmet, a round tin, make the code smaller relative to the curve so the visible distortion stays low, print it larger overall, and test from several angles, not just straight on.</p>"
    + "<h3>10. The phone itself needs a fair chance</h3>"
    + "<p>Occasionally the code is fine and the phone is struggling: a smudged camera lens, a very old phone with a fixed-focus camera, or a scanner app that insists on being held at one exact distance. Wiping the lens sounds too simple to mention, yet it rescues a surprising number of failed scans in kitchens and workshops where lenses live in pockets full of dust. If one phone fails and three others succeed instantly, the code is probably not your problem. If every phone hesitates, it is. That distinction, one phone versus every phone, is the fastest way to know where to look, and it is why testing with two different phones, ideally one older Android, tells you more than testing five times with your own new phone.</p>"
+   + "<h3>If you are the one scanning: why your phone is not scanning the QR code</h3>"
+   + "<p>Everything above is written for the person who made the code. This section is for the person holding the phone, staring at a code that will not read. Work through these in order; the first two fix most phone-side failures.</p>"
+   + "<ul><li><strong>Wipe the lens.</strong> A pocket-smudged camera lens softens the pattern the same way a dirty print does. It sounds too simple to count as a fix, and it is the commonest phone-side cause there is.</li>"
+   + "<li><strong>Change the distance.</strong> Too close and the camera cannot focus; too far and the code shrinks to a grey smudge. Hold the phone 15 to 30 cm away, let the whole code sit inside the frame with clear space around it, and give it a full two seconds.</li>"
+   + "<li><strong>Fix the light.</strong> Dim rooms and glare bouncing off a laminated card both defeat cameras. Turn on the torch your scanner offers, shade the code with your hand, or move half a step so the light falls on the code instead of reflecting off it.</li>"
+   + "<li><strong>Check the camera’s QR setting.</strong> On Samsung phones, open the camera settings and switch on Scan QR codes. On an iPhone, look in Settings, then Camera, for the Scan QR Codes switch. Either can be off without you ever knowing.</li>"
+   + "<li><strong>An older phone may have no camera scanning at all.</strong> Many Android phones older than Android 9 never react to codes in the camera app. Google Lens reads them instead, and for a payment code, the scan button inside your UPI app is built for exactly this job.</li>"
+   + "<li><strong>Sometimes it really is the code.</strong> A faded, damaged, tiny or low-contrast code can defeat a perfectly healthy phone. The test that tells you which side is at fault: try a second phone on this code, or try your phone on a different code. If every phone fails on this code, the code is the problem. If your phone fails on every code, the phone is.</li></ul>"
+   + "<p>Our fuller guide, <a href='/guides/phone-not-scanning-qr-code/'>why your phone is not scanning QR codes</a>, goes through the phone-side checks one by one, including camera permissions and what to do when only one app refuses to scan.</p>"
    + "<h3>A two-minute test routine before you print in quantity</h3>"
    + "<ul><li><strong>Print one copy</strong> at the exact size, paper and finish you plan to use. Do not judge from the screen.</li>"
    + "<li><strong>Scan it standing up,</strong> at the distance and angle a customer will use, not sitting at your desk with the paper flat under a bright lamp.</li>"
    + "<li><strong>Use two phones</strong>: yours and the oldest or cheapest one you can borrow. If the older phone reads it on the first or second try, most customers will manage.</li>"
    + "<li><strong>Follow it all the way.</strong> A menu should open the menu, a payment code should show the right name and accept a ₹1 test payment, a WhatsApp code should open the right chat.</li>"
    + "<li><strong>Test the worst spot,</strong> not the best one: the table farthest from the light, the poster behind glass, the card that will live near steam.</li></ul>"
-   + "<p>Run that routine once and most scanning problems die before they reach a customer. Skip it, and you will run it anyway, later, in public, one frustrated scan at a time.</p>" },
+   + "<p>Run that routine once and most scanning problems die before they reach a customer. Skip it, and you will run it anyway, later, in public, one frustrated scan at a time.</p>"
+   + "<p>And if the code turns out to be the problem, the cheapest fix is a fresh one: <a href='/qr/url/'>make a new QR code</a> with a short destination, strong contrast and a proper white border, then run the two-minute test on the print before it goes out.</p>",
+   faqs:[
+    ["Why is my phone not scanning a QR code?","Start with the lens, the light and the distance: wipe the lens, hold the phone 15 to 30 cm away in decent light, and give it two seconds. Then check that your camera’s QR scanning setting is switched on. If your phone scans other codes happily, the code itself is damaged, faded or too low in contrast."],
+    ["Why does a QR code scan on one phone and not another?","Newer phones focus faster and see better in dim light, so a marginal code, small, dense or low in contrast, may read on a new phone and fail on an older one. A code that only new phones can read is a code that needs reprinting, bigger or simpler."],
+    ["Can a QR code be too small to scan?","Yes. More data means smaller dots, and below about 2.5 cm wide for close-up scanning, older cameras start to fail. Shorten what the code holds and print it larger."]
+   ] },
  { id:"how-upi-qr-works", tag:"UPI payments", green:true, mins:6, cta:{ label:"Make your free UPI poster", nav:"upi" },
    title:"How a UPI QR payment actually works",
    excerpt:"What is inside the code, what happens in the seconds after a customer scans it, and why checking the payee name is the one habit that matters.",
@@ -2068,6 +2095,7 @@ var ARTICLES = [
    + "<h3>Who does what in those few seconds</h3>"
    + "<p>Four parties handle a UPI payment, and none of them is the shop’s poster. Your app (Google Pay, PhonePe, Paytm, BHIM or your bank’s app) builds the request. The UPI network, run by NPCI, routes it and applies the rules. Your bank checks your balance and your PIN and debits your account. The receiver’s bank credits theirs. That is why two people using completely different apps can pay each other without either app needing an account with the other, they are both talking to the same network, in the same format, and the QR code is simply the standard way of handing that network the receiver’s address without anyone typing it.</p>"
    + "<p>It also explains what a QR generator can and cannot do. A generator only writes the address neatly into a pattern. It never holds money, never approves a payment, and never knows whether a payment happened. If a site ever asks for your UPI PIN to ‘activate’ a QR code, close it, a genuine payment QR never needs your PIN to be created, only to be paid.</p>"
+   + "<p>If you want one of these codes for your own counter, the <a href='/qr/upi/'>UPI QR code generator</a> builds it from your UPI ID in under a minute, and the poster maker then puts your shop name on it.</p>"
    + "<h3>Why a payment sometimes shows ‘pending’</h3>"
    + "<p>Most UPI payments confirm in seconds. Occasionally one shows as pending or processing. That usually means one bank has answered and the other has not yet confirmed, often because of a brief network or bank-side delay. The money has not vanished; it is in a state the banks will resolve, typically by completing the payment or reversing it within a day or so. For a shop, the practical rule is simple: treat the receiver’s bank credit, the notification and the balance, as the proof of payment, not a customer’s screenshot alone. Screenshots can be old, edited, or from a payment that later reverses. Your own app’s incoming-payment alert and your statement are the record to trust when there is any doubt.</p>"
    + "<h3>Limits, failures and the errors customers see</h3>"
@@ -2079,10 +2107,17 @@ var ARTICLES = [
    + "<li><strong>It cannot reveal the receiver’s bank details</strong> beyond the UPI ID and the account name the network returns. There is no account number or IFSC hidden in the pattern.</li>"
    + "<li><strong>It cannot be ‘used up’.</strong> A static UPI QR can be scanned and paid any number of times. There is no balance stored in it to run out.</li>"
    + "<li><strong>It cannot fix a wrong ID.</strong> If the ID inside is mistyped, the code will faithfully send people to the wrong place forever, until it is reprinted, which is why the ₹1 test payment in our shop guide matters so much.</li></ul>"
-   + "<p>Understanding that short list makes the whole system feel less mysterious: the QR is an address label, the app is the form, the PIN is the signature, and the banks do the moving. Keep the address right and the name checked, and the rest is routine.</p>" },
- { id:"qr-size-guide", tag:"Printing", green:false, mins:6, cta:{ label:"Make a print-ready poster", nav:"upi" },
-   title:"How big should a QR code be? A practical size guide",
-   excerpt:"Too small and phones fail; too big and it looks desperate. The distance rule, the density catch, and sensible sizes for tables, counters and walls.",
+   + "<p>Understanding that short list makes the whole system feel less mysterious: the QR is an address label, the app is the form, the PIN is the signature, and the banks do the moving. Keep the address right and the name checked, and the rest is routine.</p>"
+   + "<h3>Paying a UPI QR with a credit card</h3>"
+   + "<p>One newer option confuses people at counters: a customer offers to pay your QR from a credit card. That works only in a specific setup, a RuPay credit card linked to their UPI app, and only for merchant payments, not for personal codes. Our guide to <a href='/guides/pay-upi-qr-with-credit-card/'>paying a UPI QR code with a credit card</a> explains who can do it, which apps support it, and what it means for the shop receiving the money.</p>",
+   faqs:[
+    ["Can someone pay my UPI QR with a credit card?","Sometimes. A RuPay credit card linked to a UPI app can pay merchant QR codes. It cannot pay personal QR codes, and Visa and Mastercard credit cards cannot be linked to UPI. Whether the card option appears also depends on the customer’s bank and app."],
+    ["Does a UPI QR store money or bank details?","No. It holds a short link with the UPI ID, the payee name and optionally an amount. No account number, IFSC or password sits inside the pattern, and the code cannot be used up."],
+    ["Why did a UPI payment show as pending?","Usually one bank has answered and the other has not confirmed yet. The payment normally completes or reverses on its own, typically within a day or so. Treat your own bank credit, not a customer’s screenshot, as the proof of payment."]
+   ] },
+ { id:"qr-size-guide", tag:"Printing", green:false, mins:7, cta:{ label:"Make a print-ready poster", nav:"upi" },
+   title:"QR code size and dimensions: how big should a QR code be?",
+   excerpt:"The right QR code dimensions for tables, counters, posters and packaging: the minimum size, the 1 to 10 distance rule, and exact sizes in centimetres and inches.",
    body:"<p>QR size is not really about the code, it is about the distance between the code and the phone, and how much data the code is carrying. Get those two right and almost any size works.</p>"
    + "<h3>The floor: 2.5 cm for close-up scanning</h3>"
    + "<p>For codes scanned from arm’s length, packaging, visiting cards, a sticker on a till, 2.5 cm wide is the practical minimum for a simple code holding a short link or a UPI ID. Below that, older cameras hunt and fail, especially in dim light.</p>"
@@ -2095,6 +2130,15 @@ var ARTICLES = [
    + "<li><strong>Wall poster (A4):</strong> QR 8-10 cm wide. Readable from a step or two away.</li>"
    + "<li><strong>Shop shutter or outdoor board:</strong> as large as the board allows, weather, sun-fade and distance all work against you.</li>"
    + "<li><strong>Packaging and labels:</strong> 2.5-3.5 cm, and keep the contents to a short link.</li></ul>"
+   + "<h3>QR code dimensions at a glance</h3>"
+   + "<p>If you have come looking for standard QR code dimensions, here is the short version. There is no single official size; the right dimensions depend on the scanning distance and on how much the code holds. These are the sizes that work in practice, measured including the white border:</p>"
+   + "<table><thead><tr><th>Where it is used</th><th>QR dimensions</th><th>In inches</th><th>Scanning distance</th></tr></thead><tbody>"
+   + "<tr><td>Visiting card, packaging, product label</td><td>2.5 to 3.5 cm</td><td>about 1 to 1.4 in</td><td>up to 30 cm</td></tr>"
+   + "<tr><td>Table tent or counter card</td><td>5 to 7 cm</td><td>about 2 to 2.75 in</td><td>30 to 50 cm</td></tr>"
+   + "<tr><td>A4 wall poster</td><td>8 to 10 cm</td><td>about 3.1 to 4 in</td><td>up to 1 metre</td></tr>"
+   + "<tr><td>Shop board or shutter</td><td>20 to 30 cm</td><td>about 8 to 12 in</td><td>2 to 3 metres</td></tr>"
+   + "<tr><td>Banner or hoarding</td><td>50 cm and up</td><td>about 20 in and up</td><td>5 metres and beyond</td></tr></tbody></table>"
+   + "<p>Two things hide inside those numbers. First, the white border is part of the dimensions: the quiet zone needs a few millimetres of completely clear space on every side, so in a design, give a 5 cm code roughly 6 cm of clear room to live in. Second, density pushes every size up: a code holding a long link or a full contact card has smaller dots and should be printed one step larger than the table suggests. For digital files, the same sizes at 300 DPI come to roughly 300 pixels for 2.5 cm and 1,200 pixels for 10 cm, which is why downloading the largest PNG offered is the safe habit. Whatever size you pick in the <a href='/qr/url/'>QR code generator</a>, print one copy at that exact size and test it before printing the batch.</p>"
    + "<p>Whatever the size: keep the white border around the code, print from the full-resolution file (our posters export at 300 DPI at the exact paper size), and test-scan the first printed copy with the oldest phone you can find. That one test prevents nearly every size mistake.</p>"
    + "<h3>Error correction helps, but it is not extra size for free</h3>"
    + "<p>Every QR carries spare capacity so it can survive a scratch, a stain or a small logo in the middle. Higher error correction makes a code tougher, and also denser, because the spare data needs modules of its own. That is a worthwhile trade on a poster that will live in a kitchen or outdoors, where life will damage it. It is a poor trade if you then spend the toughness by printing the code smaller. Think of error correction as insurance against damage, not as permission to shrink. If you add a centre logo, keep the code at the size you would have used without one, and let the error correction do the job it was added for.</p>"
@@ -2110,7 +2154,12 @@ var ARTICLES = [
    + "<li><strong>Cropping the white border</strong> to make the design look tighter. The quiet zone is part of the code; a code that touches artwork, text or a coloured edge will scan slowly or not at all.</li>"
    + "<li><strong>Stretching to fill a box.</strong> A QR must stay square. A stretched code may still scan on a good phone and fail on the customer’s older one.</li>"
    + "<li><strong>One size for every job.</strong> The code on a business card and the code on a wall poster should not be the same size just because they came from the same file. Export or print each placement at the size its distance needs.</li></ul>"
-   + "<p>When in doubt, go one step larger than your instinct suggests. Nobody has ever complained that a shop’s QR was too easy to scan, and the slightly larger code is almost always the cheaper fix, compared with a queue of customers giving up and paying some other way, or not paying with you at all.</p>" },
+   + "<p>When in doubt, go one step larger than your instinct suggests. Nobody has ever complained that a shop’s QR was too easy to scan, and the slightly larger code is almost always the cheaper fix, compared with a queue of customers giving up and paying some other way, or not paying with you at all.</p>",
+   faqs:[
+    ["What are the standard dimensions of a QR code?","There is no single standard size. For close-up scanning the practical minimum is 2.5 cm square, about 1 inch. Table cards work at 5 to 7 cm, wall posters at 8 to 10 cm, and outdoor boards at 20 cm and above, following the rule that the code should be about a tenth of the scanning distance."],
+    ["How big should a QR code be on a poster?","On an A4 poster, 8 to 10 cm wide is the comfortable range. If people will scan from further than a metre away, go larger, roughly a tenth of that distance, and keep the contents short so the dots stay big."],
+    ["Does the white border count as part of the size?","Yes. The blank quiet zone around the pattern is part of the code. Measure and place the code including its border, and never crop the border away to make a design look tighter."]
+   ] },
  { id:"spot-fake-qr", tag:"Safety", green:true, mins:6, cta:{ label:"Make your own UPI poster", nav:"upi" },
    title:"Sticker over the till: how to spot a tampered payment QR",
    excerpt:"The commonest QR fraud needs nothing more than a printed sticker. How it works, and the ten-second checks that defeat it, for customers and shop owners.",
@@ -2193,7 +2242,14 @@ var ARTICLES = [
    + "<h3>One code or several?</h3>"
    + "<p>Owners often ask whether each counter, table or delivery rider needs a different code. For payments, no: identical copies of the same code all pay the same account, and there is no way, and no need, to tell which copy was scanned. Print as many as the shop needs. The exception is fixed-amount codes for different items or services, where each price gets its own code and its own label, so nobody pays the haircut price for a shave. Label every fixed-amount poster with the item and price in large type; most wrong-amount complaints are really missing-label complaints.</p>"
    + "<h3>If payments seem to go missing</h3>"
-   + "<p>Work through the boring causes first, because they explain almost every case: the customer paid an old poster still hanging by the door (take old prints down the day details change); the customer’s app showed a similar-sounding name and they paid a different shop’s code photographed earlier; or the payment genuinely failed and the customer’s screenshot shows ‘pending’, which is not the same as paid. Your bank statement, not the customer’s screen, is the record that settles arguments, check it before either side raises their voice.</p>" },
+   + "<p>Work through the boring causes first, because they explain almost every case: the customer paid an old poster still hanging by the door (take old prints down the day details change); the customer’s app showed a similar-sounding name and they paid a different shop’s code photographed earlier; or the payment genuinely failed and the customer’s screenshot shows ‘pending’, which is not the same as paid. Your bank statement, not the customer’s screen, is the record that settles arguments, check it before either side raises their voice.</p>",
+   howto:{ name:"How to make a UPI QR code for your shop", steps:[
+    ["Find your UPI ID","Open your UPI or bank app and find your UPI ID in the profile or settings section, next to your name. Write it down exactly; one wrong character sends payments to a different address."],
+    ["Decide the name and the amount","The name customers see comes from the bank account behind the UPI ID. Leave the amount blank for a general counter, or fix it only for fixed-price items."],
+    ["Generate the code and read its contents","Enter the UPI ID, name and optional amount, generate the code, and read the contents under the preview: it should begin with upi://pay and show your ID spelled exactly right."],
+    ["Make the test payment","Print one copy, scan it with a different phone, and pay 1 rupee. Confirm the payee name is yours, the payment completes, and the money arrives in the expected account."],
+    ["Print and place it","Print at 100% size from the largest file, and place the poster at the billing point, upright, at roughly chest height, where the customer stands anyway."]
+   ] } },
  { id:"print-qr-poster-at-home", tag:"Printing", green:false, mins:5, cta:{ label:"Download a print-ready poster", nav:"upi" },
    title:"How to print a QR code poster at home (and when to use a print shop)",
    excerpt:"Printer settings that quietly ruin QR codes, the paper choice that matters more than the printer, and how to test the first copy before printing twenty.",
@@ -2249,7 +2305,7 @@ var ARTICLES = [
    + "<h3>Finding the review link</h3>"
    + "<p>Google gives you a ready-made review link inside your profile controls: open your Business Profile (search your shop’s name while signed in, or use the Google Maps app’s business section) and look for the ‘Ask for reviews’ option, it produces a short link that opens your review form directly. Our generator works slightly differently: it builds the same review form from your <strong>Place ID</strong>, the identifier that starts with <em>ChIJ</em>, which you can find with Google’s Place ID finder tool by searching your business name. Either route ends at the same place, the customer’s phone open on your stars-and-comment box, already signed in with their Google account.</p>"
    + "<h3>Making and placing the QR</h3>"
-   + "<p>Generate the code, then test it with your own phone: it should land on the review form for <em>your</em> shop, not a namesake in another city. Placement is about timing. The best moment is right after a good experience, the billing counter as the customer pays, the table as plates are cleared, the delivery box of an order that arrived hot. A small line of text does the persuading: ‘Enjoyed it? Scan to rate us on Google.’ Keep the code by itself; a review QR squeezed between three other codes gets scanned by no one.</p>"
+   + "<p>Generate the code with our <a href='/qr/google-review/'>Google review QR code generator</a>, which needs your Place ID from the finder above, then test it with your own phone: it should land on the review form for <em>your</em> shop, not a namesake in another city. Placement is about timing. The best moment is right after a good experience, the billing counter as the customer pays, the table as plates are cleared, the delivery box of an order that arrived hot. A small line of text does the persuading: ‘Enjoyed it? Scan to rate us on Google.’ Keep the code by itself; a review QR squeezed between three other codes gets scanned by no one.</p>"
    + "<h3>The rules: what Google does not allow</h3>"
    + "<ul><li><strong>No incentives.</strong> Offering a discount, a free item or a prize in exchange for a review, positive or any, goes against Google’s policies and can get reviews removed or the listing penalised. You may ask; you may not pay, in cash or in kind.</li>"
    + "<li><strong>No review gating.</strong> Asking only the happy customers and steering unhappy ones elsewhere is also against policy. Ask everyone the same way, in the same place.</li>"
@@ -2261,7 +2317,12 @@ var ARTICLES = [
    + "<h3>How long does it take to matter?</h3>"
    + "<p>There is no magic number of reviews, and anyone who quotes you one is guessing. What customers actually read is the pattern: a rating built from a steady flow of recent, specific reviews (‘the biryani reached us hot, and they called to confirm the address’) persuades in a way a total alone never does. That is why the QR’s real value is rhythm, not volume, it turns reviewing from a thing customers mean to do later into a ten-second act at the moment of goodwill. Put the code up, ask everyone the same way, reply to what arrives, and let months do the compounding.</p>"
    + "<h3>If your details change</h3>"
-   + "<p>The Place ID belongs to your listing, not to your premises. If you move shops, your listing, and usually its reviews, can be updated to the new address through your Business Profile, and the same review link keeps working. If you ever end up with a duplicate listing (it happens when a shop is added twice), get the duplicate merged through Google’s support routes rather than printing codes for both; two listings split your reviews and confuse the map. One listing, one link, one code.</p>" },
+   + "<p>The Place ID belongs to your listing, not to your premises. If you move shops, your listing, and usually its reviews, can be updated to the new address through your Business Profile, and the same review link keeps working. If you ever end up with a duplicate listing (it happens when a shop is added twice), get the duplicate merged through Google’s support routes rather than printing codes for both; two listings split your reviews and confuse the map. One listing, one link, one code.</p>",
+   faqs:[
+    ["Where do I find my Google review link?","Inside your Google Business Profile controls, look for the Ask for reviews option, which produces a short link that opens your review form directly. A QR generator can also build the same review form from your Place ID, the identifier that starts with ChIJ."],
+    ["Can I offer a discount in exchange for a review?","No. Google does not allow incentives for reviews, and asking only happy customers while steering unhappy ones elsewhere is also against its policies. Ask everyone the same plain way, with no reward attached."],
+    ["Why does my review QR open a different shop?","The Place ID or link inside the code belongs to that shop, usually a namesake in another city. Test the code with your own phone before printing, and rebuild it with your own shop’s Place ID."]
+   ] },
  { id:"wifi-qr-for-guests", tag:"Wi-Fi", green:false, mins:5, cta:{ label:"Make a Wi-Fi QR code", nav:"home" },
    title:"Wi-Fi QR code for guests: stop spelling out your password",
    excerpt:"One scan joins guests to your Wi-Fi, no dictating ‘capital S, small 7’ across the counter. How it works, and how to use it without giving away your main network.",
@@ -2423,12 +2484,16 @@ var ARTICLES = [
    + "<p>Remember the code will be scanned for as long as the product sits in a home, months for a jar, years for an appliance. Point it at an address you control and intend to keep, and if the destination page ever moves, redirect the old address rather than letting it die; the printed packs cannot be recalled to update them. That permanence is the same reason a static link QR suits packaging so well: nothing between the packet and your page can be switched off.</p>"
    + "<h3>Small producers: test before the big run</h3>"
    + "<p>Home and small-batch producers, pickles, snacks, soaps, candles, often print labels in short runs on a desktop printer or at a local digital press, which makes experimentation cheap. Use that. Print one sheet of labels, apply them to the actual jars and bottles (a code that scans on flat paper may fail on the curve of your smallest jar), and scan them in kitchen light with a mid-range phone. Try the reorder link end-to-end: if buying again takes more than a minute from scan to checkout, shorten that path before the code multiplies it across five hundred jars. When the design changes next season, keep the code’s destination address identical, so packs from both seasons lead customers to the same living page.</p>" },
- { id:"how-to-scan-qr", tag:"QR basics", green:false, mins:4, cta:{ label:"Make your own QR code", nav:"home" },
+ { id:"how-to-scan-qr", tag:"QR basics", green:false, mins:6, cta:{ label:"Make your own QR code", nav:"home" },
    title:"How to scan a QR code with any phone, including an older one",
-   excerpt:"Most phones scan from the camera app, but not all. The reliable methods for Android and iPhone, what to do when nothing happens, and one safety habit.",
+   excerpt:"Most phones scan from the camera app, but not all. How to scan with an older phone's camera, how to scan a QR code from the same phone it is sitting on, and what to do when nothing happens.",
    body:"<p>QR codes are everywhere, on payment counters, menus, parcels and posters, and most phones scan them without any special app. But ‘most’ is not ‘all’, and the person stuck at the counter is usually the one whose phone behaves differently. This is the complete, calm set of methods, roughly in the order to try them.</p>"
    + "<h3>Method 1: The camera app (works for most phones)</h3>"
    + "<p>Open the ordinary camera, point it at the code so the whole pattern sits inside the frame with a margin around it, and hold still for two or three seconds. A banner or link appears on screen, tap it. That is the whole process on recent iPhones and on most Android phones from the last several years. Two details make it work better: hold the phone 15-25 cm away rather than pressing it close (cameras cannot focus at point-blank range, and a code that fills the frame edge-to-edge leaves the phone no border to recognise), and tap the code on screen once if the phone seems to be admiring the scenery instead.</p>"
+   + "<h3>Scanning with an older phone’s camera</h3>"
+   + "<p>Older phones are where most scanning trouble lives, and the fix depends on which kind of old you have. On iPhones, the camera has scanned QR codes since iOS 11, which arrived in 2017, so an iPhone 6s, 7 or 8 still scans from the ordinary camera with no extra app. If an iPhone’s camera ignores codes, open Settings, then Camera, and check that the Scan QR Codes switch is on; it can be off without anyone remembering turning it off.</p>"
+   + "<p>Android is less tidy, because every maker built its own camera app. Many Android phones from Android 9 onwards scan from the camera. On Samsung phones there is a Scan QR codes switch inside the camera’s settings, and on some models it needs switching on. On older Android phones whose camera never reacts to a code at all, use Google Lens instead: it is built into the Google app, and into many camera apps as a Lens mode, and it reads codes on phones too old for camera scanning. Open Lens, point it at the code, and tap the link it shows.</p>"
+   + "<p>Two habits help any older camera. Give it more light than you think it needs, because older sensors and fixed-focus lenses struggle in dim rooms. And hold the phone a little further away than feels natural, around 25 to 30 cm, because a fixed-focus camera cannot sharpen a code that fills the whole frame up close. If the code still will not read, open the app the code belongs to: a UPI app’s own scan button often succeeds where a tired camera app gives up.</p>"
    + "<h3>Method 2: The built-in scanner shortcut</h3>"
    + "<p>Many Android phones include a dedicated scanner in the quick-settings tiles (the panel that drops down from the top of the screen), in the camera’s mode list, or through the Google Lens button in the search bar or camera. iPhones have a Code Scanner that can be added to Control Centre in Settings. These built-in scanners are often better than the camera at dim light and awkward angles, because scanning is all they do. If your camera app ignores codes entirely, look here next, and check the camera settings for a ‘scan QR codes’ toggle that may simply be switched off.</p>"
    + "<h3>Method 3: Inside the app you already use</h3>"
@@ -2440,10 +2505,24 @@ var ARTICLES = [
    + "<li><strong>The code itself.</strong> Faded, torn or tiny codes genuinely may not scan, that is the printer’s failure, not yours, and our guide to why codes fail explains the causes.</li></ul>"
    + "<h3>One safety habit</h3>"
    + "<p>Before you tap the banner, read what it says. For a payment, your app will show the name of the person or shop being paid, check it matches who is in front of you before entering your PIN; this single glance defeats the commonest QR fraud, a sticker pasted over a shop’s real code. For a link, glance at the address: a code in a restaurant should open a menu, not ask you to install something or enter bank details. A QR is just an address written in squares, treat an unknown one with the same mild caution as a link from a stranger, and it will serve you well.</p>"
-   + "<h3>Scanning a code that is on your own screen</h3>"
-   + "<p>A code displayed on your own phone, in a message, a photo or a web page, cannot be scanned by that same phone’s camera. Two ways around it: open the image on any other screen (a computer, a second phone, a tablet) and scan it normally; or save the image and use your scanner’s ‘scan from photo’ option, Google Lens and many gallery apps can read a QR inside a saved picture or screenshot. The same trick helps with a code someone forwarded you on WhatsApp: save it, scan the saved image, and read the destination before acting on it, exactly as you would with a printed code.</p>"
+   + "<h3>How to scan a QR code from the same phone</h3>"
+   + "<p>A code displayed on your own phone, in a message, a photo or a web page, cannot be scanned by that same phone’s camera, but the phone can read it from the saved image instead. On Android, take a screenshot (or save the image), open it in Google Photos, and tap the Lens button at the bottom; Google Lens reads the code and shows its link. The Google app does the same job: open Lens there, choose the image from your gallery, and tap the result. If the code is sitting on a web page in Chrome, there is an even shorter route: press and hold the QR image and choose the option to search the image with Google Lens.</p>"
+   + "<p>On an iPhone, save the image or take a screenshot, open it in the Photos app, and press and hold the code itself; a menu appears with the link. If that does nothing, tap the Live Text icon in the bottom right corner of the photo, then tap the code. Live Text needs iOS 15 or later and an iPhone XS, XR or newer; on older iPhones, the Google app’s Lens reads saved images the same way. In Safari, pressing and holding a QR image on a web page also offers its link directly. Whichever route you use, read the destination before you open it, exactly as you would with a printed code. Our separate guide to <a href='/guides/scan-qr-on-same-phone/'>scanning a QR code on your own phone’s screen</a> walks through each method with full steps.</p>"
    + "<h3>Helping someone else scan</h3>"
-   + "<p>If you run a counter, you will regularly meet a customer whose phone will not cooperate. The fastest help, in order: raise the brightness on <em>your</em> poster’s lighting, not their phone; suggest they open their payment app’s own scan button, which outperforms a shy camera app; and offer the fallback, for payments, your UPI ID can be typed into any UPI app, and for a menu, a printed copy exists. Knowing the manual route keeps a queue moving and a customer unembarrassed, which is the entire point of the code in the first place.</p>" },
+   + "<p>If you run a counter, you will regularly meet a customer whose phone will not cooperate. The fastest help, in order: raise the brightness on <em>your</em> poster’s lighting, not their phone; suggest they open their payment app’s own scan button, which outperforms a shy camera app; and offer the fallback, for payments, your UPI ID can be typed into any UPI app, and for a menu, a printed copy exists. Knowing the manual route keeps a queue moving and a customer unembarrassed, which is the entire point of the code in the first place.</p>"
+   + "<p>Once scanning feels easy, the other side of the pattern is just as simple: you can <a href='/qr/url/'>make your own QR code</a> for a link, a payment, a menu or a Wi-Fi password in under a minute, free, with nothing to install.</p>",
+   faqs:[
+    ["Can an old phone scan QR codes?","Yes, in most cases. iPhones have scanned from the camera since iOS 11 in 2017, so an iPhone 6s or later still works. Older Android phones whose camera ignores codes can scan with Google Lens, which is built into the Google app, or with the scan button inside an app such as a UPI app."],
+    ["How do I scan a QR code that is on my own phone’s screen?","Save the image or take a screenshot. On Android, open it in Google Photos and tap Lens. On iPhone, open it in Photos and press and hold the code, or tap the Live Text icon. If the code is on a web page in Chrome, press and hold the QR image and search it with Google Lens."],
+    ["Why is my phone not scanning a QR code?","The usual causes are a dirty lens, too little light, holding the phone too close, or the camera’s QR setting being switched off. Wipe the lens, add light, hold the phone 15 to 30 cm away, and check the camera settings for a scan QR codes switch."],
+    ["Do I need a separate QR scanner app?","Almost never. The camera, Google Lens and the Photos or gallery app cover nearly every phone. Be careful with third party scanner apps, as some are full of ads or ask for permissions they do not need."]
+   ],
+   howto:{ name:"How to scan a QR code", steps:[
+    ["Point the camera at the code","Open the camera app, hold the phone 15 to 25 cm away so the whole code sits inside the frame with a margin around it, and hold still for two or three seconds."],
+    ["Tap the banner or link","When a banner or link appears, read the destination first, then tap it. For a payment, check the payee name before entering your PIN."],
+    ["If the camera does nothing, use Lens or the app itself","On Android, open Google Lens and point it at the code. For a payment code, open your UPI app and use its own scan button."],
+    ["For a code on your own screen, scan the saved image","Screenshot or save the code. On Android, open it in Google Photos and tap Lens. On iPhone, open it in Photos and press and hold the code, or tap the Live Text icon."]
+   ] } },
  { id:"qr-safety-check", tag:"Safety", green:true, mins:5, cta:{ label:"Make a QR code you can trust", nav:"home" },
    title:"Before you scan: a 10-second safety check for any QR code",
    excerpt:"QR codes cannot harm a phone by themselves, but they can take you somewhere bad. The three checks that catch nearly every scam, at payments and everywhere else.",
@@ -2704,7 +2783,120 @@ var ARTICLES = [
    + "<h3>Renewals without the awkward conversation</h3>"
    + "<p>Renewals are the quiet half of a gym's income, and they fail by forgetfulness far more often than by refusal. A small code on the member's card or beside the desk, labelled 'Scan to renew', opening the plan list or the desk chat, lets a member restart a lapsed plan from home on the evening they decide to return, instead of waiting for a desk conversation they keep postponing. Pair it with one honest habit: a reminder message a few days before a plan ends, naming the date and the simplest way to renew. Members read that as service when it arrives before the expiry and as a sales push when it arrives after, so the timing is the whole craft. Keep the renewal route pointing at the gym's own account and plans, exactly as at the desk, so a renewal made from a sofa lands in the same records as one made at the counter.</p>"
    + "<p>Keep one small discipline over all of it: once a month, walk the building with your own phone and scan every code in the order a member would meet them, window, desk, timetable, machines. Codes peel, pages move and links quietly stop working; the walk finds all three in five minutes, and a code that fails in front of you is one that has not yet failed in front of a member.</p>"
-   + "<p>Start with the window code and the desk poster, add the equipment videos machine by machine as you film them, and the gym's print starts doing the two jobs staff never have time for: selling the first visit at midnight, and coaching form at six in the morning.</p>" }
+   + "<p>Start with the window code and the desk poster, add the equipment videos machine by machine as you film them, and the gym's print starts doing the two jobs staff never have time for: selling the first visit at midnight, and coaching form at six in the morning.</p>" },
+ { id:"scan-qr-on-same-phone", tag:"QR basics", green:false, mins:6, cta:{ label:"Make your own QR code", nav:"home" },
+   title:"How to scan a QR code that is on your own phone’s screen",
+   excerpt:"Your camera cannot scan your own screen, but your phone can still read the code. The screenshot method on Android and iPhone, Google Lens, Live Text, and the Chrome long-press trick.",
+   body:"<p>Someone sends you a QR code on WhatsApp. Or one appears in an email, a PDF ticket, or a web page you are reading on your phone. Your first instinct is to open the camera, and then you realise the obvious problem: the camera is on the back of the phone, and the code is on the front. You cannot point a phone at its own screen. The good news is that you do not need to. Every modern phone can read a QR code straight from a saved image, and once you know where the option hides, it takes about ten seconds.</p>"
+   + "<h3>First, get the code into a picture</h3>"
+   + "<p>Every method below works on an image saved on your phone, so start there. If the code is on your screen right now, in a chat, a browser or an app, take a screenshot of it. If someone sent you the code as a photo, save that photo to your gallery or Photos. One tip that saves failed attempts: make sure the whole code is inside the picture, including its white border. A screenshot that clips one corner of the pattern will not read, however good the tool. If the code is small inside a big screenshot, you can crop the image around it later; the tools below manage fine either way, but a code that fills more of the frame reads faster.</p>"
+   + "<h3>On Android: Google Photos and Google Lens</h3>"
+   + "<p>Google Lens is the tool doing the work on Android, and Google Photos is the easiest door into it. The steps:</p>"
+   + "<ul><li><strong>Open Google Photos</strong> and find the screenshot or saved image with the code in it.</li>"
+   + "<li><strong>Tap the image</strong> to open it full screen.</li>"
+   + "<li><strong>Tap the Lens button</strong> at the bottom of the screen. It looks like a small camera or a square with a dot in it.</li>"
+   + "<li><strong>Lens reads the code</strong> and shows what it contains, usually the link itself. Read it, then tap it to open.</li></ul>"
+   + "<p>If you do not use Google Photos, the same Lens lives inside the Google app: open it, tap the Lens icon, and pick the image from your gallery. Many phone makers also put a Lens or scan option inside their own gallery app, so if your gallery shows a lens, eye or scan icon while viewing the picture, that does the same job.</p>"
+   + "<h3>On Android: the code is on a web page in Chrome</h3>"
+   + "<p>If the QR code is sitting on a web page and you have not left Chrome yet, skip the screenshot entirely. Press and hold your finger on the QR image. A menu appears; choose the option to search the image with Google Lens (the exact wording varies a little between Chrome versions). Lens slides up, reads the code, and shows its link. This is the fastest of all the methods on this page, and the one most people never discover.</p>"
+   + "<h3>On newer Android phones: Circle to Search</h3>"
+   + "<p>Some recent Android phones, including recent Pixel and Galaxy models, can read a code that is on the screen right now, with no screenshot at all. Press and hold the home button, or the thin navigation handle at the bottom of the screen, and the phone analyses what is displayed; when it spots a QR code it shows the link as a small chip you can tap. It does not work inside every app, banking apps in particular may block it, and older phones do not have it. If holding the home button does nothing on your phone, use the screenshot and Lens method above, which works everywhere.</p>"
+   + "<h3>On iPhone: press and hold in Photos</h3>"
+   + "<p>On an iPhone the shortest route runs through the Photos app:</p>"
+   + "<ul><li><strong>Open the Photos app</strong> and find the screenshot or saved image.</li>"
+   + "<li><strong>Press and hold your finger on the QR code itself</strong> for a moment.</li>"
+   + "<li><strong>A menu appears</strong> with the link the code contains. Check the address, then tap to open it in Safari or the relevant app.</li></ul>"
+   + "<p>If pressing and holding does nothing, tap the Live Text icon instead. When a photo contains text or a code, a small icon appears in the bottom right corner of the screen; tap it, then tap the QR code, and the iPhone shows the link. Live Text is the feature doing the reading here. It needs iOS 15 or later and an iPhone XS, XR or newer. If your iPhone is older than that, the Google app’s Lens reads saved images in much the same way: open the Google app, tap the Lens icon, and choose the picture.</p>"
+   + "<h3>On iPhone: the code is on a web page in Safari</h3>"
+   + "<p>Just as in Chrome, you can often skip the screenshot. Press and hold the QR image on the web page in Safari, and on recent iPhones a menu offers the link the code contains, ready to open. Mail and Messages behave similarly for codes that arrive as images inside them. If the long press only offers to save or copy the image, save it, and use the Photos method above.</p>"
+   + "<h3>Paying a payment code that is on your phone</h3>"
+   + "<p>A common version of this problem: a shop or a friend sends you a UPI payment QR as an image, and you need to pay it from the same phone. Do not try to pay it through a browser or a random scanner app. Open your UPI app instead. Many UPI apps let you feed a saved image to their scanner: look for a gallery or image icon on the scan screen, pick the saved QR, and the app fills in the pay screen as if you had scanned it live. If your app has no such option, the Lens and Photos methods above will show you the UPI ID inside the code, and you can pay that ID by typing it into the app’s pay-to-UPI-ID screen. Either way, the habit from the physical world applies unchanged: read the payee name on the pay screen and check it is the person or shop you meant to pay, before your PIN goes anywhere.</p>"
+   + "<h3>Read before you tap, every time</h3>"
+   + "<p>Scanning from your own screen has one quiet advantage over scanning in the street: the phone shows you the destination as text, and you can take your time reading it. Use that. A code forwarded through three group chats deserves the same suspicion as the message it arrived in. A genuine menu, ticket or payment code leads where you expect; a code that opens a download, asks for bank details, or demands an OTP is not what it claimed to be, whatever the sender said. Our <a href='/guides/how-to-scan-qr/'>general guide to scanning QR codes</a> covers the camera methods and the full safety check; this page is only about the codes that are already in your hand.</p>"
+   + "<h3>When the image will not read</h3>"
+   + "<ul><li><strong>The code is cut off.</strong> If any corner of the pattern is missing, no tool can read it. Go back to the source and screenshot or save it again, whole.</li>"
+   + "<li><strong>The image is tiny or blurry.</strong> A screenshot of a screenshot, forwarded until it softens, eventually drops below what Lens or Live Text can resolve. Ask the sender for the original image, or open the code on the largest screen available and photograph that instead.</li>"
+   + "<li><strong>The code is one of several in the image.</strong> Crop the picture so only your code remains; the tools read the most prominent pattern and may pick the wrong one in a crowd.</li>"
+   + "<li><strong>Nothing works.</strong> Show the image on any other screen, a laptop, a tablet, a second phone, and scan it with your camera the ordinary way. Low technology, completely reliable.</li></ul>"
+   + "<p>Once you have done this twice it stops feeling like a workaround and becomes the obvious method: a code on your phone is read by your phone, from the picture, in seconds. And if you are on the sending side of this exchange, remember that the people receiving your code will do exactly this, so send the original image, not a photograph of a screen. When you <a href='/qr/url/'>make a QR code</a> here, the PNG you download is exactly the crisp original your recipients will thank you for.</p>",
+   faqs:[
+    ["Can I scan a QR code from a screenshot?","Yes. On Android, open the screenshot in Google Photos and tap Lens. On iPhone, open it in Photos and press and hold the code, or tap the Live Text icon. Both read the code from the image itself, so no second phone is needed."],
+    ["How do I scan a QR code without a second phone?","Use your own phone’s image tools: Google Lens or Google Photos on Android, Photos with Live Text on iPhone, or press and hold the code where it appears in Chrome or Safari if it is on a web page."],
+    ["Why can I not just use my camera?","A phone’s camera cannot see its own screen. Camera scanning is for codes in the physical world; a code already on the phone is read from the saved image instead."],
+    ["Can I pay a UPI QR that someone sent me on WhatsApp?","Save the image, then open your UPI app: many UPI apps let you choose a saved image from the gallery option on the scan screen. Always check the payee name before entering your PIN, exactly as you would with a printed code."]
+   ],
+   howto:{ name:"How to scan a QR code on the same phone", steps:[
+    ["Save the code as an image","Take a screenshot of the code, or save the image someone sent you, so it sits in your gallery or Photos, whole and with its white border."],
+    ["Open the image in your photo app","On Android, open it in Google Photos. On iPhone, open it in the Photos app."],
+    ["Read the code from the image","On Android, tap the Lens button. On iPhone, press and hold the code, or tap the Live Text icon and then tap the code."],
+    ["Check the destination, then open it","Read the link or payee name the phone shows before you tap through, exactly as you would with a printed code."]
+   ] } },
+ { id:"phone-not-scanning-qr-code", tag:"Troubleshooting", green:false, mins:7, cta:{ label:"Make a scan-safe QR code", nav:"home" },
+   title:"Why is my phone not scanning QR codes? Every fix, in order",
+   excerpt:"Your phone points at the code and nothing happens. Work through the causes in order: lens, light, distance, the hidden camera setting, old software, and the codes that are simply at fault.",
+   body:"<p>Few small frustrations beat standing at a counter, phone pointed at a QR code, while nothing whatsoever happens. No banner, no link, no error, just the camera staring at the pattern and the queue forming behind you. The good news is that a phone refusing to scan is almost never broken. It is one of a short list of causes, and they can be checked in order, in about two minutes, most of them in ten seconds each. This guide is written for the person holding the phone. If you are the person who printed the code, our companion guide on <a href='/guides/qr-wont-scan/'>why a QR code will not scan</a> covers the other side of the counter.</p>"
+   + "<h3>First, work out which side is at fault</h3>"
+   + "<p>Two quick tests save all the guessing. Test one: point your phone at a different QR code, any other code, on another poster, a packet, a screen. Test two: ask any other phone to try the code that is defeating yours. If your phone scans the other code, your phone is fine and this particular code is damaged, faded, tiny or badly printed. If another phone scans this code instantly, the code is fine and your phone needs one of the fixes below. If neither test is possible, work through the list anyway; it is ordered by how often each cause turns out to be the answer.</p>"
+   + "<h3>1. The lens is dirty</h3>"
+   + "<p>This is the cause nobody believes and everybody has. A phone camera lives in pockets, bags and hands, and its lens collects a film of grease and dust that the eye barely notices and the camera cannot see through. A QR code is fine detail; a smudged lens turns fine detail into fog, and the phone gives up quietly. Wipe the lens on a clean, soft part of your clothing, a shirt hem is the classic, and try again before you change a single setting. In kitchens, workshops and delivery work, where lenses live hard lives, this one fix ends a surprising share of all scanning failures.</p>"
+   + "<h3>2. You are too close, or too far away</h3>"
+   + "<p>Cameras need the code at a workable size in the frame, and both extremes fail. Press the phone close and the camera cannot focus; many phones, especially older ones with fixed-focus cameras, physically cannot sharpen anything a few centimetres away. Stand too far back and the code becomes a small grey square the software cannot resolve. The comfortable zone for most codes is 15 to 30 cm: the whole pattern inside the frame, a visible margin of background around it, held steady for a full two seconds. Tapping the code on your screen once also tells the camera what to focus on, which rescues more attempts than people expect.</p>"
+   + "<h3>3. The light is wrong</h3>"
+   + "<p>QR scanning is pattern reading, and patterns need light and contrast. A code in a dim corner, a code behind glass with a window reflected in it, a laminated card bouncing a tube light straight into your lens: all three can defeat a healthy phone. Move so the light falls on the code rather than reflecting off it, shade the code with your free hand, or use the torch. Most scanner screens and many camera apps offer a torch or flashlight button for exactly this moment; in a dark restaurant it is the difference between instant success and a minute of waving the phone around.</p>"
+   + "<h3>4. The QR setting is switched off</h3>"
+   + "<p>Some phones ship with camera QR scanning as a setting, and settings get changed. On Samsung phones, open the camera, open its settings, and look for Scan QR codes; make sure it is on. On an iPhone, go to Settings, then Camera, and check the Scan QR Codes switch. Some other Android camera apps bury a similar option in their settings under scanning or smart features. If your camera takes beautiful photos and ignores every code ever printed, this toggle is the prime suspect, and switching it on takes less time than reading this paragraph.</p>"
+   + "<h3>5. Your phone, or its software, is old</h3>"
+   + "<p>Camera scanning arrived at different times on different phones. iPhones have scanned from the camera since iOS 11 in 2017, which covers a long tail of older iPhones still in daily use. Android is patchier: many phones before Android 9 never react to a code in the camera at all, and no setting will change that, because the ability was never built in. The answer on those phones is Google Lens, which reads codes through the Google app on phones far older than the camera feature, or the scanner inside the app you actually need: a UPI app’s scan button is purpose-built and often succeeds on hardware the camera app has abandoned. If your phone offers a system update you have been postponing, this is a decent reason to take it; camera improvements ride along with updates more often than the release notes bother to say.</p>"
+   + "<h3>6. The app you are using cannot, or may not, scan</h3>"
+   + "<p>Sometimes the camera is fine and the app is the wall. A scanner inside an app needs camera permission; if that permission was refused once, perhaps by accident, perhaps months ago, the app will open a black or frozen scanning screen and wait forever. Check the app’s permissions in your phone settings and allow the camera. The other version of this problem is expectation: a WhatsApp scanner reads WhatsApp codes, a payment app’s scanner is tuned for payment codes, and neither owes you anything for a menu link. When an in-app scanner refuses a code that is not its own kind, back out and use the camera or Lens, which are neutral.</p>"
+   + "<h3>7. The code itself is the problem</h3>"
+   + "<p>It is only fair to end where the first test pointed: sometimes your phone is innocent. Codes fail from the printing side in ways no phone can overcome: contrast too low because the code was printed in a pale brand colour, the white border cropped away by a designer, a pattern so dense and so small that only a flagship camera can resolve it, sun-fade, grease, a sticker curling at the corner. If you have wiped the lens, fixed the light, found the distance and checked the setting, and the code still refuses while other codes scan instantly, believe the evidence. Tell the shop, politely; a code that fails for you is failing for the customer behind you too, and most owners would rather reprint than lose the queue. Our guide to <a href='/guides/qr-wont-scan/'>codes that will not scan</a> lists the printing causes in full, if you are the owner reading this over a customer’s shoulder.</p>"
+   + "<h3>Keeping it working</h3>"
+   + "<p>Two small habits prevent most repeat performances. Keep Google Lens one tap away, in the Google app or your quick settings, so a shy camera never leaves you stranded. And when a phone has been struggling generally, slow, hot, apps misbehaving, a restart genuinely helps the camera stack too; it is a cliché because it keeps being true. If you want a private test subject, <a href='/qr/url/'>make a simple QR code</a> of your own, a short link on a plain background, and keep its photo on your phone: a phone that scans that instantly is a healthy phone, and any code it then refuses has some explaining to do.</p>",
+   faqs:[
+    ["Why is my phone not scanning a QR code?","The commonest causes are a smudged lens, poor light, the wrong distance, or the camera’s QR setting being switched off. Wipe the lens, hold the phone 15 to 30 cm from the code in good light, and check the camera settings for a scan QR codes switch."],
+    ["Why does my camera not recognise QR codes at all?","Some older Android phones never built scanning into the camera, and on some Samsung phones and iPhones the setting can be off. Google Lens scans on Android phones the camera cannot help, and every iPhone from iOS 11 onwards scans in the camera app."],
+    ["My phone scans some codes but not others. Why?","The codes it fails on are usually small, dense, faded or low in contrast. Your phone is fine; those codes sit near the limit of what any camera can read, and a newer phone may manage them where yours cannot."],
+    ["Do I need to download a scanner app?","No. The camera, Google Lens and your gallery app cover scanning between them. Free third party scanner apps are often heavy with ads and ask for permissions they do not need."]
+   ] },
+ { id:"pay-upi-qr-with-credit-card", tag:"UPI payments", green:true, mins:6, cta:{ label:"Make your free UPI poster", nav:"upi" },
+   title:"Can you pay a UPI QR code with a credit card?",
+   excerpt:"Yes, with the right card: a RuPay credit card linked to a UPI app pays merchant QR codes, while personal QR codes are off limits. How it works, which apps, and the rules as of December 2026.",
+   body:"<p>The short answer is yes, but only in one specific setup, and the setup is where most of the confusion lives. As of December 2026, the only credit cards that can pay a UPI QR code are RuPay credit cards linked to a UPI app, and they can pay merchant QR codes only, never a personal code belonging to a friend or family member. If you have tried and the card simply did not appear as a payment option, one of those two conditions was missing. Here is the whole picture: what you need, how to link the card, how paying works at the counter, and what it means for the shop on the receiving end.</p>"
+   + "<h3>What you need before you start</h3>"
+   + "<ul><li><strong>A RuPay credit card.</strong> Only the RuPay network’s credit cards can be linked to UPI. A Visa, Mastercard or American Express credit card cannot be linked, however new it is. This is the single fact that explains most failed attempts.</li>"
+   + "<li><strong>A bank that offers the feature.</strong> Your card’s issuing bank must support RuPay credit cards on UPI, and not every RuPay card from every bank is eligible. The list of supporting banks has grown steadily since the feature launched, and it still changes.</li>"
+   + "<li><strong>A UPI app that supports it.</strong> BHIM, Google Pay, PhonePe and Paytm are among the apps that let you link a RuPay credit card, and many banks’ own apps do too. If your usual app does not show the option, another app may.</li>"
+   + "<li><strong>Your registered mobile number, in the phone.</strong> The app finds your card through the mobile number registered with the bank, and the SIM for that number generally needs to be in the phone you are setting up, as with any UPI registration.</li></ul>"
+   + "<h3>How to link your RuPay credit card to a UPI app</h3>"
+   + "<p>The exact menu names differ a little between apps, and they move around with updates, but the flow is the same everywhere:</p>"
+   + "<ul><li><strong>Open the app’s profile or payment methods section</strong> and choose the option to add a RuPay credit card.</li>"
+   + "<li><strong>Pick your bank.</strong> The app fetches the RuPay credit card registered against your mobile number.</li>"
+   + "<li><strong>Verify the card,</strong> with an OTP or the card details the app asks for, such as the last digits and the expiry date.</li>"
+   + "<li><strong>Set a UPI PIN for the card.</strong> This PIN belongs to the card on UPI and is separate from your card’s ATM PIN and from the UPI PIN of your bank account. You will use it to approve card payments.</li></ul>"
+   + "<p>Linking is a one-time job per card per app, and there is no charge for linking or for paying; NPCI, which runs UPI, states that customers are not charged for using a RuPay credit card on UPI.</p>"
+   + "<h3>How paying works at the counter</h3>"
+   + "<p>Once the card is linked, paying feels like any other UPI payment with one extra choice in the middle. Scan the shop’s QR code as usual. Enter the amount if it is not already filled in, and check the merchant name, the same habit that protects you with any UPI payment. When the app asks which account to pay from, choose the linked credit card instead of your bank account. Approve with the UPI PIN you set for the card. The money reaches the shop exactly as a UPI payment does, instantly, but the amount is charged to your credit card: it appears on your card bill, counts against your card’s credit limit, and is repaid when you pay the bill, under your card’s normal interest and grace period rules.</p>"
+   + "<h3>Merchant QR yes, personal QR no</h3>"
+   + "<p>This is the rule that surprises people. A credit card on UPI works only for payments to merchants, the payments the system calls person-to-merchant. It cannot send money to a person: not to a friend’s personal QR, not to a family member’s UPI ID, not to your own other account. If you scan a personal code, the credit card simply does not appear among the payment options, by design rather than by error. The same design blocks a few other uses: NPCI's rules also rule out cash withdrawal, card to card payments, and payments to small vendors who collect on a personal style UPI ID rather than a registered merchant account. Some merchant categories are also restricted by the card networks and banks, so an occasional merchant payment may be declined even with everything set up correctly. The logic is simple: a credit card is borrowed money, and the system allows borrowing to buy things from businesses, not to move cash-like value between people.</p>"
+   + "<h3>Charges, limits and reward points</h3>"
+   + "<p>For you as the payer, paying costs nothing extra as a UPI charge; the spend is an ordinary credit card transaction wearing UPI’s clothes. Three consequences follow. First, the amount sits on your card bill, so if you do not pay the bill in full, your card’s normal interest applies to it like any other spend. Second, UPI’s own transaction limits apply on top of your card limit, so a very large payment can fail on the UPI side even when the card has room; the exact limits depend on the category of payment and your bank. Third, reward points and cashback follow your card’s own rules, which vary by bank: many issuers award points on UPI card spends, some cap them or exclude certain categories, and the terms change often enough that your own card’s latest terms are the only reliable source. On the shop’s side, merchants can be charged a fee on larger credit-card-on-UPI payments, which is why a small number of shops prefer payments that come from a bank account; small merchants are protected from that fee on small payments under NPCI’s rules. If a shop asks you to pay from your bank account instead, this fee is usually the reason, and it is a legitimate one.</p>"
+   + "<h3>For shop owners: what this means for your QR</h3>"
+   + "<p>If customers ask whether they can pay your code by card, the answer depends on what kind of code yours is. A merchant QR, the kind issued against a business or merchant account by your bank or payment provider, can accept payments from linked RuPay credit cards when the customer’s app offers the card. A personal UPI QR, made from a personal account’s UPI ID, cannot; card payments to it are blocked by the same person-to-person rule. If card-paying customers matter to your business, ask your bank or payment provider for a merchant QR rather than relying on a personal one. The code you print from our <a href='/qr/upi/'>UPI QR code generator</a> carries the UPI ID you enter, so enter the ID of your merchant account if you have one. And whichever kind you use, the rule from our guide to <a href='/guides/how-upi-qr-works/'>how UPI QR payments work</a> still decides whether the payment is real: the name your app shows after a scan is the account the money will reach.</p>"
+   + "<h3>The honest summary</h3>"
+   + "<p>Paying a UPI QR with a credit card is real, useful and narrower than the headlines suggest: RuPay credit cards only, merchant codes only, through apps and banks that support it, with the spend landing on your card bill like any other card purchase. Within those lines it is genuinely handy, one less reason to carry the card itself, and reward points on spends that used to earn none. Outside those lines, a Visa card, a personal code, a wallet load, it does not merely fail sometimes; it is designed not to work. Rules in this area change as NPCI and the banks extend the feature, and details vary by bank and by app, so treat this page as the position as of December 2026 and check your own app for the final word on your card.</p>",
+   faqs:[
+    ["Can I pay any UPI QR code with a credit card?","No. Only merchant QR codes accept it, and only with a RuPay credit card linked to a UPI app. Personal QR codes and person to person payments cannot be paid from a credit card on UPI."],
+    ["Which credit cards can be linked to UPI?","RuPay credit cards only, as of December 2026. Visa, Mastercard and American Express credit cards cannot be linked. Your bank must also offer the feature, and not every RuPay card variant is eligible."],
+    ["Which apps support paying a UPI QR with a credit card?","BHIM, Google Pay, PhonePe and Paytm are among the apps that support linking a RuPay credit card, and many bank apps do too. The list changes over time, so check inside your own app under its payment methods."],
+    ["Does paying by credit card on UPI cost extra?","Linking and paying carry no extra charge for the customer. The amount is a normal credit card spend: it appears on your card bill, counts against your card limit, and follows your card’s interest and reward rules, which vary by bank."]
+   ],
+   howto:{ name:"How to link a RuPay credit card to a UPI app", steps:[
+    ["Open your UPI app’s payment methods","In BHIM, Google Pay, PhonePe, Paytm or your bank’s app, find the option to add a RuPay credit card."],
+    ["Pick your bank and card","Choose the issuing bank; the app finds the RuPay credit card registered to your mobile number."],
+    ["Verify and set a UPI PIN for the card","Verify with the OTP or card details the app asks for, then create a separate UPI PIN for card payments."],
+    ["Pay a merchant QR","Scan the shop’s QR code, choose the credit card as the payment source, and approve with the card’s UPI PIN."]
+   ] } }
 ];
 function blogCardHtml(a){
   return '<a class="blog-card" href="/guides/'+a.id+'/" data-article="'+a.id+'"><span class="tag'+(a.green?" green":"")+'">'+a.tag+'</span><h3>'+a.title+'</h3><p>'+a.excerpt+'</p><span class="read-link">Read guide · '+a.mins+' min read →</span></a>';
@@ -2726,7 +2918,7 @@ function openArticle(id){
   var tag = $('artTag'); tag.textContent = a.tag; tag.className = "tag" + (a.green ? " green" : "");
   $('artTitle').textContent = a.title;
   $('artMeta').textContent = a.mins + " min read · " + SITE_CONFIG.siteName + " knowledge base";
-  $('artBody').innerHTML = a.body;
+  $('artBody').innerHTML = a.body + (typeof articleFaqHtml==="function" ? articleFaqHtml(a) : "");
   var cta = $('artCta'); cta.innerHTML = "";
   var b = document.createElement('a'); var _cp={home:"/",upi:"/upi-poster/",linkpage:"/one-qr/",pricing:"/pricing/",blog:"/guides/"}; b.href = _cp[a.cta.nav]||"/"; b.className = "btn btn-primary"; b.textContent = a.cta.label;
   b.addEventListener('click', function(){ showView(a.cta.nav); });
@@ -2841,8 +3033,31 @@ renderAbout = function(cat){
   var ex = TOOL_EXTRA[cat.id];
   if(!ex){ _origRenderAbout(cat); return; }
   $('aboutToolTitle').textContent = "About the " + cat.label.toLowerCase() + " QR code";
-  $('aboutTool').innerHTML = "<p>"+ex.intro+"</p><p>"+cat.hint+" This generator builds the code on your own device: nothing you type is uploaded, and the downloaded PNG is a static QR, it carries its destination inside its own pattern, never expires, and never depends on this website staying online.</p><p>Before printing in quantity, print one copy and scan it with two different phones, following it all the way to the destination. Keep the code dark on a light, plain background, keep its white border intact, and print it at least 2.5 cm wide for close-up scanning, bigger when people scan from further away.</p>";
+  $('aboutTool').innerHTML = "<p>"+ex.intro+"</p><p>"+cat.hint+" This generator builds the code on your own device: nothing you type is uploaded, and the downloaded PNG is a static QR, it carries its destination inside its own pattern, never expires, and never depends on this website staying online.</p><p>Before printing in quantity, print one copy and scan it with two different phones, following it all the way to the destination. Keep the code dark on a light, plain background, keep its white border intact, and print it at least 2.5 cm wide for close-up scanning, bigger when people scan from further away.</p>" + toolGuidesHtml(cat);
 };
+/* ---- Matching guides per tool page (real links both ways) ---- */
+var TOOL_GUIDES = {
+ "upi":["how-upi-qr-works","make-upi-qr-for-shop","pay-upi-qr-with-credit-card"],
+ "google-review":["google-review-qr"],
+ "url":["how-to-scan-qr","scan-qr-on-same-phone"],
+ "whatsapp":["whatsapp-qr-guide"],
+ "menu":["restaurant-menu-qr"],
+ "maps":["location-qr-code"],
+ "wifi":["wifi-qr-for-guests"],
+ "vcard":["visiting-card-qr"],
+ "calendar":["wedding-event-qr"],
+ "instagram":["social-media-qr"],
+ "facebook":["social-media-qr"],
+ "youtube":["social-media-qr"],
+ "linkedin":["social-media-qr"]
+};
+function toolGuidesHtml(cat){
+  var ids = TOOL_GUIDES[cat.id]; if(!ids || typeof ARTICLES==="undefined") return "";
+  var byId = {}; ARTICLES.forEach(function(a){ byId[a.id] = a; });
+  var links = ids.filter(function(id){ return byId[id]; }).map(function(id){ return '<a href="/guides/'+id+'/">'+byId[id].title+'</a>'; });
+  if(!links.length) return "";
+  return "<p><strong>Guides for this code:</strong> "+links.join(" · ")+"</p>";
+}
 /* ---- Hindi pages for the top three tools (routes hi/qr/<id>) ----
    Same generator, same fields and downloads as the English tool page; only the
    page copy (heading, intro, labels, help, steps, FAQs) is Hindi. SK_HI holds
@@ -3498,6 +3713,67 @@ function setAlternates(route){
     document.head.appendChild(l);
   });
 }
+/* ---- FAQ & HowTo labels (JSON-LD) for tool pages and guides ----
+   Built from the same FAQ and step content the pages already show, so the
+   labels always match what a reader sees. Injected at runtime for the app
+   view and baked into the published pages through the route manifest. */
+function articleFaqHtml(a){
+  if(!a || !a.faqs) return "";
+  return "<h3>Questions people ask</h3>" + a.faqs.map(function(f){ return "<p><strong>"+f[0]+"</strong><br>"+f[1]+"</p>"; }).join("");
+}
+function skArticleById(id){ var a = null; ARTICLES.forEach(function(x){ if(x.id===id) a = x; }); return a; }
+function skFaqPage(faqs){
+  return { "@type":"FAQPage", "mainEntity": faqs.map(function(f){ return { "@type":"Question", "name":f[0], "acceptedAnswer":{ "@type":"Answer", "text":f[1] } }; }) };
+}
+function skHowTo(name, steps){
+  return { "@type":"HowTo", "name":name, "step": steps.map(function(s, i){ return { "@type":"HowToStep", "position":i+1, "name":s[0], "text":s[1] }; }) };
+}
+function schemaForRoute(route){
+  var out = [];
+  if(!route) return out;
+  if(route.indexOf("hi/qr/")===0){
+    var hp = HINDI_TOOLS[route.slice(6)]; if(!hp) return out;
+    if(hp.faqs) out.push(skFaqPage(hp.faqs));
+    if(hp.steps) out.push(skHowTo(hp.howtoTitle || hp.h1, hp.steps));
+    return out;
+  }
+  if(route.indexOf("qr/")===0){
+    var cat = catById(route.slice(3)); if(!cat) return out;
+    var ex = TOOL_EXTRA[cat.id];
+    if(ex && ex.faqs) out.push(skFaqPage(ex.faqs));
+    out.push(skHowTo("How to make a " + cat.label.toLowerCase() + " QR code", [
+      ["Fill in the details", cat.hint],
+      ["Style it and check the scan badge", "Pick colours, a dot style and an optional logo. Keep the green scan-safe badge, it means the contrast and layout are safe for phone cameras."],
+      ["Download and use it", "Download the PNG, then print or share it. Test-scan the final version once before you print in bulk."]
+    ]));
+    return out;
+  }
+  if(route.indexOf("guides/")===0){
+    var a = skArticleById(route.slice(7)); if(!a) return out;
+    if(a.faqs) out.push(skFaqPage(a.faqs));
+    if(a.howto) out.push(skHowTo(a.howto.name, a.howto.steps));
+    return out;
+  }
+  return out;
+}
+function applySchema(route){ return; /* build emits JSON-LD in head; runtime copy off to avoid duplicates */
+  var old = document.getElementById('sk-jsonld'); if(old) old.parentNode.removeChild(old);
+  var items = schemaForRoute(route);
+  if(!items.length) return;
+  var graph = items.length===1
+    ? Object.assign({ "@context":"https://schema.org" }, items[0])
+    : { "@context":"https://schema.org", "@graph": items };
+  var s = document.createElement('script');
+  s.type = "application/ld+json"; s.id = "sk-jsonld";
+  s.textContent = JSON.stringify(graph);
+  document.head.appendChild(s);
+}
+function schemaScriptTags(route){
+  return schemaForRoute(route).map(function(it){
+    var o = { "@context":"https://schema.org" }; for(var k in it) o[k] = it[k];
+    return '<script type="application/ld+json">' + JSON.stringify(o).replace(/<\//g, "<\\/") + '<\/script>';
+  }).join("");
+}
 /* ---- Titles & descriptions per page ---- */
 function setPageMeta(title, desc){
   document.title = title;
@@ -3518,7 +3794,7 @@ function metaForRoute(route){
   if(typeof LEGAL!=="undefined" && LEGAL[route]) return { title:LEGAL[route].title+" | ScanKnot", desc:(LEGAL[route].body.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim().slice(0,152)+"...") };
   return { title:"ScanKnot: Free QR Code Generator", desc:"Free QR codes for links, WhatsApp, UPI payments, Wi-Fi and more. No signup." };
 }
-function applyMeta(route){ var mm = metaForRoute(route); setPageMeta(mm.title, mm.desc); setAlternates(route); document.documentElement.lang = (route==="hi" || route.indexOf("hi/")===0) ? "hi" : "en"; updateLangToggle(route); applyChrome(route==="hi" || route.indexOf("hi/")===0); }
+function applyMeta(route){ var mm = metaForRoute(route); setPageMeta(mm.title, mm.desc); applySchema(route); setAlternates(route); document.documentElement.lang = (route==="hi" || route.indexOf("hi/")===0) ? "hi" : "en"; updateLangToggle(route); applyChrome(route==="hi" || route.indexOf("hi/")===0); }
 /* ---- Navigation by route ---- */
 function navigateRoute(route){
   if(!route) route = "home";
@@ -3568,20 +3844,21 @@ document.addEventListener('click', function(e){
     var h = "<h1>"+cat.h1+"</h1><p>"+(ex?ex.intro:cat.hint)+"</p>";
     h += "<h2>How to make a "+cat.label.toLowerCase()+" QR code</h2><ol><li>Fill in the details: "+cat.hint+"</li><li>Style it and check the scan badge under the preview.</li><li>Download the PNG and test-scan the printed copy before printing in bulk.</li></ol>";
     if(ex) h += "<h2>Questions, answered</h2>" + ex.faqs.map(function(f){ return "<h3>"+f[0]+"</h3><p>"+f[1]+"</p>"; }).join("");
-    return h;
+    h += toolGuidesHtml(cat);
+    return h + schemaScriptTags("qr/"+cat.id);
   }
   var home = metaForRoute("home");
   pages.push({ route:"home", path:"/", title:home.title, description:home.desc, html:"<h1>Free QR Code Generator</h1><p>"+SITE_CONFIG.tagline+" Pick from 18 QR types, UPI payment, WhatsApp chat, Google reviews, menus, Wi-Fi, contact cards and more, or make a printable UPI poster.</p>", alternates:altForHome() });
   var hm = metaForRoute("hi"); pages.push({ route:"hi", path:"/hi/", title:hm.title, description:hm.desc, html:'<div lang="hi"><h1>Free QR Code Generator</h1><p>'+HINDI_HOME_INTRO+'</p></div>', alternates:altForHome() });
   CATEGORIES.forEach(function(cat){ if(cat.linkpage) return; var mm = metaForRoute("qr/"+cat.id); pages.push({ route:"qr/"+cat.id, path:routeToPath("qr/"+cat.id), title:mm.title, description:mm.desc, html:toolHtml(cat) }); });
-  Object.keys(HINDI_TOOLS).forEach(function(id){ var mm = metaForRoute("hi/qr/"+id); pages.push({ route:"hi/qr/"+id, path:routeToPath("hi/qr/"+id), title:mm.title, description:mm.desc, html:hindiToolHtml(id), alternates:altFor(id) }); });
+  Object.keys(HINDI_TOOLS).forEach(function(id){ var mm = metaForRoute("hi/qr/"+id); pages.push({ route:"hi/qr/"+id, path:routeToPath("hi/qr/"+id), title:mm.title, description:mm.desc, html:hindiToolHtml(id) + schemaScriptTags("hi/qr/"+id), alternates:altFor(id) }); });
   pages.forEach(function(p){ if(p.route.indexOf("qr/")===0 && SK_PAIR_IDS[p.route.slice(3)]) p.alternates = altFor(p.route.slice(3)); });
   var up = metaForRoute("upi-poster"); pages.push({ route:"upi-poster", path:"/upi-poster/", title:up.title, description:up.desc, html:"<h1>UPI QR Code Generator: with printable poster</h1><p>Make a payment QR with your name on it, then print it as a sticker, counter card, poster or table stand for your shop. Downloads export at 300 DPI at the exact paper size, with the heading in English or nine regional languages. Scan your own poster once and check the payee name before putting it out.</p>" });
   var lp = metaForRoute("linkpage"); pages.push({ route:"linkpage", path:"/one-qr/", title:lp.title, description:lp.desc, html:"<h1>One QR for All Your Links</h1><p>One QR, one clean mobile page: Pay with UPI, WhatsApp, directions, menu, reviews and more. This is the paid product, the builder is a free preview, publishing is part of the Pro plan, and payments are not connected yet.</p>" });
   pages.push({ route:"p", path:"/p/", title:"ScanKnot Page", description:"A shop page on ScanKnot with pay, WhatsApp, directions, menu and review buttons behind one QR code.", html:"<h1>ScanKnot Page</h1><p>A hosted shop page on ScanKnot. One QR opens the page, where customers can pay with UPI, chat on WhatsApp, get directions, see the menu and leave a review.</p>" });
   var pr = metaForRoute("pricing"); pages.push({ route:"pricing", path:"/pricing/", title:pr.title, description:pr.desc, html:"<h1>Pricing: free forever, pay when you need more</h1><p>Every basic QR is free and never expires. Pro (₹149/month) and Business (₹499/month) plans are coming soon and add editable smart QRs, the one-QR link page, scan analytics and print files. There is no checkout yet.</p>" });
   var gd = metaForRoute("guides"); pages.push({ route:"guides", path:"/guides/", title:gd.title, description:gd.desc, html:"<h1>QR guides &amp; knowledge base</h1><p>Practical reading for shop owners and anyone printing a QR code.</p><ul>"+ARTICLES.map(function(a){ return "<li><a href=\"/guides/"+a.id+"/\">"+a.title+"</a>: "+a.excerpt+"</li>"; }).join("")+"</ul>" });
-  ARTICLES.forEach(function(a){ var mm = metaForRoute("guides/"+a.id); pages.push({ route:"guides/"+a.id, path:routeToPath("guides/"+a.id), title:mm.title, description:mm.desc, html:"<h1>"+a.title+"</h1>"+a.body }); });
+  ARTICLES.forEach(function(a){ var mm = metaForRoute("guides/"+a.id); pages.push({ route:"guides/"+a.id, path:routeToPath("guides/"+a.id), title:mm.title, description:mm.desc, html:"<h1>"+a.title+"</h1>"+a.body+articleFaqHtml(a)+schemaScriptTags("guides/"+a.id) }); });
   Object.keys(LEGAL).forEach(function(k){ var mm = metaForRoute(k); pages.push({ route:k, path:routeToPath(k), title:mm.title, description:mm.desc, html:"<h1>"+LEGAL[k].title+"</h1>"+LEGAL[k].body }); });
   var el = document.getElementById('sk-routes');
   if(el) el.textContent = JSON.stringify(pages);
@@ -3862,7 +4139,7 @@ function skHostedButtons(d){
   var btns = [];
   function on(v){ return v !== false; }
   if(on(t.pay) && d.upiId && d.payee && /^[A-Za-z0-9._-]{2,64}@[A-Za-z]{2,64}$/.test(d.upiId)){
-    btns.push({ label: "Pay with UPI", href: buildUpiPayload(d.upiId, d.payee, "", ""), cls: "hosted-btn green" });
+    btns.push({ label: "Pay with UPI", href: buildUpiPayload(d.upiId, d.payee, "", ""), cls: "hosted-btn green", pay: true });
   }
   if(on(t.wa) && d.waNum){
     var wa = "https://wa.me/" + String(d.waCc || "91").replace(/[^\d]/g, "") + String(d.waNum).replace(/[^\d]/g, "");
@@ -3890,6 +4167,75 @@ function skHostedButtons(d){
   }
   return btns;
 }
+/* Pay button behaviour: phones open the UPI app directly; computers (where a
+   upi:// link does nothing) get a scannable QR instead. Phones also get a
+   small "Show QR instead" link as a safety net. Detection is a best guess
+   from the user agent plus touch/screen signals, and the QR fallback means
+   a wrong guess never leaves the customer stuck. */
+function skIsPhone(){
+  var ua = navigator.userAgent || "";
+  if(/iPhone|iPod|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(ua)) return true;
+  if(/Android/i.test(ua)) return /Mobile/i.test(ua);
+  if(window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(window.screen.width || 9999, window.screen.height || 9999) <= 480) return true;
+  return false;
+}
+function skDrawPayQr(canvas, payload){
+  try{
+    var qr = makeQrObj(payload, "M");
+    var count = qr.getModuleCount(), quiet = 4, total = count + quiet * 2;
+    var size = 264, cell = size / total;
+    canvas.width = size; canvas.height = size;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#000000";
+    for(var r = 0; r < count; r++) for(var c = 0; c < count; c++){
+      if(qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+    }
+  }catch(e){ /* leave the panel blank rather than break the page */ }
+}
+function skPayExtras(host, a, b, d){
+  var panel = document.createElement('div');
+  panel.className = "hosted-payqr";
+  var cv = document.createElement('canvas');
+  cv.setAttribute('role', 'img');
+  cv.setAttribute('aria-label', 'UPI QR code for ' + (d.payee || 'this shop'));
+  panel.appendChild(cv);
+  var t = document.createElement('p'); t.className = "pq-title"; t.textContent = "Scan with any UPI app";
+  panel.appendChild(t);
+  var s = document.createElement('p'); s.className = "pq-sub";
+  s.textContent = "Paying " + (d.payee || "") + ". Point your phone camera or UPI app at the code.";
+  panel.appendChild(s);
+  var idp = document.createElement('p'); idp.className = "pq-id"; idp.textContent = d.upiId || "";
+  panel.appendChild(idp);
+  host.appendChild(panel);
+  var drawn = false;
+  function toggle(force){
+    var show = typeof force === "boolean" ? force : !panel.classList.contains('show');
+    if(show && !drawn){ skDrawPayQr(cv, b.href); drawn = true; }
+    panel.classList.toggle('show', show);
+    a.setAttribute('aria-expanded', show ? "true" : "false");
+    return show;
+  }
+  if(skIsPhone()){
+    /* Button keeps its upi:// href; add the safety-net link under it. */
+    var link = document.createElement('button');
+    link.type = "button"; link.className = "hosted-qr-link"; link.textContent = "Show QR instead";
+    link.setAttribute('aria-expanded', "false");
+    link.addEventListener('click', function(){
+      var now = toggle();
+      link.textContent = now ? "Hide QR" : "Show QR instead";
+      link.setAttribute('aria-expanded', now ? "true" : "false");
+    });
+    host.appendChild(link);
+  } else {
+    /* Desktop: the upi:// link cannot open anything, so the button reveals the QR. */
+    a.setAttribute('aria-expanded', "false");
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      toggle();
+    });
+  }
+}
 function skRenderHosted(d){
   $('hostedName').textContent = d.name || "Shop";
   var tg = $('hostedTagline');
@@ -3902,6 +4248,7 @@ function skRenderHosted(d){
     a.className = b.cls; a.href = b.href; a.textContent = b.label;
     if(/^https:/i.test(b.href)){ a.target = "_blank"; a.rel = "noopener"; }
     host.appendChild(a);
+    if(b.pay) skPayExtras(host, a, b, d);
   });
   if(!btns.length){
     var p = document.createElement('p'); p.className = "hosted-tag";
