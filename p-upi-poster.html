@@ -1508,11 +1508,15 @@ updateLinkPage();
     if(!el || !el.getClientRects || !el.getClientRects().length) return false;
     return el.getBoundingClientRect().top < (window.innerHeight || document.documentElement.clientHeight);
   }
+  function passed(el){ /* laid out and fully scrolled above the screen */
+    if(!el || !el.getClientRects || !el.getClientRects().length) return false;
+    return el.getBoundingClientRect().bottom <= 0;
+  }
   function isActive(id){ var v = $(id); return !!(v && v.classList.contains('active')); }
   function update(){
     var home = isActive('view-home'), upi = !home && isActive('view-upi'), hide = true;
-    if(home) hide = onScreen($('catGroups')) || reached($('downloadBtn'));
-    else if(upi) hide = reached($('posterDownloadBtn'));
+    if(home) hide = !passed($('catGroups')) || reached($('downloadBtn'));
+    else if(upi) hide = !((window.pageYOffset || document.documentElement.scrollTop || 0) > 80) || reached($('posterDownloadBtn'));
     bar.classList.toggle('bar-hidden', hide);
     var u = $('stickyUpiBtn'); if(u) u.style.display = upi ? 'none' : '';
   }
@@ -1521,11 +1525,9 @@ updateLinkPage();
   window.addEventListener('scroll', later, { passive:true });
   window.addEventListener('resize', later);
   window.addEventListener('orientationchange', later);
-  window.addEventListener('load', later);
   document.addEventListener('click', later);
   document.addEventListener('input', later);
-  window.skBarUpdate = update;
-  update();
+  window.skBarUpdate = update; /* no update at boot: the bar stays hidden until the visitor scrolls */
 })();
 </script>
 <script>
