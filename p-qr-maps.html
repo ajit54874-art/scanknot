@@ -400,6 +400,32 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 .sk-check li{padding-left:30px;position:relative;margin:8px 0}
 .sk-check li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
 @media(max-width:640px){.sk-table{font-size:14px}.sk-table th,.sk-table td{padding:9px}}
+.sk-showcase{background:linear-gradient(120deg,#1E1B6B,#3730A3 55%,#14532D);color:#fff;padding:18px 16px 20px}
+.sk-showcase-in{max-width:1080px;margin:0 auto}
+.sk-showcase-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.sk-showcase h2{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:0 0 6px;color:#fff}
+.sk-showcase-top p{margin:0;color:#E0E7FF;font-size:16px;max-width:680px}
+.sk-showcase-cta{flex:0 0 auto;background:#fff;color:#2A2478;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
+.sk-use-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sk-use-card{min-width:0;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#0F172A;box-shadow:0 10px 28px rgba(2,6,23,.25)}
+.sk-use-card img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F1F5F9;display:block}
+.sk-use-card b{display:block;padding:10px 12px 2px;font-size:16px}
+.sk-use-card span{display:block;padding:0 12px 12px;color:#475569;font-size:14px;line-height:1.35}
+.sk-step-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sk-step-mini{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 12px 8px 8px;color:#fff;text-decoration:none}
+.sk-step-mini img{width:64px;height:48px;object-fit:contain;background:#F1F5F9;border-radius:9px;display:block;flex:0 0 auto}
+.sk-step-mini b{display:block;font-size:15px}.sk-step-mini span{display:block;color:#E0E7FF;font-size:13px;line-height:1.3}
+.sk-guides-home{max-width:1080px;margin:0 auto;padding:38px 16px 46px;color:#0F172A}
+.sk-guides-home h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-guides-home>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:760px}
+.sk-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-guide-card{min-width:0;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;box-shadow:0 6px 22px rgba(15,23,42,.07)}
+.sk-guide-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F1F5F9;display:block}
+.sk-guide-card b{display:block;font-size:18px;line-height:1.3;padding:14px 16px 4px}
+.sk-guide-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 16px 8px}
+.sk-guide-card em{display:block;color:#3730A3;font-style:normal;font-weight:800;padding:0 16px 16px}
+@media(max-width:820px){.sk-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-step-strip{grid-template-columns:1fr}.sk-showcase-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.sk-showcase{padding:16px 12px 18px}.sk-use-card img{height:auto}.sk-guide-grid{grid-template-columns:1fr}.sk-showcase-cta{width:100%;text-align:center;box-sizing:border-box}}
 .sk-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sk-preset{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #E2E8F0;background:#fff;border-radius:999px;padding:7px 13px 7px 8px;font:600 13px system-ui,sans-serif;color:#0F172A;cursor:pointer;min-height:40px}
 .sk-preset:hover{border-color:#3730A3}
@@ -422,6 +448,57 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 #sk-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E2E8F0}
 #sk-chat-input{flex:1;border:1px solid #CBD5E1;border-radius:12px;padding:11px;font-size:15px;min-width:0}
 #sk-chat-send{background:#16A34A;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+
+/* Colourful pages, 24 Dec 2026 */
+body{background:linear-gradient(180deg,#EEECFB 0,#F8FAFF 340px,#fff 720px)}
+header.site{box-shadow:0 6px 24px rgba(55,48,163,.12);border-bottom:3px solid #16A34A}
+.main-nav a{border-radius:999px;font-weight:700}
+.main-nav a:nth-child(1){background:#EEECFB;color:#3730A3}.main-nav a:nth-child(2){background:#E7F6EC;color:#14532D}
+.main-nav a:nth-child(3){background:#FFF4E5;color:#9A3412}.main-nav a:nth-child(4){background:#FDF2F8;color:#9D174D}
+.main-nav a:nth-child(5){background:#ECFEFF;color:#155E75}
+.hero h1,.article h1{background:linear-gradient(90deg,#2A2478,#7C3AED 55%,#15803D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel,.feature-card,.price-card,.blog-card,.step,.faq details{border-top:5px solid #3730A3;box-shadow:0 12px 30px rgba(55,48,163,.10)}
+.panel:nth-of-type(even),.step:nth-child(2),.price-card:nth-child(2),.blog-card:nth-child(3n+2){border-top-color:#16A34A}
+.step:nth-child(3),.price-card:nth-child(3),.blog-card:nth-child(3n){border-top-color:#F59E0B}
+.price-card.featured{background:linear-gradient(160deg,#EEECFB,#E7F6EC)}
+.block h2,.article-body h3,.legal-body h2{position:relative;padding-left:16px}
+.block h2:before,.article-body h3:before,.legal-body h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;border-radius:99px;background:linear-gradient(#3730A3,#16A34A)}
+.btn-primary{background:linear-gradient(90deg,#3730A3,#7C3AED)}
+.btn-green{background:linear-gradient(90deg,#15803D,#16A34A)}
+.btn-soft{background:#EEECFB;color:#2A2478;border-color:#C7D2FE;font-weight:700}
+.stat strong{color:#3730A3}.stat:nth-child(2) strong{color:#15803D}.stat:nth-child(3) strong{color:#D97706}.stat:nth-child(4) strong{color:#DB2777}
+.article,.legal-body{background:#fff;border:1px solid #E2E8F0;border-top:6px solid #16A34A;border-radius:20px;padding:26px;box-shadow:0 14px 34px rgba(15,23,42,.08)}
+footer.site{background:linear-gradient(135deg,#1E1B6B,#14532D);color:#fff;border-top:0}
+footer.site h4{color:#fff}footer.site li a,footer.site .footer-note{color:#E0E7FF}footer.site li a:hover{color:#fff;text-decoration:underline}
+.sk-band{color:#fff;padding:22px 16px 24px}
+.sk-band-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:22px;align-items:center}
+.sk-kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.sk-band-title{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;margin:12px 0 8px}
+.sk-band p{margin:0;color:#F1F5F9;font-size:17px;max-width:720px}
+.sk-band-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-band-chips span{background:#fff;color:#1E293B;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
+.sk-band-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(2,6,23,.28)}
+.sk-band-img img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F8FAFC;border-radius:14px;display:block}
+.sk-band-img.wide img{aspect-ratio:16/9}
+.sk-colour-sec{max-width:1080px;margin:0 auto;padding:42px 16px 10px;color:#0F172A}
+.sk-colour-sec h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-colour-sec>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:780px}
+.sk-colour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-colour-card{min-width:0;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 10px 28px rgba(15,23,42,.09)}
+.sk-colour-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F8FAFC;display:block}
+.sk-colour-card b{display:block;font-size:18px;padding:15px 17px 4px;line-height:1.3}
+.sk-colour-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 17px 8px}
+.sk-colour-card em{display:block;font-style:normal;font-weight:900;padding:0 17px 17px}
+.sk-colour-card.c1{border-top:7px solid #3730A3}.sk-colour-card.c1 em{color:#3730A3}
+.sk-colour-card.c2{border-top:7px solid #16A34A}.sk-colour-card.c2 em{color:#15803D}
+.sk-colour-card.c3{border-top:7px solid #F59E0B}.sk-colour-card.c3 em{color:#B45309}
+.sk-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.sk-trust-strip div{border-radius:16px;padding:16px;font-weight:900}
+.sk-trust-strip span{display:block;font-weight:500;color:#334155;font-size:14px;margin-top:4px;line-height:1.4}
+.sk-trust-strip div:nth-child(1){background:#EEECFB}.sk-trust-strip div:nth-child(2){background:#E7F6EC}
+.sk-trust-strip div:nth-child(3){background:#FFF4E5}.sk-trust-strip div:nth-child(4){background:#FDF2F8}
+@media(max-width:820px){.sk-band-in{grid-template-columns:1fr}.sk-band-img{max-width:520px}.sk-colour-grid{grid-template-columns:1fr}.sk-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.article,.legal-body{padding:20px}}
+@media(max-width:520px){.sk-band{padding:18px 12px 20px}.sk-colour-sec{padding:34px 12px 6px}.sk-trust-strip{grid-template-columns:1fr}.main-nav a{padding:7px 9px}}
 @media(max-width:640px){#sk-chat-btn{bottom:92px}#sk-chat{bottom:148px;max-height:calc(100vh - 170px)}}
 </style>
 <meta property="og:image" content="https://scanknot.com/sk-hero.png" />
@@ -442,6 +519,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     </nav>
   </div>
 </header>
+<section class="sk-band" style="background:linear-gradient(120deg,#9A3412,#EA580C 55%,#F59E0B)" aria-label="Grow your business"><div class="sk-band-in"><div><span class="sk-kicker">Grow your business</span><div class="sk-band-title">Google Maps QR Code Generator: Location QR, Free, No Signup</div><p>A location QR opens your address or shop in Google Maps with directions ready. It removes the most common wayfinding failure: a correctly remembered nam...</p><div class="sk-band-chips"><span>Free to start</span><span>No signup</span><span>Made in your browser</span></div></div><div class="sk-band-img"><img src="/sk-use-review.png" alt="Google review QR code for happy customers" width="800" height="600" loading="eager" decoding="async"></div></div></section>
 
 <main>
 <div id="sk-static"><h1>Google Maps QR Code Generator: Location QR</h1><p>A location QR opens your address or shop in Google Maps with directions ready. It removes the most common wayfinding failure: a correctly remembered name for the wrong branch or street.</p><h2>How to make a location (google maps) QR code</h2><ol><li>Fill in the details: Type your address or shop name, or paste a Maps link. Scanning opens directions.</li><li>Style it and check the scan badge under the preview.</li><li>Download the PNG and test-scan the printed copy before printing in bulk.</li></ol><h2>Who this QR code is for</h2><p>This is for businesses and venues that people struggle to find in person. Think of a clinic inside a large complex, a tuition centre in a residential lane, a banquet hall on a highway service road, a workshop in an industrial estate, or a home bakery taking pickup orders. Indian addresses often rely on landmarks, and a customer may reach the right chowk but the wrong gate. A Maps QR on your visiting card, shop board, invoice, wedding invitation, or WhatsApp status image opens your exact location in Google Maps. The customer then taps Directions and follows the route, instead of calling you three times for guidance, without depending on a landmark that visitors may not know.</p><h2>A worked example</h2><p>Take a physiotherapy clinic in Lucknow, located on the second floor of a complex with two entrances. The owner opens Google Maps, finds the clinic listing, checks that the pin sits at the entrance patients should use, and copies the share link for that place. She pastes the link into this tool and prints the QR on appointment cards and on a board near the lift. A new patient scans the card at home, sees the clinic name and address in Maps, taps Directions, and chooses the car route. On arrival, the pin brings him to the correct gate, not the service lane behind the building. The owner tests the code once from a family member phone before printing two hundred cards, and confirms the route starts from the main road outside.</p><h2>Common mistakes to avoid</h2><p>The usual mistake is dropping a pin at the centre of a large building when visitors must enter from a side gate, a basement parking, or a different road. Place the pin where the person should actually arrive. Do not copy a link from a search result that shows a similarly named shop in another city. Check the business name, area, and pin code on the Maps page before you print. Avoid typing only a vague address like near bus stand, because Maps may guess the wrong spot. If you move premises, make a fresh QR and remove old cards, since the old code will keep sending people to the old place. Test the arrival point before printing visiting cards in bulk.</p><h2>Questions, answered</h2><h3>What should I type in the place field?</h3><p>Your shop name plus area and city works well, or paste a full Maps link if you already have one. Test the code to confirm the pin lands on your door.</p><h3>Does it give directions or just show the place?</h3><p>It opens the place in Maps, from where the visitor taps Directions. Their app then routes from their current location.</p><h3>We have two branches. One code or two?</h3><p>Two. Make one code per branch, labelled clearly, so nobody is routed across town to the wrong counter.</p><h3>Should I use my business listing link or a dropped pin?</h3><p>Use your business listing link if the listing is correct, because customers also see your name, hours, photos, and reviews. Use a dropped pin when there is no listing, or when the entrance is far from the building pin. Check the arrival point either way.</p><h3>Will the QR work for someone without the Google Maps app?</h3><p>Usually yes. On most phones the link opens the Maps app if it is installed, or the Maps website in the browser if it is not. The customer still needs internet access to load the map and directions, so the code alone cannot work fully offline.</p><p><strong>Guides for this code:</strong> <a href="/guides/location-qr-code/">A QR code for your location: directions that start with one scan</a></p><h2>Related QR types</h2><p><a href="/qr/url/">Website link QR</a> · <a href="/qr/app/">App download QR</a> · <a href="/qr/instagram/">Instagram QR</a> · <a href="/qr/facebook/">Facebook QR</a> · <a href="/qr/youtube/">YouTube QR</a> · <a href="/qr/linkedin/">LinkedIn QR</a></p><section><h2>Before you print this QR</h2><figure><img src="/sk-step-print.png" alt="Example QR code ready to test-scan before printing" width="800" height="600" loading="lazy" decoding="async"><figcaption>Print one test copy and scan it with two phones before printing in bulk.</figcaption></figure><ul class="sk-check"><li>Print at 2.5 cm wide or larger, dark code on a light background, with a white margin.</li><li>Test-scan with two different phones. An older camera is the real test.</li><li>Read what the QR contains on this page and confirm every digit and letter.</li><li>For payments, check the payee name in the UPI app before sharing the print.</li></ul><h3>Guides for this code</h3><ul><li><a href="/guides/location-qr-code/">Location QR code guide</a></li></ul><div class="sk-callout"><p><strong>Free and private.</strong> This QR is made in your browser. Nothing you type is uploaded, there is no signup and no watermark, and a static code never expires.</p></div></section></div><div class="view active" id="view-home">
@@ -623,6 +701,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<section class="sk-colour-sec" aria-label="More ways to use ScanKnot"><h2>More ways to use ScanKnot</h2><p>Colourful QR codes for payments, menus, reviews and guests, with guides that help every print scan first time.</p><div class="sk-colour-grid"><a class="sk-colour-card c1" href="/upi-poster/"><img src="/sk-use-shop.png" alt="UPI QR poster on a shop counter" width="1200" height="675" loading="lazy" decoding="async"><b>UPI poster for your counter</b><span>Print-ready shop poster at 300 DPI, in 10 languages.</span><em>Make a poster</em></a><a class="sk-colour-card c2" href="/qr/menu/"><img src="/sk-use-menu.png" alt="Menu QR code on a restaurant table" width="1200" height="675" loading="lazy" decoding="async"><b>Menu QR for every table</b><span>Link to your live menu and update prices without reprinting.</span><em>Make a menu QR</em></a><a class="sk-colour-card c3" href="/guides/"><img src="/sk-guide-scan-steps.png" alt="How to scan a QR code with a phone camera" width="1200" height="675" loading="lazy" decoding="async"><b>Guides that help QRs scan</b><span>Scanning, print size, UPI safety and design, in plain language.</span><em>Read the guides</em></a></div><div class="sk-trust-strip"><div>Made in your browser<span>What you type is not uploaded.</span></div><div>No signup<span>Free QRs with no watermark.</span></div><div>Colours and frames<span>Scan-safe presets, gradients and styles.</span></div><div>Test before printing<span>Scan one copy with two phones.</span></div></div></section>
 <footer class="site">
   <div class="wrap">
     <div class="footer-grid" id="footerGrid"><div><h4>Get paid &amp; contact</h4><ul><li><a href="/qr/upi/">UPI payment</a></li><li><a href="/qr/payment-link/">Payment link</a></li><li><a href="/qr/whatsapp/">WhatsApp chat</a></li><li><a href="/qr/phone/">Phone call</a></li><li><a href="/qr/vcard/">Contact card</a></li><li><a href="/qr/email/">Email</a></li></ul></div><div><h4>Grow &amp; social</h4><ul><li><a href="/qr/google-review/">Google review</a></li><li><a href="/qr/menu/">Menu</a></li><li><a href="/qr/maps/">Location</a></li><li><a href="/qr/url/">Website link</a></li><li><a href="/qr/app/">App download</a></li><li><a href="/qr/instagram/">Instagram</a></li><li><a href="/qr/facebook/">Facebook</a></li><li><a href="/qr/youtube/">YouTube</a></li><li><a href="/qr/linkedin/">LinkedIn</a></li></ul></div><div><h4>Handy &amp; tools</h4><ul><li><a href="/qr/whatsapp-group/">WhatsApp group</a></li><li><a href="/qr/wifi/">Wi-Fi</a></li><li><a href="/qr/calendar/">Calendar event</a></li><li><a href="/upi-poster/">UPI QR + poster</a></li><li><a href="/one-qr/">Link page: one QR</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides &amp; knowledge base</a></li><li><a href="/">Home</a></li></ul></div><div><h4>Company &amp; legal</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/refund/">Refund Policy</a></li><li><a href="/acceptable/">Acceptable Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/report/">Report a page</a></li></ul></div></div>

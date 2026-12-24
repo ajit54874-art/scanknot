@@ -400,6 +400,32 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 .sk-check li{padding-left:30px;position:relative;margin:8px 0}
 .sk-check li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
 @media(max-width:640px){.sk-table{font-size:14px}.sk-table th,.sk-table td{padding:9px}}
+.sk-showcase{background:linear-gradient(120deg,#1E1B6B,#3730A3 55%,#14532D);color:#fff;padding:18px 16px 20px}
+.sk-showcase-in{max-width:1080px;margin:0 auto}
+.sk-showcase-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.sk-showcase h2{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:0 0 6px;color:#fff}
+.sk-showcase-top p{margin:0;color:#E0E7FF;font-size:16px;max-width:680px}
+.sk-showcase-cta{flex:0 0 auto;background:#fff;color:#2A2478;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
+.sk-use-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sk-use-card{min-width:0;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#0F172A;box-shadow:0 10px 28px rgba(2,6,23,.25)}
+.sk-use-card img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F1F5F9;display:block}
+.sk-use-card b{display:block;padding:10px 12px 2px;font-size:16px}
+.sk-use-card span{display:block;padding:0 12px 12px;color:#475569;font-size:14px;line-height:1.35}
+.sk-step-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sk-step-mini{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 12px 8px 8px;color:#fff;text-decoration:none}
+.sk-step-mini img{width:64px;height:48px;object-fit:contain;background:#F1F5F9;border-radius:9px;display:block;flex:0 0 auto}
+.sk-step-mini b{display:block;font-size:15px}.sk-step-mini span{display:block;color:#E0E7FF;font-size:13px;line-height:1.3}
+.sk-guides-home{max-width:1080px;margin:0 auto;padding:38px 16px 46px;color:#0F172A}
+.sk-guides-home h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-guides-home>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:760px}
+.sk-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-guide-card{min-width:0;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;box-shadow:0 6px 22px rgba(15,23,42,.07)}
+.sk-guide-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F1F5F9;display:block}
+.sk-guide-card b{display:block;font-size:18px;line-height:1.3;padding:14px 16px 4px}
+.sk-guide-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 16px 8px}
+.sk-guide-card em{display:block;color:#3730A3;font-style:normal;font-weight:800;padding:0 16px 16px}
+@media(max-width:820px){.sk-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-step-strip{grid-template-columns:1fr}.sk-showcase-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.sk-showcase{padding:16px 12px 18px}.sk-use-card img{height:auto}.sk-guide-grid{grid-template-columns:1fr}.sk-showcase-cta{width:100%;text-align:center;box-sizing:border-box}}
 .sk-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sk-preset{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #E2E8F0;background:#fff;border-radius:999px;padding:7px 13px 7px 8px;font:600 13px system-ui,sans-serif;color:#0F172A;cursor:pointer;min-height:40px}
 .sk-preset:hover{border-color:#3730A3}
@@ -422,6 +448,57 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 #sk-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E2E8F0}
 #sk-chat-input{flex:1;border:1px solid #CBD5E1;border-radius:12px;padding:11px;font-size:15px;min-width:0}
 #sk-chat-send{background:#16A34A;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+
+/* Colourful pages, 24 Dec 2026 */
+body{background:linear-gradient(180deg,#EEECFB 0,#F8FAFF 340px,#fff 720px)}
+header.site{box-shadow:0 6px 24px rgba(55,48,163,.12);border-bottom:3px solid #16A34A}
+.main-nav a{border-radius:999px;font-weight:700}
+.main-nav a:nth-child(1){background:#EEECFB;color:#3730A3}.main-nav a:nth-child(2){background:#E7F6EC;color:#14532D}
+.main-nav a:nth-child(3){background:#FFF4E5;color:#9A3412}.main-nav a:nth-child(4){background:#FDF2F8;color:#9D174D}
+.main-nav a:nth-child(5){background:#ECFEFF;color:#155E75}
+.hero h1,.article h1{background:linear-gradient(90deg,#2A2478,#7C3AED 55%,#15803D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel,.feature-card,.price-card,.blog-card,.step,.faq details{border-top:5px solid #3730A3;box-shadow:0 12px 30px rgba(55,48,163,.10)}
+.panel:nth-of-type(even),.step:nth-child(2),.price-card:nth-child(2),.blog-card:nth-child(3n+2){border-top-color:#16A34A}
+.step:nth-child(3),.price-card:nth-child(3),.blog-card:nth-child(3n){border-top-color:#F59E0B}
+.price-card.featured{background:linear-gradient(160deg,#EEECFB,#E7F6EC)}
+.block h2,.article-body h3,.legal-body h2{position:relative;padding-left:16px}
+.block h2:before,.article-body h3:before,.legal-body h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;border-radius:99px;background:linear-gradient(#3730A3,#16A34A)}
+.btn-primary{background:linear-gradient(90deg,#3730A3,#7C3AED)}
+.btn-green{background:linear-gradient(90deg,#15803D,#16A34A)}
+.btn-soft{background:#EEECFB;color:#2A2478;border-color:#C7D2FE;font-weight:700}
+.stat strong{color:#3730A3}.stat:nth-child(2) strong{color:#15803D}.stat:nth-child(3) strong{color:#D97706}.stat:nth-child(4) strong{color:#DB2777}
+.article,.legal-body{background:#fff;border:1px solid #E2E8F0;border-top:6px solid #16A34A;border-radius:20px;padding:26px;box-shadow:0 14px 34px rgba(15,23,42,.08)}
+footer.site{background:linear-gradient(135deg,#1E1B6B,#14532D);color:#fff;border-top:0}
+footer.site h4{color:#fff}footer.site li a,footer.site .footer-note{color:#E0E7FF}footer.site li a:hover{color:#fff;text-decoration:underline}
+.sk-band{color:#fff;padding:22px 16px 24px}
+.sk-band-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:22px;align-items:center}
+.sk-kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.sk-band-title{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;margin:12px 0 8px}
+.sk-band p{margin:0;color:#F1F5F9;font-size:17px;max-width:720px}
+.sk-band-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-band-chips span{background:#fff;color:#1E293B;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
+.sk-band-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(2,6,23,.28)}
+.sk-band-img img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F8FAFC;border-radius:14px;display:block}
+.sk-band-img.wide img{aspect-ratio:16/9}
+.sk-colour-sec{max-width:1080px;margin:0 auto;padding:42px 16px 10px;color:#0F172A}
+.sk-colour-sec h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-colour-sec>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:780px}
+.sk-colour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-colour-card{min-width:0;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 10px 28px rgba(15,23,42,.09)}
+.sk-colour-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F8FAFC;display:block}
+.sk-colour-card b{display:block;font-size:18px;padding:15px 17px 4px;line-height:1.3}
+.sk-colour-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 17px 8px}
+.sk-colour-card em{display:block;font-style:normal;font-weight:900;padding:0 17px 17px}
+.sk-colour-card.c1{border-top:7px solid #3730A3}.sk-colour-card.c1 em{color:#3730A3}
+.sk-colour-card.c2{border-top:7px solid #16A34A}.sk-colour-card.c2 em{color:#15803D}
+.sk-colour-card.c3{border-top:7px solid #F59E0B}.sk-colour-card.c3 em{color:#B45309}
+.sk-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.sk-trust-strip div{border-radius:16px;padding:16px;font-weight:900}
+.sk-trust-strip span{display:block;font-weight:500;color:#334155;font-size:14px;margin-top:4px;line-height:1.4}
+.sk-trust-strip div:nth-child(1){background:#EEECFB}.sk-trust-strip div:nth-child(2){background:#E7F6EC}
+.sk-trust-strip div:nth-child(3){background:#FFF4E5}.sk-trust-strip div:nth-child(4){background:#FDF2F8}
+@media(max-width:820px){.sk-band-in{grid-template-columns:1fr}.sk-band-img{max-width:520px}.sk-colour-grid{grid-template-columns:1fr}.sk-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.article,.legal-body{padding:20px}}
+@media(max-width:520px){.sk-band{padding:18px 12px 20px}.sk-colour-sec{padding:34px 12px 6px}.sk-trust-strip{grid-template-columns:1fr}.main-nav a{padding:7px 9px}}
 @media(max-width:640px){#sk-chat-btn{bottom:92px}#sk-chat{bottom:148px;max-height:calc(100vh - 170px)}}
 </style>
 <meta property="og:image" content="https://scanknot.com/sk-hero.png" />
@@ -442,6 +519,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     </nav>
   </div>
 </header>
+<section class="sk-band" style="background:linear-gradient(120deg,#1E1B6B,#3730A3 55%,#7C3AED)" aria-label="Customers contact you"><div class="sk-band-in"><div><span class="sk-kicker">Customers contact you</span><div class="sk-band-title">vCard QR Code Generator: Contact Card, Free, No Signup</div><p>A contact card QR saves your name, phone, email, company and role straight into the phone's address book. It is the natural code for a visiting card, an...</p><div class="sk-band-chips"><span>Free to start</span><span>No signup</span><span>Made in your browser</span></div></div><div class="sk-band-img"><img src="/sk-step-design.png" alt="Design a QR code with colours and a frame" width="800" height="600" loading="eager" decoding="async"></div></div></section>
 
 <main>
 <div id="sk-static"><h1>vCard QR Code Generator: Contact Card</h1><p>A contact card QR saves your name, phone, email, company and role straight into the phone's address book. It is the natural code for a visiting card, an email signature or a name badge.</p><h2>How to make a contact card (vcard) QR code</h2><ol><li>Fill in the details: Scanning saves your contact to the phone.</li><li>Style it and check the scan badge under the preview.</li><li>Download the PNG and test-scan the printed copy before printing in bulk.</li></ol><h2>Who this QR code is for</h2><p>A vCard QR is for anyone who wants their contact details saved correctly in one scan. A sales person can print it on a visiting card instead of expecting people to type a name, phone, email, and address. A real estate agent, insurance adviser, consultant, photographer, wedding planner, or repair service owner can use it at meetings and exhibitions. A shop can add it to packaging so customers save the store number, address, and website together. Scanning shows the contact details and offers to save them to the phone address book. It is most useful when details are long or easy to spell wrong. That saved contact is easier to find later than a paper card kept in a drawer.</p><h2>A worked example</h2><p>Kavita is a wedding photographer in Kochi. Her visiting card has her photo and studio name on the front and a vCard QR on the back. The code holds her full name, mobile number, email, studio address, and website. At a wedding exhibition, a couple scans the card with a phone camera. The phone shows Kavita's details and asks if they want to save the contact. They tap save, and her number is stored with the correct spelling. Two weeks later, they search their contacts for Kavita, open her website from the saved entry, and call to ask about a 45000 rupee wedding package without hunting for the paper card. She uses the same code on her invoice and price list, so clients who first met her online can save the same details in seconds.</p><h2>Common mistakes to avoid</h2><p>Adding too much detail makes the code dense and harder to scan, especially when printed small on a card. Keep only details people need: name, one or two phone numbers, email, company, and website or address if useful. Check spelling, country code, and email letters carefully, because a saved wrong detail looks official and is rarely questioned. Use a job title and company name that match how customers know you. Do not include a home address if you only want business contact. Test the code on both Android and iPhone before a big print run, and leave clear white space around it. If any detail changes, old cards will keep saving the old version.</p><h2>Questions, answered</h2><h3>What details should I include?</h3><p>Name, mobile number and email cover most needs. Add company, title, website and address only where they help; every extra line makes the pattern denser, so print it a little larger.</p><h3>Does it work on both Android and iPhone?</h3><p>Yes. Both recognise the standard vCard format stored in the code and offer to save the contact.</p><h3>Can I update my details later?</h3><p>A printed vCard QR cannot be edited. If your details change often, point people to a stable profile page instead, or reprint the cards.</p><h3>What details should I put in a vCard QR?</h3><p>Start with your full name, mobile number with country code, email, and company or shop name. Add a website or address only if customers need it. Fewer details make a cleaner code that scans faster, especially when printed small on a visiting card.</p><h3>Does a vCard QR work on iPhone and Android?</h3><p>Yes, most modern phone cameras can read a vCard QR and offer to save the contact. The screens look slightly different on iPhone and Android, but the saved result is the same. Always test your printed card on both types before sharing it widely.</p><p><strong>Guides for this code:</strong> <a href="/guides/visiting-card-qr/">A QR code on your visiting card: what it should open, and what to leave off</a></p><h2>Related QR types</h2><p><a href="/qr/email/">Email QR</a> · <a href="/qr/google-review/">Google review QR</a> · <a href="/qr/menu/">Menu QR</a> · <a href="/qr/maps/">Location QR</a> · <a href="/qr/url/">Website link QR</a> · <a href="/qr/app/">App download QR</a></p><section><h2>Before you print this QR</h2><figure><img src="/sk-step-print.png" alt="Example QR code ready to test-scan before printing" width="800" height="600" loading="lazy" decoding="async"><figcaption>Print one test copy and scan it with two phones before printing in bulk.</figcaption></figure><ul class="sk-check"><li>Print at 2.5 cm wide or larger, dark code on a light background, with a white margin.</li><li>Test-scan with two different phones. An older camera is the real test.</li><li>Read what the QR contains on this page and confirm every digit and letter.</li><li>For payments, check the payee name in the UPI app before sharing the print.</li></ul><h3>Guides for this code</h3><ul><li><a href="/guides/visiting-card-qr/">Visiting card QR guide</a></li></ul><div class="sk-callout"><p><strong>Free and private.</strong> This QR is made in your browser. Nothing you type is uploaded, there is no signup and no watermark, and a static code never expires.</p></div></section></div><div class="view active" id="view-home">
@@ -623,6 +701,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<section class="sk-colour-sec" aria-label="More ways to use ScanKnot"><h2>More ways to use ScanKnot</h2><p>Colourful QR codes for payments, menus, reviews and guests, with guides that help every print scan first time.</p><div class="sk-colour-grid"><a class="sk-colour-card c1" href="/upi-poster/"><img src="/sk-use-shop.png" alt="UPI QR poster on a shop counter" width="1200" height="675" loading="lazy" decoding="async"><b>UPI poster for your counter</b><span>Print-ready shop poster at 300 DPI, in 10 languages.</span><em>Make a poster</em></a><a class="sk-colour-card c2" href="/qr/menu/"><img src="/sk-use-menu.png" alt="Menu QR code on a restaurant table" width="1200" height="675" loading="lazy" decoding="async"><b>Menu QR for every table</b><span>Link to your live menu and update prices without reprinting.</span><em>Make a menu QR</em></a><a class="sk-colour-card c3" href="/guides/"><img src="/sk-guide-scan-steps.png" alt="How to scan a QR code with a phone camera" width="1200" height="675" loading="lazy" decoding="async"><b>Guides that help QRs scan</b><span>Scanning, print size, UPI safety and design, in plain language.</span><em>Read the guides</em></a></div><div class="sk-trust-strip"><div>Made in your browser<span>What you type is not uploaded.</span></div><div>No signup<span>Free QRs with no watermark.</span></div><div>Colours and frames<span>Scan-safe presets, gradients and styles.</span></div><div>Test before printing<span>Scan one copy with two phones.</span></div></div></section>
 <footer class="site">
   <div class="wrap">
     <div class="footer-grid" id="footerGrid"><div><h4>Get paid &amp; contact</h4><ul><li><a href="/qr/upi/">UPI payment</a></li><li><a href="/qr/payment-link/">Payment link</a></li><li><a href="/qr/whatsapp/">WhatsApp chat</a></li><li><a href="/qr/phone/">Phone call</a></li><li><a href="/qr/vcard/">Contact card</a></li><li><a href="/qr/email/">Email</a></li></ul></div><div><h4>Grow &amp; social</h4><ul><li><a href="/qr/google-review/">Google review</a></li><li><a href="/qr/menu/">Menu</a></li><li><a href="/qr/maps/">Location</a></li><li><a href="/qr/url/">Website link</a></li><li><a href="/qr/app/">App download</a></li><li><a href="/qr/instagram/">Instagram</a></li><li><a href="/qr/facebook/">Facebook</a></li><li><a href="/qr/youtube/">YouTube</a></li><li><a href="/qr/linkedin/">LinkedIn</a></li></ul></div><div><h4>Handy &amp; tools</h4><ul><li><a href="/qr/whatsapp-group/">WhatsApp group</a></li><li><a href="/qr/wifi/">Wi-Fi</a></li><li><a href="/qr/calendar/">Calendar event</a></li><li><a href="/upi-poster/">UPI QR + poster</a></li><li><a href="/one-qr/">Link page: one QR</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides &amp; knowledge base</a></li><li><a href="/">Home</a></li></ul></div><div><h4>Company &amp; legal</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/refund/">Refund Policy</a></li><li><a href="/acceptable/">Acceptable Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/report/">Report a page</a></li></ul></div></div>

@@ -400,6 +400,32 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 .sk-check li{padding-left:30px;position:relative;margin:8px 0}
 .sk-check li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
 @media(max-width:640px){.sk-table{font-size:14px}.sk-table th,.sk-table td{padding:9px}}
+.sk-showcase{background:linear-gradient(120deg,#1E1B6B,#3730A3 55%,#14532D);color:#fff;padding:18px 16px 20px}
+.sk-showcase-in{max-width:1080px;margin:0 auto}
+.sk-showcase-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.sk-showcase h2{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:0 0 6px;color:#fff}
+.sk-showcase-top p{margin:0;color:#E0E7FF;font-size:16px;max-width:680px}
+.sk-showcase-cta{flex:0 0 auto;background:#fff;color:#2A2478;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
+.sk-use-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sk-use-card{min-width:0;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#0F172A;box-shadow:0 10px 28px rgba(2,6,23,.25)}
+.sk-use-card img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F1F5F9;display:block}
+.sk-use-card b{display:block;padding:10px 12px 2px;font-size:16px}
+.sk-use-card span{display:block;padding:0 12px 12px;color:#475569;font-size:14px;line-height:1.35}
+.sk-step-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sk-step-mini{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 12px 8px 8px;color:#fff;text-decoration:none}
+.sk-step-mini img{width:64px;height:48px;object-fit:contain;background:#F1F5F9;border-radius:9px;display:block;flex:0 0 auto}
+.sk-step-mini b{display:block;font-size:15px}.sk-step-mini span{display:block;color:#E0E7FF;font-size:13px;line-height:1.3}
+.sk-guides-home{max-width:1080px;margin:0 auto;padding:38px 16px 46px;color:#0F172A}
+.sk-guides-home h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-guides-home>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:760px}
+.sk-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-guide-card{min-width:0;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;box-shadow:0 6px 22px rgba(15,23,42,.07)}
+.sk-guide-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F1F5F9;display:block}
+.sk-guide-card b{display:block;font-size:18px;line-height:1.3;padding:14px 16px 4px}
+.sk-guide-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 16px 8px}
+.sk-guide-card em{display:block;color:#3730A3;font-style:normal;font-weight:800;padding:0 16px 16px}
+@media(max-width:820px){.sk-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-step-strip{grid-template-columns:1fr}.sk-showcase-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.sk-showcase{padding:16px 12px 18px}.sk-use-card img{height:auto}.sk-guide-grid{grid-template-columns:1fr}.sk-showcase-cta{width:100%;text-align:center;box-sizing:border-box}}
 .sk-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sk-preset{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #E2E8F0;background:#fff;border-radius:999px;padding:7px 13px 7px 8px;font:600 13px system-ui,sans-serif;color:#0F172A;cursor:pointer;min-height:40px}
 .sk-preset:hover{border-color:#3730A3}
@@ -422,6 +448,57 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 #sk-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E2E8F0}
 #sk-chat-input{flex:1;border:1px solid #CBD5E1;border-radius:12px;padding:11px;font-size:15px;min-width:0}
 #sk-chat-send{background:#16A34A;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+
+/* Colourful pages, 24 Dec 2026 */
+body{background:linear-gradient(180deg,#EEECFB 0,#F8FAFF 340px,#fff 720px)}
+header.site{box-shadow:0 6px 24px rgba(55,48,163,.12);border-bottom:3px solid #16A34A}
+.main-nav a{border-radius:999px;font-weight:700}
+.main-nav a:nth-child(1){background:#EEECFB;color:#3730A3}.main-nav a:nth-child(2){background:#E7F6EC;color:#14532D}
+.main-nav a:nth-child(3){background:#FFF4E5;color:#9A3412}.main-nav a:nth-child(4){background:#FDF2F8;color:#9D174D}
+.main-nav a:nth-child(5){background:#ECFEFF;color:#155E75}
+.hero h1,.article h1{background:linear-gradient(90deg,#2A2478,#7C3AED 55%,#15803D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel,.feature-card,.price-card,.blog-card,.step,.faq details{border-top:5px solid #3730A3;box-shadow:0 12px 30px rgba(55,48,163,.10)}
+.panel:nth-of-type(even),.step:nth-child(2),.price-card:nth-child(2),.blog-card:nth-child(3n+2){border-top-color:#16A34A}
+.step:nth-child(3),.price-card:nth-child(3),.blog-card:nth-child(3n){border-top-color:#F59E0B}
+.price-card.featured{background:linear-gradient(160deg,#EEECFB,#E7F6EC)}
+.block h2,.article-body h3,.legal-body h2{position:relative;padding-left:16px}
+.block h2:before,.article-body h3:before,.legal-body h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;border-radius:99px;background:linear-gradient(#3730A3,#16A34A)}
+.btn-primary{background:linear-gradient(90deg,#3730A3,#7C3AED)}
+.btn-green{background:linear-gradient(90deg,#15803D,#16A34A)}
+.btn-soft{background:#EEECFB;color:#2A2478;border-color:#C7D2FE;font-weight:700}
+.stat strong{color:#3730A3}.stat:nth-child(2) strong{color:#15803D}.stat:nth-child(3) strong{color:#D97706}.stat:nth-child(4) strong{color:#DB2777}
+.article,.legal-body{background:#fff;border:1px solid #E2E8F0;border-top:6px solid #16A34A;border-radius:20px;padding:26px;box-shadow:0 14px 34px rgba(15,23,42,.08)}
+footer.site{background:linear-gradient(135deg,#1E1B6B,#14532D);color:#fff;border-top:0}
+footer.site h4{color:#fff}footer.site li a,footer.site .footer-note{color:#E0E7FF}footer.site li a:hover{color:#fff;text-decoration:underline}
+.sk-band{color:#fff;padding:22px 16px 24px}
+.sk-band-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:22px;align-items:center}
+.sk-kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.sk-band-title{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;margin:12px 0 8px}
+.sk-band p{margin:0;color:#F1F5F9;font-size:17px;max-width:720px}
+.sk-band-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-band-chips span{background:#fff;color:#1E293B;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
+.sk-band-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(2,6,23,.28)}
+.sk-band-img img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F8FAFC;border-radius:14px;display:block}
+.sk-band-img.wide img{aspect-ratio:16/9}
+.sk-colour-sec{max-width:1080px;margin:0 auto;padding:42px 16px 10px;color:#0F172A}
+.sk-colour-sec h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-colour-sec>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:780px}
+.sk-colour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-colour-card{min-width:0;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 10px 28px rgba(15,23,42,.09)}
+.sk-colour-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F8FAFC;display:block}
+.sk-colour-card b{display:block;font-size:18px;padding:15px 17px 4px;line-height:1.3}
+.sk-colour-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 17px 8px}
+.sk-colour-card em{display:block;font-style:normal;font-weight:900;padding:0 17px 17px}
+.sk-colour-card.c1{border-top:7px solid #3730A3}.sk-colour-card.c1 em{color:#3730A3}
+.sk-colour-card.c2{border-top:7px solid #16A34A}.sk-colour-card.c2 em{color:#15803D}
+.sk-colour-card.c3{border-top:7px solid #F59E0B}.sk-colour-card.c3 em{color:#B45309}
+.sk-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.sk-trust-strip div{border-radius:16px;padding:16px;font-weight:900}
+.sk-trust-strip span{display:block;font-weight:500;color:#334155;font-size:14px;margin-top:4px;line-height:1.4}
+.sk-trust-strip div:nth-child(1){background:#EEECFB}.sk-trust-strip div:nth-child(2){background:#E7F6EC}
+.sk-trust-strip div:nth-child(3){background:#FFF4E5}.sk-trust-strip div:nth-child(4){background:#FDF2F8}
+@media(max-width:820px){.sk-band-in{grid-template-columns:1fr}.sk-band-img{max-width:520px}.sk-colour-grid{grid-template-columns:1fr}.sk-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.article,.legal-body{padding:20px}}
+@media(max-width:520px){.sk-band{padding:18px 12px 20px}.sk-colour-sec{padding:34px 12px 6px}.sk-trust-strip{grid-template-columns:1fr}.main-nav a{padding:7px 9px}}
 @media(max-width:640px){#sk-chat-btn{bottom:92px}#sk-chat{bottom:148px;max-height:calc(100vh - 170px)}}
 </style>
 <meta property="og:image" content="https://scanknot.com/sk-hero.png" />
@@ -442,6 +519,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     </nav>
   </div>
 </header>
+<section class="sk-band" style="background:linear-gradient(120deg,#9A3412,#EA580C 55%,#F59E0B)" aria-label="Grow your business"><div class="sk-band-in"><div><span class="sk-kicker">ScanKnot Hindi tools</span><div class="sk-band-title">Link से QR Code कैसे बनाएं: Free QR Code Generator</div><p>किसी भी link का QR code कैसे बनाएं, जानिए आसान तरीके से। Link डालें, QR बनाएं और print या share करें। Telegram, Spotify, portfolio, किसी भी link के लिए। फ्री।</p><div class="sk-band-chips"><span>Free</span><span>बिना signup</span><span>Static QR expire नहीं होते</span></div></div><div class="sk-band-img"><img src="/sk-use-review.png" alt="Google review QR code for happy customers" width="800" height="600" loading="eager" decoding="async"></div></div></section>
 
 <main>
 <div id="sk-static"><div lang="hi"><h1>Link से QR Code कैसे बनाएं</h1><p>Website या किसी भी link का QR code सबसे आम और सबसे काम का code है। लंबा web पता type करने की जगह आदमी बस scan करता है और सीधे सही page पर पहुंच जाता है। यह किसी product page, booking form, Telegram या Spotify page, portfolio, या web पते वाली किसी भी चीज़ के लिए काम करता है। Link डालते समय पूरा और सही पता लिखें, और हो सके तो छोटा link रखें, क्योंकि छोटा link सरल pattern बनाता है जो पुराने phones पर भी आसानी से scan होता है। Code आपके अपने browser में बनता है, आपका link कहीं upload नहीं होता। एक बात याद रखें: static QR में link pattern के अंदर ही रहता है, इसलिए print के बाद वह बदला नहीं जा सकता। अगर आपका page बाद में कहीं और जाए, तो पुराने पते से redirect रखना या code दोबारा print करना होगा। Print करने से पहले preview को अपने phone से scan करें और ठीक उसी page तक जाकर देखें जो customer को दिखना चाहिए। यही छोटी जांच सबसे ज़्यादा काम की है।</p><h2>Link QR code कैसे बनाएं</h2><ol><li>अपना link डालें: ऊपर form में वह link डालें जो scan करने पर खुलना चाहिए। https:// न लिखा हो तो हम अपने आप जोड़ देते हैं।</li><li>Design चुनें और scan जांचें: रंग और dot style चुनें। Preview के नीचे हरा Scan के लिए सुरक्षित badge दिखे तो समझिए code आसानी से scan होगा।</li><li>Download करके इस्तेमाल करें: PNG download करें और print या share करें। Print करने से पहले खुद scan करके सही page जांच लें।</li></ol><h2>यह QR code किसके लिए है</h2><p>यह QR उन लोगों के लिए है जो बिना लंबा पता लिखवाए किसी को अपनी web page पर ले जाना चाहते हैं। Coaching institute admission form का, boutique नए कपड़ों वाले page का, repair दुकान booking page का, housing society notice का और freelancer अपने काम वाले page का link दे सकता है। Poster, packing, visiting card, price tag और banner पर यह उपयोगी है, क्योंकि लंबा पता कोई सही नहीं लिख पाएगा। इसका उपयोग तब करें जब page आपके हाथ में हो और लंबे समय तक चालू रहे। Page form, सामान सूची या दाम सूची हो तो QR के पास लिख दें कि scan से क्या खुलेगा, ताकि ग्राहक बिना डरे scan करे।</p><h2>एक उदाहरण</h2><p>जयपुर की stationery दुकान नए session से पहले school kit online बेचना शुरू करती है। उसके page पर 499, 799 और 1,199 रुपये वाली तीन kit और आसान order form है। मालिक page का पूरा पता copy करके इस tool में डालती है और QR counter poster तथा shopping bag की पर्चियों पर print करवाती है। Poster पर लिखा है कि school kit देखने और order करने के लिए scan करें। एक माँ counter पर scan करके kit की जानकारी देखती है और शाम को घर से form भर देती है। 50 poster print करवाने से पहले मालिक दो phone से proof scan करती है, private browser में खोलती है और पक्का करती है कि बिना login form काम करे और mobile data पर दाम साफ दिखें।</p><h2>आम गलतियाँ जिनसे बचें</h2><p>URL QR की ज़्यादातर समस्याएँ टाइपिंग की गलती, एक अक्षर छूटने या ऐसे link से शुरू होती हैं जो केवल sign in करने पर काम करता है। पता हमेशा paste करें, हाथ से न लिखें। विज्ञापन या संदेश से लिए लंबे tracking code वाले link से बचें, क्योंकि वे खराब दिखते हैं और बंद हो सकते हैं। अगले महीने हटाए जाने वाले page का link न दें, क्योंकि print किया code बाद में बदला नहीं जा सकता। जाँचें कि page mobile data पर जल्दी खुलता है और button आसानी से दबते हैं। code के पास आसान शब्दों में लिखें कि scan पर कहाँ पहुँचेंगे, क्योंकि बिना जानकारी वाले code को scan करने में लोग झिझकते हैं। print से पहले आखिरी poster proof scan करके देखें।</p><h2>आम सवालों के जवाब</h2><h3>कौन से link इस्तेमाल कर सकता हूं?</h3><p>कोई भी आम web link। अगर आप https:// छोड़ दें तो हम अपने आप जोड़ देते हैं। छोटे link से code सरल बनता है और आसानी से scan होता है।</p><h3>क्या print करने के बाद link बदल सकता हूं?</h3><p>नहीं। Static QR में link खुद pattern के अंदर होता है। अगर page कहीं और चला जाए, तो पुराने पते से उसे मोड़ें (redirect करें), या code दोबारा print करें।</p><h3>मुझे कैसे पता चलेगा कि code काम करता है?</h3><p>Print करने से पहले preview को अपने phone से scan करें और ठीक उसी page तक जाएं जिसकी आप उम्मीद कर रहे हैं।</p><h3>क्या मेरा link कहीं upload होता है?</h3><p>नहीं। Code आपके अपने browser में बनता है, आपका link किसी server पर नहीं जाता।</p></div><h2>ऐसे ही और QR type</h2><p><a href="/hi/qr/app/">App download QR</a> · <a href="/hi/qr/instagram/">Instagram QR</a> · <a href="/hi/qr/facebook/">Facebook QR</a> · <a href="/hi/qr/youtube/">YouTube QR</a> · <a href="/hi/qr/linkedin/">LinkedIn QR</a> · <a href="/hi/qr/whatsapp-group/">WhatsApp group QR</a></p><section><h2>Print करने से पहले यह जांच लें</h2><figure><img src="/sk-step-choose.png" alt="QR code का उदाहरण और print से पहले की जांच" width="800" height="600" loading="lazy" decoding="async"><figcaption>एक copy print करके अपने phone से scan जांचें, फिर बाकी print करें।</figcaption></figure><ul class="sk-check"><li>QR कम से कम 2.5 cm चौड़ा print करें, हल्के background पर गहरा code रखें।</li><li>दो अलग phones से scan करके देखें, पुराना camera ही असली test है।</li><li>UPI QR हो तो payment app में payee का नाम सही जांचें।</li><li>Code के चारों ओर सफेद margin रखें, image को खींचकर बड़ा न करें।</li></ul></section></div><div class="view active" id="view-home">
@@ -623,6 +701,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<section class="sk-colour-sec" aria-label="आगे यह भी काम आएगा"><h2>आगे यह भी काम आएगा</h2><p>दुकान, menu, review और Wi-Fi के लिए रंगीन QR बनाएं और print से पहले scan जांचें।</p><div class="sk-colour-grid"><a class="sk-colour-card c1" href="/upi-poster/"><img src="/sk-use-shop.png" alt="दुकान counter पर UPI QR poster" width="1200" height="675" loading="lazy" decoding="async"><b>UPI poster बनाएं</b><span>Counter के लिए print-ready poster, 300 DPI में।</span><em>Poster बनाएं</em></a><a class="sk-colour-card c2" href="/hi/qr/menu/"><img src="/sk-use-menu.png" alt="Restaurant table पर menu QR" width="1200" height="675" loading="lazy" decoding="async"><b>Menu QR बनाएं</b><span>हर table पर एक QR, live menu page के साथ।</span><em>Menu QR बनाएं</em></a><a class="sk-colour-card c3" href="/hi/qr/google-review/"><img src="/sk-use-review.png" alt="Google review QR code" width="1200" height="675" loading="lazy" decoding="async"><b>Google review QR</b><span>खुश ग्राहक कुछ seconds में review दे सकते हैं।</span><em>Review QR बनाएं</em></a></div><div class="sk-trust-strip"><div>Browser में बनता है<span>आपकी जानकारी upload नहीं होती।</span></div><div>बिना signup<span>Free QR, कोई watermark नहीं।</span></div><div>रंग और frame<span>Scan-safe रंगों के preset चुनें।</span></div><div>Print से पहले जांच<span>एक copy scan करके देखें।</span></div></div></section>
 <footer class="site">
   <div class="wrap">
     <div class="footer-grid" id="footerGrid"><div><h4 lang="hi">Payment और संपर्क</h4><ul><li><a href="/hi/qr/upi/" lang="hi">UPI payment</a></li><li><a href="/hi/qr/payment-link/" lang="hi">Payment link</a></li><li><a href="/hi/qr/whatsapp/" lang="hi">WhatsApp chat</a></li><li><a href="/hi/qr/phone/" lang="hi">Phone call</a></li><li><a href="/hi/qr/vcard/" lang="hi">Contact card</a></li><li><a href="/hi/qr/email/" lang="hi">Email</a></li></ul></div><div><h4 lang="hi">Business बढ़ाएं और social</h4><ul><li><a href="/hi/qr/google-review/" lang="hi">Google review</a></li><li><a href="/hi/qr/menu/" lang="hi">Menu</a></li><li><a href="/hi/qr/maps/" lang="hi">Location</a></li><li><a href="/hi/qr/url/" lang="hi">Website link</a></li><li><a href="/hi/qr/app/" lang="hi">App download</a></li><li><a href="/hi/qr/instagram/" lang="hi">Instagram</a></li><li><a href="/hi/qr/facebook/" lang="hi">Facebook</a></li><li><a href="/hi/qr/youtube/" lang="hi">YouTube</a></li><li><a href="/hi/qr/linkedin/" lang="hi">LinkedIn</a></li></ul></div><div><h4 lang="hi">काम के और tools</h4><ul><li><a href="/hi/qr/whatsapp-group/" lang="hi">WhatsApp group</a></li><li><a href="/hi/qr/wifi/" lang="hi">Wi-Fi</a></li><li><a href="/hi/qr/calendar/" lang="hi">Calendar event</a></li><li><a href="/upi-poster/" lang="hi">UPI QR + poster</a></li><li><a href="/one-qr/" lang="hi">Link page: एक QR</a></li><li><a href="/pricing/" lang="hi">कीमत</a></li><li><a href="/guides/" lang="hi">Guides और जानकारी</a></li><li><a href="/hi/" lang="hi">मुख्य page</a></li></ul></div><div><h4 lang="hi">Company और legal</h4><ul><li><a href="/about/" lang="hi">हमारे बारे में</a></li><li><a href="/contact/" lang="hi">संपर्क करें</a></li><li><a href="/privacy/" lang="hi">गोपनीयता नीति</a></li><li><a href="/terms/" lang="hi">सेवा की शर्तें</a></li><li><a href="/refund/" lang="hi">पैसे वापसी की नीति</a></li><li><a href="/acceptable/" lang="hi">सही इस्तेमाल के नियम</a></li><li><a href="/disclaimer/" lang="hi">अस्वीकरण</a></li><li><a href="/report/" lang="hi">Page की report करें</a></li></ul></div></div>
