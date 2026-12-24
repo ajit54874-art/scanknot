@@ -396,6 +396,32 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 .sk-check li{padding-left:30px;position:relative;margin:8px 0}
 .sk-check li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
 @media(max-width:640px){.sk-table{font-size:14px}.sk-table th,.sk-table td{padding:9px}}
+.sk-showcase{background:linear-gradient(120deg,#1E1B6B,#3730A3 55%,#14532D);color:#fff;padding:18px 16px 20px}
+.sk-showcase-in{max-width:1080px;margin:0 auto}
+.sk-showcase-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.sk-showcase h2{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:0 0 6px;color:#fff}
+.sk-showcase-top p{margin:0;color:#E0E7FF;font-size:16px;max-width:680px}
+.sk-showcase-cta{flex:0 0 auto;background:#fff;color:#2A2478;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
+.sk-use-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sk-use-card{min-width:0;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#0F172A;box-shadow:0 10px 28px rgba(2,6,23,.25)}
+.sk-use-card img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F1F5F9;display:block}
+.sk-use-card b{display:block;padding:10px 12px 2px;font-size:16px}
+.sk-use-card span{display:block;padding:0 12px 12px;color:#475569;font-size:14px;line-height:1.35}
+.sk-step-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sk-step-mini{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 12px 8px 8px;color:#fff;text-decoration:none}
+.sk-step-mini img{width:64px;height:48px;object-fit:contain;background:#F1F5F9;border-radius:9px;display:block;flex:0 0 auto}
+.sk-step-mini b{display:block;font-size:15px}.sk-step-mini span{display:block;color:#E0E7FF;font-size:13px;line-height:1.3}
+.sk-guides-home{max-width:1080px;margin:0 auto;padding:38px 16px 46px;color:#0F172A}
+.sk-guides-home h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-guides-home>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:760px}
+.sk-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-guide-card{min-width:0;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;box-shadow:0 6px 22px rgba(15,23,42,.07)}
+.sk-guide-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F1F5F9;display:block}
+.sk-guide-card b{display:block;font-size:18px;line-height:1.3;padding:14px 16px 4px}
+.sk-guide-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 16px 8px}
+.sk-guide-card em{display:block;color:#3730A3;font-style:normal;font-weight:800;padding:0 16px 16px}
+@media(max-width:820px){.sk-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-step-strip{grid-template-columns:1fr}.sk-showcase-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.sk-showcase{padding:16px 12px 18px}.sk-use-card img{height:auto}.sk-guide-grid{grid-template-columns:1fr}.sk-showcase-cta{width:100%;text-align:center;box-sizing:border-box}}
 .sk-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sk-preset{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #E2E8F0;background:#fff;border-radius:999px;padding:7px 13px 7px 8px;font:600 13px system-ui,sans-serif;color:#0F172A;cursor:pointer;min-height:40px}
 .sk-preset:hover{border-color:#3730A3}
@@ -418,6 +444,57 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 #sk-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E2E8F0}
 #sk-chat-input{flex:1;border:1px solid #CBD5E1;border-radius:12px;padding:11px;font-size:15px;min-width:0}
 #sk-chat-send{background:#16A34A;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+
+/* Colourful pages, 24 Dec 2026 */
+body{background:linear-gradient(180deg,#EEECFB 0,#F8FAFF 340px,#fff 720px)}
+header.site{box-shadow:0 6px 24px rgba(55,48,163,.12);border-bottom:3px solid #16A34A}
+.main-nav a{border-radius:999px;font-weight:700}
+.main-nav a:nth-child(1){background:#EEECFB;color:#3730A3}.main-nav a:nth-child(2){background:#E7F6EC;color:#14532D}
+.main-nav a:nth-child(3){background:#FFF4E5;color:#9A3412}.main-nav a:nth-child(4){background:#FDF2F8;color:#9D174D}
+.main-nav a:nth-child(5){background:#ECFEFF;color:#155E75}
+.hero h1,.article h1{background:linear-gradient(90deg,#2A2478,#7C3AED 55%,#15803D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel,.feature-card,.price-card,.blog-card,.step,.faq details{border-top:5px solid #3730A3;box-shadow:0 12px 30px rgba(55,48,163,.10)}
+.panel:nth-of-type(even),.step:nth-child(2),.price-card:nth-child(2),.blog-card:nth-child(3n+2){border-top-color:#16A34A}
+.step:nth-child(3),.price-card:nth-child(3),.blog-card:nth-child(3n){border-top-color:#F59E0B}
+.price-card.featured{background:linear-gradient(160deg,#EEECFB,#E7F6EC)}
+.block h2,.article-body h3,.legal-body h2{position:relative;padding-left:16px}
+.block h2:before,.article-body h3:before,.legal-body h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;border-radius:99px;background:linear-gradient(#3730A3,#16A34A)}
+.btn-primary{background:linear-gradient(90deg,#3730A3,#7C3AED)}
+.btn-green{background:linear-gradient(90deg,#15803D,#16A34A)}
+.btn-soft{background:#EEECFB;color:#2A2478;border-color:#C7D2FE;font-weight:700}
+.stat strong{color:#3730A3}.stat:nth-child(2) strong{color:#15803D}.stat:nth-child(3) strong{color:#D97706}.stat:nth-child(4) strong{color:#DB2777}
+.article,.legal-body{background:#fff;border:1px solid #E2E8F0;border-top:6px solid #16A34A;border-radius:20px;padding:26px;box-shadow:0 14px 34px rgba(15,23,42,.08)}
+footer.site{background:linear-gradient(135deg,#1E1B6B,#14532D);color:#fff;border-top:0}
+footer.site h4{color:#fff}footer.site li a,footer.site .footer-note{color:#E0E7FF}footer.site li a:hover{color:#fff;text-decoration:underline}
+.sk-band{color:#fff;padding:22px 16px 24px}
+.sk-band-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:22px;align-items:center}
+.sk-kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.sk-band-title{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;margin:12px 0 8px}
+.sk-band p{margin:0;color:#F1F5F9;font-size:17px;max-width:720px}
+.sk-band-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-band-chips span{background:#fff;color:#1E293B;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
+.sk-band-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(2,6,23,.28)}
+.sk-band-img img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F8FAFC;border-radius:14px;display:block}
+.sk-band-img.wide img{aspect-ratio:16/9}
+.sk-colour-sec{max-width:1080px;margin:0 auto;padding:42px 16px 10px;color:#0F172A}
+.sk-colour-sec h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-colour-sec>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:780px}
+.sk-colour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-colour-card{min-width:0;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 10px 28px rgba(15,23,42,.09)}
+.sk-colour-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F8FAFC;display:block}
+.sk-colour-card b{display:block;font-size:18px;padding:15px 17px 4px;line-height:1.3}
+.sk-colour-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 17px 8px}
+.sk-colour-card em{display:block;font-style:normal;font-weight:900;padding:0 17px 17px}
+.sk-colour-card.c1{border-top:7px solid #3730A3}.sk-colour-card.c1 em{color:#3730A3}
+.sk-colour-card.c2{border-top:7px solid #16A34A}.sk-colour-card.c2 em{color:#15803D}
+.sk-colour-card.c3{border-top:7px solid #F59E0B}.sk-colour-card.c3 em{color:#B45309}
+.sk-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.sk-trust-strip div{border-radius:16px;padding:16px;font-weight:900}
+.sk-trust-strip span{display:block;font-weight:500;color:#334155;font-size:14px;margin-top:4px;line-height:1.4}
+.sk-trust-strip div:nth-child(1){background:#EEECFB}.sk-trust-strip div:nth-child(2){background:#E7F6EC}
+.sk-trust-strip div:nth-child(3){background:#FFF4E5}.sk-trust-strip div:nth-child(4){background:#FDF2F8}
+@media(max-width:820px){.sk-band-in{grid-template-columns:1fr}.sk-band-img{max-width:520px}.sk-colour-grid{grid-template-columns:1fr}.sk-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.article,.legal-body{padding:20px}}
+@media(max-width:520px){.sk-band{padding:18px 12px 20px}.sk-colour-sec{padding:34px 12px 6px}.sk-trust-strip{grid-template-columns:1fr}.main-nav a{padding:7px 9px}}
 @media(max-width:640px){#sk-chat-btn{bottom:92px}#sk-chat{bottom:148px;max-height:calc(100vh - 170px)}}
 </style>
 <meta property="og:image" content="https://scanknot.com/sk-hero.png" />
@@ -438,6 +515,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     </nav>
   </div>
 </header>
+<section class="sk-band" style="background:linear-gradient(120deg,#1E1B6B,#3730A3 50%,#15803D)" aria-label="QR guides"><div class="sk-band-in"><div><span class="sk-kicker">QR guides</span><div class="sk-band-title">QR codes for weddings and events: photos, directions, RSVPs and more</div><p>One code on the invitation and one on each table can carry directions, the photo album, the programme and the RSVP, if you pick the right jobs and test...</p><div class="sk-band-chips"><span>Free to start</span><span>No signup</span><span>Made in your browser</span></div></div><div class="sk-band-img wide"><img src="/sk-guide-scan-steps.png" alt="How to scan a QR code with a phone camera" width="1200" height="675" loading="eager" decoding="async"></div></div></section>
 
 <main>
 <div id="sk-static"><h1>QR codes for weddings and events: photos, directions, RSVPs and more</h1><p>By the ScanKnot Team · Published December 2026 · Updated 24 December 2026</p><p>Weddings and events run on information guests cannot find: which gate, what time, where the photos go, whom to tell about the plus-one. A QR code on the invitation and the table card has quietly become the standard fix, not as decoration, but because it moves those answers onto the guest’s phone. Here is how to use it without turning your wedding into a tech demo.</p><p>You can create one in under a minute with the <a href="/qr/url/">free link QR code generator</a>, <a href="/qr/maps/">Google Maps location QR code generator</a> and <a href="/qr/calendar/">calendar event QR code generator</a>. No signup, and static codes never expire.</p><h3>The jobs a QR does well at an event</h3><ul><li><strong>Directions.</strong> A location QR opens the venue in Maps, the single most useful code on any invitation, especially for outstation guests and venues inside large complexes.</li><li><strong>Photo sharing.</strong> A link to a shared album (Google Photos and similar services offer shareable album links) printed on table cards with ‘Add your photos here’ collects the candid shots no photographer catches. This is the code guests thank you for afterwards.</li><li><strong>The programme.</strong> Order of events, the evening’s schedule, a note about the couple or the occasion, a simple page that saves a hundred ‘what happens after this?’ questions.</li><li><strong>RSVP and details.</strong> A form link for replies, meal choices or song requests. Put this one on the invitation itself, since it is needed weeks before the day.</li></ul><h3>One code per job, not one code for everything</h3><p>It is tempting to build one mega-code, and our one-QR page guide explains the pattern for shops. At an event, though, guests scan in a hurry, mid-conversation, often one-handed. A code that opens a page of buttons adds a step exactly when simplicity matters. Give the important jobs their own codes with their own labels: ‘Directions to the venue’ on the invitation, ‘Share your photos’ on the table. Each scan lands directly on the thing the guest wanted.</p><h3>Design: match the card, respect the scan</h3><p>Invitation designers will want the code in the wedding’s colours, small and tucked away. Meet them halfway with the rules that keep codes alive: keep the code dark on a light background with strong contrast (a deep maroon or forest green on ivory works; gold on ivory usually does not), keep the white border around it untouched by artwork, and do not print it smaller than about 2.5 cm on an invitation or 4-5 cm on a table card. A tiny line under the code, ‘Scan for directions’, doubles as instruction for older guests, many of whom will use a QR for the first time at your event.</p><h3>Test like a guest</h3><p>Before the invitations go out, print one proof and scan every code with two different phones. Follow each link to the end: does the map open on the venue or on a similarly named place across town? Does the album link let guests <em>add</em> photos, or only view them, a permission setting that catches many hosts? Then hand the proof to the least technical relative you have and watch them try. Whatever makes them pause is what to fix, with clearer labels or bigger codes.</p><h3>On the day, and after</h3><p>Put the photo code where phones already are, tables, the bar, near the dance floor, and mention it once, warmly, in a welcome line or a host’s announcement; codes that are never mentioned are rarely scanned. Keep the links alive after the event: guests open the album for weeks, and the directions code on a saved invitation gets scanned on the way to your next family function at the same venue. Static codes never expire, so the only upkeep is keeping the pages and albums they point to switched on.</p><h3>Practicalities: cost, timing and quantities</h3><p>The codes themselves cost nothing to make, the spending is in printing, which you were doing anyway. Order invitations with the codes designed in from the start rather than adding stickers later; stickers on a formal card look like corrections and peel at the worst moments. Table cards are cheap enough to over-print: one per table plus spares for the entrance, the bar and the one uncle who takes his home as a souvenir. Timeline-wise, the RSVP code must exist before invitations are printed, the album and programme codes can be finalised a week before the day, and every code should be proof-scanned before the full print run, not after, a reprint of tent cards is a nuisance, a reprint of two hundred invitations is a story told at anniversaries.</p><h3>Help the guests who do not scan</h3><p>At any gathering, some guests will not or cannot use a QR, an old phone, a dead battery, or simple unfamiliarity. The code should be the shortcut, never the only road. Keep the venue’s name and area in ordinary text on the invitation (a driver can be told it even if a map cannot be opened), let the host’s phone number sit beside the RSVP code for replies by call, and station one cheerful relative near the photo code at the reception who can take pictures for anyone and add them to the album later. Technology that quietly excludes the eldest guest has failed at a family event, however elegant the card looks.</p><div class="sk-callout"><h3>Make your QR free</h3><p>You can create one in under a minute with the <a href="/qr/url/">free link QR code generator</a>, <a href="/qr/maps/">Google Maps location QR code generator</a> and <a href="/qr/calendar/">calendar event QR code generator</a>. No signup, and static codes never expire.</p><p><a class="sk-btn" href="/qr/upi/">UPI QR</a><a class="sk-btn alt" href="/upi-poster/">UPI poster</a><a class="sk-btn alt" href="/guides/">More guides</a></p></div></div><div class="view" id="view-blog">
@@ -468,6 +546,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<section class="sk-colour-sec" aria-label="Keep reading, then make yours"><h2>Keep reading, then make yours</h2><p>Colourful QR codes for payments, menus, reviews and guests, with guides that help every print scan first time.</p><div class="sk-colour-grid"><a class="sk-colour-card c1" href="/guides/qr-wont-scan/"><img src="/sk-guide-wont-scan.png" alt="Reasons a QR code will not scan" width="1200" height="675" loading="lazy" decoding="async"><b>QR code will not scan?</b><span>Fix size, light, glare and damaged prints with simple checks.</span><em>Read the guide</em></a><a class="sk-colour-card c2" href="/guides/qr-safety-check/"><img src="/sk-guide-upi-safety.png" alt="UPI QR safety check before paying" width="1200" height="675" loading="lazy" decoding="async"><b>UPI QR safety check</b><span>Read the payee name and amount before you enter your PIN.</span><em>Read the guide</em></a><a class="sk-colour-card c3" href="/guides/qr-size-guide/"><img src="/sk-guide-size.png" alt="QR code print sizes for counters and posters" width="1200" height="675" loading="lazy" decoding="async"><b>What size should you print?</b><span>Counter cards, table stands and wall posters people can scan.</span><em>Read the guide</em></a></div><div class="sk-trust-strip"><div>Made in your browser<span>What you type is not uploaded.</span></div><div>No signup<span>Free QRs with no watermark.</span></div><div>Colours and frames<span>Scan-safe presets, gradients and styles.</span></div><div>Test before printing<span>Scan one copy with two phones.</span></div></div></section>
 <footer class="site">
   <div class="wrap">
     <div class="footer-grid" id="footerGrid"><div><h4>Get paid &amp; contact</h4><ul><li><a href="/qr/upi/">UPI payment</a></li><li><a href="/qr/payment-link/">Payment link</a></li><li><a href="/qr/whatsapp/">WhatsApp chat</a></li><li><a href="/qr/phone/">Phone call</a></li><li><a href="/qr/vcard/">Contact card</a></li><li><a href="/qr/email/">Email</a></li></ul></div><div><h4>Grow &amp; social</h4><ul><li><a href="/qr/google-review/">Google review</a></li><li><a href="/qr/menu/">Menu</a></li><li><a href="/qr/maps/">Location</a></li><li><a href="/qr/url/">Website link</a></li><li><a href="/qr/app/">App download</a></li><li><a href="/qr/instagram/">Instagram</a></li><li><a href="/qr/facebook/">Facebook</a></li><li><a href="/qr/youtube/">YouTube</a></li><li><a href="/qr/linkedin/">LinkedIn</a></li></ul></div><div><h4>Handy &amp; tools</h4><ul><li><a href="/qr/whatsapp-group/">WhatsApp group</a></li><li><a href="/qr/wifi/">Wi-Fi</a></li><li><a href="/qr/calendar/">Calendar event</a></li><li><a href="/upi-poster/">UPI QR + poster</a></li><li><a href="/one-qr/">Link page: one QR</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides &amp; knowledge base</a></li><li><a href="/">Home</a></li></ul></div><div><h4>Company &amp; legal</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/refund/">Refund Policy</a></li><li><a href="/acceptable/">Acceptable Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/report/">Report a page</a></li></ul></div></div>

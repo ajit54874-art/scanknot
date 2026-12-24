@@ -396,6 +396,32 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 .sk-check li{padding-left:30px;position:relative;margin:8px 0}
 .sk-check li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
 @media(max-width:640px){.sk-table{font-size:14px}.sk-table th,.sk-table td{padding:9px}}
+.sk-showcase{background:linear-gradient(120deg,#1E1B6B,#3730A3 55%,#14532D);color:#fff;padding:18px 16px 20px}
+.sk-showcase-in{max-width:1080px;margin:0 auto}
+.sk-showcase-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.sk-showcase h2{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:0 0 6px;color:#fff}
+.sk-showcase-top p{margin:0;color:#E0E7FF;font-size:16px;max-width:680px}
+.sk-showcase-cta{flex:0 0 auto;background:#fff;color:#2A2478;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
+.sk-use-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sk-use-card{min-width:0;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#0F172A;box-shadow:0 10px 28px rgba(2,6,23,.25)}
+.sk-use-card img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F1F5F9;display:block}
+.sk-use-card b{display:block;padding:10px 12px 2px;font-size:16px}
+.sk-use-card span{display:block;padding:0 12px 12px;color:#475569;font-size:14px;line-height:1.35}
+.sk-step-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sk-step-mini{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 12px 8px 8px;color:#fff;text-decoration:none}
+.sk-step-mini img{width:64px;height:48px;object-fit:contain;background:#F1F5F9;border-radius:9px;display:block;flex:0 0 auto}
+.sk-step-mini b{display:block;font-size:15px}.sk-step-mini span{display:block;color:#E0E7FF;font-size:13px;line-height:1.3}
+.sk-guides-home{max-width:1080px;margin:0 auto;padding:38px 16px 46px;color:#0F172A}
+.sk-guides-home h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-guides-home>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:760px}
+.sk-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-guide-card{min-width:0;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;box-shadow:0 6px 22px rgba(15,23,42,.07)}
+.sk-guide-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F1F5F9;display:block}
+.sk-guide-card b{display:block;font-size:18px;line-height:1.3;padding:14px 16px 4px}
+.sk-guide-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 16px 8px}
+.sk-guide-card em{display:block;color:#3730A3;font-style:normal;font-weight:800;padding:0 16px 16px}
+@media(max-width:820px){.sk-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-step-strip{grid-template-columns:1fr}.sk-showcase-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.sk-showcase{padding:16px 12px 18px}.sk-use-card img{height:auto}.sk-guide-grid{grid-template-columns:1fr}.sk-showcase-cta{width:100%;text-align:center;box-sizing:border-box}}
 .sk-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sk-preset{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #E2E8F0;background:#fff;border-radius:999px;padding:7px 13px 7px 8px;font:600 13px system-ui,sans-serif;color:#0F172A;cursor:pointer;min-height:40px}
 .sk-preset:hover{border-color:#3730A3}
@@ -418,6 +444,57 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 #sk-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E2E8F0}
 #sk-chat-input{flex:1;border:1px solid #CBD5E1;border-radius:12px;padding:11px;font-size:15px;min-width:0}
 #sk-chat-send{background:#16A34A;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+
+/* Colourful pages, 24 Dec 2026 */
+body{background:linear-gradient(180deg,#EEECFB 0,#F8FAFF 340px,#fff 720px)}
+header.site{box-shadow:0 6px 24px rgba(55,48,163,.12);border-bottom:3px solid #16A34A}
+.main-nav a{border-radius:999px;font-weight:700}
+.main-nav a:nth-child(1){background:#EEECFB;color:#3730A3}.main-nav a:nth-child(2){background:#E7F6EC;color:#14532D}
+.main-nav a:nth-child(3){background:#FFF4E5;color:#9A3412}.main-nav a:nth-child(4){background:#FDF2F8;color:#9D174D}
+.main-nav a:nth-child(5){background:#ECFEFF;color:#155E75}
+.hero h1,.article h1{background:linear-gradient(90deg,#2A2478,#7C3AED 55%,#15803D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel,.feature-card,.price-card,.blog-card,.step,.faq details{border-top:5px solid #3730A3;box-shadow:0 12px 30px rgba(55,48,163,.10)}
+.panel:nth-of-type(even),.step:nth-child(2),.price-card:nth-child(2),.blog-card:nth-child(3n+2){border-top-color:#16A34A}
+.step:nth-child(3),.price-card:nth-child(3),.blog-card:nth-child(3n){border-top-color:#F59E0B}
+.price-card.featured{background:linear-gradient(160deg,#EEECFB,#E7F6EC)}
+.block h2,.article-body h3,.legal-body h2{position:relative;padding-left:16px}
+.block h2:before,.article-body h3:before,.legal-body h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;border-radius:99px;background:linear-gradient(#3730A3,#16A34A)}
+.btn-primary{background:linear-gradient(90deg,#3730A3,#7C3AED)}
+.btn-green{background:linear-gradient(90deg,#15803D,#16A34A)}
+.btn-soft{background:#EEECFB;color:#2A2478;border-color:#C7D2FE;font-weight:700}
+.stat strong{color:#3730A3}.stat:nth-child(2) strong{color:#15803D}.stat:nth-child(3) strong{color:#D97706}.stat:nth-child(4) strong{color:#DB2777}
+.article,.legal-body{background:#fff;border:1px solid #E2E8F0;border-top:6px solid #16A34A;border-radius:20px;padding:26px;box-shadow:0 14px 34px rgba(15,23,42,.08)}
+footer.site{background:linear-gradient(135deg,#1E1B6B,#14532D);color:#fff;border-top:0}
+footer.site h4{color:#fff}footer.site li a,footer.site .footer-note{color:#E0E7FF}footer.site li a:hover{color:#fff;text-decoration:underline}
+.sk-band{color:#fff;padding:22px 16px 24px}
+.sk-band-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:22px;align-items:center}
+.sk-kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.sk-band-title{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;margin:12px 0 8px}
+.sk-band p{margin:0;color:#F1F5F9;font-size:17px;max-width:720px}
+.sk-band-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-band-chips span{background:#fff;color:#1E293B;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
+.sk-band-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(2,6,23,.28)}
+.sk-band-img img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F8FAFC;border-radius:14px;display:block}
+.sk-band-img.wide img{aspect-ratio:16/9}
+.sk-colour-sec{max-width:1080px;margin:0 auto;padding:42px 16px 10px;color:#0F172A}
+.sk-colour-sec h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-colour-sec>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:780px}
+.sk-colour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-colour-card{min-width:0;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 10px 28px rgba(15,23,42,.09)}
+.sk-colour-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F8FAFC;display:block}
+.sk-colour-card b{display:block;font-size:18px;padding:15px 17px 4px;line-height:1.3}
+.sk-colour-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 17px 8px}
+.sk-colour-card em{display:block;font-style:normal;font-weight:900;padding:0 17px 17px}
+.sk-colour-card.c1{border-top:7px solid #3730A3}.sk-colour-card.c1 em{color:#3730A3}
+.sk-colour-card.c2{border-top:7px solid #16A34A}.sk-colour-card.c2 em{color:#15803D}
+.sk-colour-card.c3{border-top:7px solid #F59E0B}.sk-colour-card.c3 em{color:#B45309}
+.sk-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.sk-trust-strip div{border-radius:16px;padding:16px;font-weight:900}
+.sk-trust-strip span{display:block;font-weight:500;color:#334155;font-size:14px;margin-top:4px;line-height:1.4}
+.sk-trust-strip div:nth-child(1){background:#EEECFB}.sk-trust-strip div:nth-child(2){background:#E7F6EC}
+.sk-trust-strip div:nth-child(3){background:#FFF4E5}.sk-trust-strip div:nth-child(4){background:#FDF2F8}
+@media(max-width:820px){.sk-band-in{grid-template-columns:1fr}.sk-band-img{max-width:520px}.sk-colour-grid{grid-template-columns:1fr}.sk-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.article,.legal-body{padding:20px}}
+@media(max-width:520px){.sk-band{padding:18px 12px 20px}.sk-colour-sec{padding:34px 12px 6px}.sk-trust-strip{grid-template-columns:1fr}.main-nav a{padding:7px 9px}}
 @media(max-width:640px){#sk-chat-btn{bottom:92px}#sk-chat{bottom:148px;max-height:calc(100vh - 170px)}}
 </style>
 <meta property="og:image" content="https://scanknot.com/sk-hero.png" />
@@ -438,6 +515,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     </nav>
   </div>
 </header>
+<section class="sk-band" style="background:linear-gradient(120deg,#1E1B6B,#3730A3 50%,#15803D)" aria-label="QR guides"><div class="sk-band-in"><div><span class="sk-kicker">QR guides</span><div class="sk-band-title">How to make a UPI QR code for your shop, step by step</div><p>From finding your UPI ID to the first test payment: the full process, in order, including the two checks that stop payments landing in the wrong account.</p><div class="sk-band-chips"><span>Free to start</span><span>No signup</span><span>Made in your browser</span></div></div><div class="sk-band-img wide"><img src="/sk-guide-scan-steps.png" alt="How to scan a QR code with a phone camera" width="1200" height="675" loading="eager" decoding="async"></div></div></section>
 
 <main>
 <div id="sk-static"><h1>How to make a UPI QR code for your shop, step by step</h1><p>By the ScanKnot Team · Published December 2026 · Updated 24 December 2026</p><figure><img src="/guide-shot-make-upi-qr-for-shop.png" alt="The UPI poster maker: shop name, UPI ID and a print-ready poster preview." width="1200" height="675" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>The UPI poster maker: shop name, UPI ID and a print-ready poster preview.</figcaption></figure><p>You do not need a card machine, a payment company’s sales visit or a monthly plan to take UPI payments. You need one thing, your UPI ID, and about ten minutes. This guide walks the whole process in order, including the checks most people skip and later regret.</p><p>Make yours free with the <a href="/qr/upi/">free UPI QR code generator</a> and <a href="/upi-poster/">printable UPI QR poster maker</a>. No signup, and static codes never expire.</p><figure><img src="/sk-use-shop.png" alt="A UPI poster by the till: customers scan, check your name and pay." width="800" height="600" loading="lazy" decoding="async"><figcaption>A UPI poster by the till: customers scan, check your name and pay.</figcaption></figure><h3>Step 1: Find your UPI ID</h3><p>Your UPI ID (also called a VPA) looks like <em>yourname@okaxis</em>, <em>98xxxxxxxx@paytm</em> or <em>yourshop@ybl</em>. You already have one if you use any UPI app. Open your app, your bank’s app, Google Pay, PhonePe or Paytm, and look in the profile or settings section, where the ID is shown next to your name and photo. If you run the shop through a current account, use the UPI ID linked to that account, so the money and the records land where your accountant expects them.</p><p>Write the ID down exactly. One wrong character sends the QR to a different or non-existent address, and the code itself cannot warn you, it just encodes what you typed.</p><h3>Step 2: Decide whose name customers will see</h3><p>When a customer scans and pays, their app shows a name before they confirm. That name comes from the bank account behind the UPI ID, not from anything you type into a generator. If the account is in your personal name, customers will see your personal name even if the poster says your shop’s name. That is normal for sole proprietors, but know it before you print, and use the name field in the generator to match what the bank shows as closely as you can, a mismatch between the poster and the pay screen makes careful customers hesitate.</p><h3>Step 3: Decide on the amount: usually, leave it blank</h3><p>A UPI QR can carry a fixed amount or none. Fixed amounts suit fixed prices: a ₹50 parking fee, a standard recharge, a set thali. A general shop counter should leave the amount blank so one printed code serves every bill, and the customer types what they owe. Two codes, one blank for the counter, one fixed for a popular set item, is a perfectly good arrangement too.</p><h3>Step 4: Generate the code and read what it contains</h3><p>Enter the UPI ID, the name and (if you chose one) the amount, and generate. Before downloading, read the contents shown under the preview: it should begin with <em>upi://pay</em> and contain your ID spelled exactly right. This ten-second read catches most typing mistakes, because the QR will faithfully encode a wrong ID just as happily as a right one.</p><h3>Step 5: The test payment: do not skip this</h3><p>Print one copy, scan it with a different phone than the one that receives the money, and pay ₹1. Confirm three things: the name shown on the pay screen is yours, the payment completes, and the money arrives in the expected account. Only then print the rest. This sounds fussy until you imagine the alternative: a day of customers paying a mistyped ID, discovered at closing time.</p><h3>Step 6: Print and place it like you mean it</h3><p>Use the biggest file offered and print at 100% size, our poster maker exports at 300 DPI in A6, A5 and A4, with your shop name on the poster so customers can match it to the pay screen. Place the poster at the billing point, upright, at roughly chest height, where the customer stands anyway. One clear code at the till beats three faded ones scattered around the shop. If you have two counters, print two copies of the same code, there is no limit and no per-code charge with a static QR.</p><h3>Looking after it</h3><ul><li><strong>Check it weekly.</strong> Scan your own poster and confirm your name still appears, stickers placed over shop codes are a real and common fraud, covered in our tampering guide.</li><li><strong>Reprint when details change.</strong> A static QR cannot be edited. New bank account or new UPI ID means new posters, everywhere, the same day, and take the old ones down, because an old poster still sends money to the old address.</li><li><strong>Keep a digital copy.</strong> The same QR image works on a WhatsApp status, an invoice PDF or a delivery note, for customers paying from home.</li></ul><p>That is the whole job: right ID, right name, one test payment, a clear print at the till. Do those four things and your QR will quietly do its work for years.</p><h3>One code or several?</h3><p>Owners often ask whether each counter, table or delivery rider needs a different code. For payments, no: identical copies of the same code all pay the same account, and there is no way, and no need, to tell which copy was scanned. Print as many as the shop needs. The exception is fixed-amount codes for different items or services, where each price gets its own code and its own label, so nobody pays the haircut price for a shave. Label every fixed-amount poster with the item and price in large type; most wrong-amount complaints are really missing-label complaints.</p><h3>If payments seem to go missing</h3><p>Work through the boring causes first, because they explain almost every case: the customer paid an old poster still hanging by the door (take old prints down the day details change); the customer’s app showed a similar-sounding name and they paid a different shop’s code photographed earlier; or the payment genuinely failed and the customer’s screenshot shows ‘pending’, which is not the same as paid. Your bank statement, not the customer’s screen, is the record that settles arguments, check it before either side raises their voice.</p><div class="sk-callout"><h3>Make your QR free</h3><p>Make yours free with the <a href="/qr/upi/">free UPI QR code generator</a> and <a href="/upi-poster/">printable UPI QR poster maker</a>. No signup, and static codes never expire.</p><p><a class="sk-btn" href="/qr/upi/">UPI QR</a><a class="sk-btn alt" href="/upi-poster/">UPI poster</a><a class="sk-btn alt" href="/guides/">More guides</a></p></div></div><div class="view" id="view-blog">
@@ -468,6 +546,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<section class="sk-colour-sec" aria-label="Keep reading, then make yours"><h2>Keep reading, then make yours</h2><p>Colourful QR codes for payments, menus, reviews and guests, with guides that help every print scan first time.</p><div class="sk-colour-grid"><a class="sk-colour-card c1" href="/guides/qr-wont-scan/"><img src="/sk-guide-wont-scan.png" alt="Reasons a QR code will not scan" width="1200" height="675" loading="lazy" decoding="async"><b>QR code will not scan?</b><span>Fix size, light, glare and damaged prints with simple checks.</span><em>Read the guide</em></a><a class="sk-colour-card c2" href="/guides/qr-safety-check/"><img src="/sk-guide-upi-safety.png" alt="UPI QR safety check before paying" width="1200" height="675" loading="lazy" decoding="async"><b>UPI QR safety check</b><span>Read the payee name and amount before you enter your PIN.</span><em>Read the guide</em></a><a class="sk-colour-card c3" href="/guides/qr-size-guide/"><img src="/sk-guide-size.png" alt="QR code print sizes for counters and posters" width="1200" height="675" loading="lazy" decoding="async"><b>What size should you print?</b><span>Counter cards, table stands and wall posters people can scan.</span><em>Read the guide</em></a></div><div class="sk-trust-strip"><div>Made in your browser<span>What you type is not uploaded.</span></div><div>No signup<span>Free QRs with no watermark.</span></div><div>Colours and frames<span>Scan-safe presets, gradients and styles.</span></div><div>Test before printing<span>Scan one copy with two phones.</span></div></div></section>
 <footer class="site">
   <div class="wrap">
     <div class="footer-grid" id="footerGrid"><div><h4>Get paid &amp; contact</h4><ul><li><a href="/qr/upi/">UPI payment</a></li><li><a href="/qr/payment-link/">Payment link</a></li><li><a href="/qr/whatsapp/">WhatsApp chat</a></li><li><a href="/qr/phone/">Phone call</a></li><li><a href="/qr/vcard/">Contact card</a></li><li><a href="/qr/email/">Email</a></li></ul></div><div><h4>Grow &amp; social</h4><ul><li><a href="/qr/google-review/">Google review</a></li><li><a href="/qr/menu/">Menu</a></li><li><a href="/qr/maps/">Location</a></li><li><a href="/qr/url/">Website link</a></li><li><a href="/qr/app/">App download</a></li><li><a href="/qr/instagram/">Instagram</a></li><li><a href="/qr/facebook/">Facebook</a></li><li><a href="/qr/youtube/">YouTube</a></li><li><a href="/qr/linkedin/">LinkedIn</a></li></ul></div><div><h4>Handy &amp; tools</h4><ul><li><a href="/qr/whatsapp-group/">WhatsApp group</a></li><li><a href="/qr/wifi/">Wi-Fi</a></li><li><a href="/qr/calendar/">Calendar event</a></li><li><a href="/upi-poster/">UPI QR + poster</a></li><li><a href="/one-qr/">Link page: one QR</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides &amp; knowledge base</a></li><li><a href="/">Home</a></li></ul></div><div><h4>Company &amp; legal</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/refund/">Refund Policy</a></li><li><a href="/acceptable/">Acceptable Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/report/">Report a page</a></li></ul></div></div>

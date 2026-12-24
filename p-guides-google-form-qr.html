@@ -396,6 +396,32 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 .sk-check li{padding-left:30px;position:relative;margin:8px 0}
 .sk-check li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
 @media(max-width:640px){.sk-table{font-size:14px}.sk-table th,.sk-table td{padding:9px}}
+.sk-showcase{background:linear-gradient(120deg,#1E1B6B,#3730A3 55%,#14532D);color:#fff;padding:18px 16px 20px}
+.sk-showcase-in{max-width:1080px;margin:0 auto}
+.sk-showcase-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.sk-showcase h2{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:0 0 6px;color:#fff}
+.sk-showcase-top p{margin:0;color:#E0E7FF;font-size:16px;max-width:680px}
+.sk-showcase-cta{flex:0 0 auto;background:#fff;color:#2A2478;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
+.sk-use-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sk-use-card{min-width:0;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#0F172A;box-shadow:0 10px 28px rgba(2,6,23,.25)}
+.sk-use-card img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F1F5F9;display:block}
+.sk-use-card b{display:block;padding:10px 12px 2px;font-size:16px}
+.sk-use-card span{display:block;padding:0 12px 12px;color:#475569;font-size:14px;line-height:1.35}
+.sk-step-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sk-step-mini{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 12px 8px 8px;color:#fff;text-decoration:none}
+.sk-step-mini img{width:64px;height:48px;object-fit:contain;background:#F1F5F9;border-radius:9px;display:block;flex:0 0 auto}
+.sk-step-mini b{display:block;font-size:15px}.sk-step-mini span{display:block;color:#E0E7FF;font-size:13px;line-height:1.3}
+.sk-guides-home{max-width:1080px;margin:0 auto;padding:38px 16px 46px;color:#0F172A}
+.sk-guides-home h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-guides-home>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:760px}
+.sk-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-guide-card{min-width:0;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;box-shadow:0 6px 22px rgba(15,23,42,.07)}
+.sk-guide-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F1F5F9;display:block}
+.sk-guide-card b{display:block;font-size:18px;line-height:1.3;padding:14px 16px 4px}
+.sk-guide-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 16px 8px}
+.sk-guide-card em{display:block;color:#3730A3;font-style:normal;font-weight:800;padding:0 16px 16px}
+@media(max-width:820px){.sk-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-step-strip{grid-template-columns:1fr}.sk-showcase-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.sk-showcase{padding:16px 12px 18px}.sk-use-card img{height:auto}.sk-guide-grid{grid-template-columns:1fr}.sk-showcase-cta{width:100%;text-align:center;box-sizing:border-box}}
 .sk-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sk-preset{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #E2E8F0;background:#fff;border-radius:999px;padding:7px 13px 7px 8px;font:600 13px system-ui,sans-serif;color:#0F172A;cursor:pointer;min-height:40px}
 .sk-preset:hover{border-color:#3730A3}
@@ -418,6 +444,57 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 #sk-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E2E8F0}
 #sk-chat-input{flex:1;border:1px solid #CBD5E1;border-radius:12px;padding:11px;font-size:15px;min-width:0}
 #sk-chat-send{background:#16A34A;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+
+/* Colourful pages, 24 Dec 2026 */
+body{background:linear-gradient(180deg,#EEECFB 0,#F8FAFF 340px,#fff 720px)}
+header.site{box-shadow:0 6px 24px rgba(55,48,163,.12);border-bottom:3px solid #16A34A}
+.main-nav a{border-radius:999px;font-weight:700}
+.main-nav a:nth-child(1){background:#EEECFB;color:#3730A3}.main-nav a:nth-child(2){background:#E7F6EC;color:#14532D}
+.main-nav a:nth-child(3){background:#FFF4E5;color:#9A3412}.main-nav a:nth-child(4){background:#FDF2F8;color:#9D174D}
+.main-nav a:nth-child(5){background:#ECFEFF;color:#155E75}
+.hero h1,.article h1{background:linear-gradient(90deg,#2A2478,#7C3AED 55%,#15803D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel,.feature-card,.price-card,.blog-card,.step,.faq details{border-top:5px solid #3730A3;box-shadow:0 12px 30px rgba(55,48,163,.10)}
+.panel:nth-of-type(even),.step:nth-child(2),.price-card:nth-child(2),.blog-card:nth-child(3n+2){border-top-color:#16A34A}
+.step:nth-child(3),.price-card:nth-child(3),.blog-card:nth-child(3n){border-top-color:#F59E0B}
+.price-card.featured{background:linear-gradient(160deg,#EEECFB,#E7F6EC)}
+.block h2,.article-body h3,.legal-body h2{position:relative;padding-left:16px}
+.block h2:before,.article-body h3:before,.legal-body h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;border-radius:99px;background:linear-gradient(#3730A3,#16A34A)}
+.btn-primary{background:linear-gradient(90deg,#3730A3,#7C3AED)}
+.btn-green{background:linear-gradient(90deg,#15803D,#16A34A)}
+.btn-soft{background:#EEECFB;color:#2A2478;border-color:#C7D2FE;font-weight:700}
+.stat strong{color:#3730A3}.stat:nth-child(2) strong{color:#15803D}.stat:nth-child(3) strong{color:#D97706}.stat:nth-child(4) strong{color:#DB2777}
+.article,.legal-body{background:#fff;border:1px solid #E2E8F0;border-top:6px solid #16A34A;border-radius:20px;padding:26px;box-shadow:0 14px 34px rgba(15,23,42,.08)}
+footer.site{background:linear-gradient(135deg,#1E1B6B,#14532D);color:#fff;border-top:0}
+footer.site h4{color:#fff}footer.site li a,footer.site .footer-note{color:#E0E7FF}footer.site li a:hover{color:#fff;text-decoration:underline}
+.sk-band{color:#fff;padding:22px 16px 24px}
+.sk-band-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:22px;align-items:center}
+.sk-kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.sk-band-title{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;margin:12px 0 8px}
+.sk-band p{margin:0;color:#F1F5F9;font-size:17px;max-width:720px}
+.sk-band-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-band-chips span{background:#fff;color:#1E293B;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
+.sk-band-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(2,6,23,.28)}
+.sk-band-img img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F8FAFC;border-radius:14px;display:block}
+.sk-band-img.wide img{aspect-ratio:16/9}
+.sk-colour-sec{max-width:1080px;margin:0 auto;padding:42px 16px 10px;color:#0F172A}
+.sk-colour-sec h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-colour-sec>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:780px}
+.sk-colour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-colour-card{min-width:0;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 10px 28px rgba(15,23,42,.09)}
+.sk-colour-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F8FAFC;display:block}
+.sk-colour-card b{display:block;font-size:18px;padding:15px 17px 4px;line-height:1.3}
+.sk-colour-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 17px 8px}
+.sk-colour-card em{display:block;font-style:normal;font-weight:900;padding:0 17px 17px}
+.sk-colour-card.c1{border-top:7px solid #3730A3}.sk-colour-card.c1 em{color:#3730A3}
+.sk-colour-card.c2{border-top:7px solid #16A34A}.sk-colour-card.c2 em{color:#15803D}
+.sk-colour-card.c3{border-top:7px solid #F59E0B}.sk-colour-card.c3 em{color:#B45309}
+.sk-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.sk-trust-strip div{border-radius:16px;padding:16px;font-weight:900}
+.sk-trust-strip span{display:block;font-weight:500;color:#334155;font-size:14px;margin-top:4px;line-height:1.4}
+.sk-trust-strip div:nth-child(1){background:#EEECFB}.sk-trust-strip div:nth-child(2){background:#E7F6EC}
+.sk-trust-strip div:nth-child(3){background:#FFF4E5}.sk-trust-strip div:nth-child(4){background:#FDF2F8}
+@media(max-width:820px){.sk-band-in{grid-template-columns:1fr}.sk-band-img{max-width:520px}.sk-colour-grid{grid-template-columns:1fr}.sk-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.article,.legal-body{padding:20px}}
+@media(max-width:520px){.sk-band{padding:18px 12px 20px}.sk-colour-sec{padding:34px 12px 6px}.sk-trust-strip{grid-template-columns:1fr}.main-nav a{padding:7px 9px}}
 @media(max-width:640px){#sk-chat-btn{bottom:92px}#sk-chat{bottom:148px;max-height:calc(100vh - 170px)}}
 </style>
 <meta property="og:image" content="https://scanknot.com/sk-hero.png" />
@@ -438,6 +515,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     </nav>
   </div>
 </header>
+<section class="sk-band" style="background:linear-gradient(120deg,#1E1B6B,#3730A3 50%,#15803D)" aria-label="QR guides"><div class="sk-band-in"><div><span class="sk-kicker">QR guides</span><div class="sk-band-title">QR codes for Google Forms: registrations, feedback and surveys without the typing</div><p>A form link is long, and nobody types one from a poster. A QR code on the counter, the gate or the event desk takes people straight to the form. How to...</p><div class="sk-band-chips"><span>Free to start</span><span>No signup</span><span>Made in your browser</span></div></div><div class="sk-band-img wide"><img src="/sk-guide-scan-steps.png" alt="How to scan a QR code with a phone camera" width="1200" height="675" loading="eager" decoding="async"></div></div></section>
 
 <main>
 <div id="sk-static"><h1>QR codes for Google Forms: registrations, feedback and surveys without the typing</h1><p>By the ScanKnot Team · Published December 2026 · Updated 24 December 2026</p><p>Google Forms is where small organisations quietly run their paperwork: event registrations, admission enquiries, customer feedback, society maintenance requests, job applications at the counter. The form itself is rarely the problem. The problem is the link, a long string of characters that nobody will ever type correctly from a printed poster. A QR code removes the typing, and with it, most of the friction.</p><p>Try it now with the <a href="/qr/url/">free link QR code generator</a>. No signup, and static codes never expire.</p><h3>Get the right link first</h3><p>Open your form and use the Send button, then the link icon, to get the public link. Tick the option to shorten the URL if you like; a shorter link also makes a simpler, more forgiving code. Two settings decide whether the code works for strangers. The form must accept responses from anyone with the link, not only people inside your organisation or school account, and it must not force a sign-in for a public feedback or enquiry form. Then copy the link the Send button gives you, never the address in your browser bar while editing. The editing address opens the form's control panel, and a code made from it will show every visitor an error or a request for access.</p><h3>Make the code</h3><p>Paste the form link into a URL QR code. The code is static: it holds the link itself, it never expires, and it costs nothing to keep. The one consequence to plan around is that the link belongs to that form forever. If you delete the form and build a fresh one next season, the new form gets a new link, and every printed code now points at a form that no longer accepts responses. The habit that saves you: keep one standing form per job (one enquiry form, one feedback form) and clear or archive its responses each season, instead of rebuilding it. Edit the questions inside the same form as much as you like; the link does not change, and the posters keep working.</p><h3>Design the form for someone standing up</h3><p>A person who scans at a counter or a gate is standing, possibly in a queue, possibly holding a bag. Build the form for that person. Put name and phone number first, while their patience is fresh. Keep required questions to the few you will genuinely act on; every extra field costs you completed responses. Use multiple choice and dropdowns wherever you can, because tapping beats typing. Write the confirmation message properly, the short text shown after submitting: say what happens next and by when, such as who will call them and within how many hours. That one line is the difference between a form that feels like a conversation and one that feels like a letterbox.</p><h3>Where the code earns its keep</h3><ul><li><strong>Feedback at the billing counter,</strong> while the experience is minutes old, not in a message sent three days later.</li><li><strong>Event and class registrations</strong> on the desk and on the banner outside, so walk-ins register themselves instead of queueing to give details aloud.</li><li><strong>Admission and course enquiries</strong> at the school or coaching gate, where parents already stop and read.</li><li><strong>Applications at the counter:</strong> shops hiring staff, societies collecting maintenance requests, clinics taking appointment requests.</li><li><strong>Surveys after a programme:</strong> a code on the last slide, the certificate table or the exit board, answered before people reach the parking lot.</li></ul><h3>Watch the responses like a shopkeeper</h3><p>Link the form to its responses sheet and turn on email notifications for new responses, at least for the first weeks. A registration form nobody checks until the event morning is a queue of disappointed people. When the purpose ends, close the form to responses; the code will then land on a polite closed notice instead of collecting answers nobody reads, and reopen the same form when the next round begins. Once a month, scan your own printed code, submit a test response marked clearly as a test, and confirm it arrives where you expect. Forms get copied, settings get changed by helpful colleagues, and links get pasted into the wrong poster; the monthly test catches all three.</p><h3>The mistakes we see most often</h3><ul><li><strong>The edit link in the code,</strong> covered above, and still the commonest failure by a distance.</li><li><strong>A form that demands sign-in</strong> from the general public, halving your responses before the first question.</li><li><strong>One giant form for everything:</strong> enquiries, complaints, bookings and feedback in a single twenty-question form. Split by job; each code on the wall should promise exactly one thing.</li><li><strong>No label on the poster.</strong> A bare code beside a form's name means little. Write the promise in words: 'Scan to register', 'Scan to tell us how we did', with a line on what happens after.</li><li><strong>Testing only on your own phone,</strong> signed into the account that owns the form. Test signed out, or in a private browser window, the way a stranger's phone will see it.</li></ul><h3>A worked example: one desk, two codes</h3><p>Picture a coaching centre in admission season. The gate banner carries one code, labelled 'Scan to enquire about admission', opening a form that asks only for the parent's name, the child's class and a phone number. The office receives the responses in a sheet, in the order they arrived, and calls back through the list each afternoon. Inside, at the fee counter, a second code carries the label 'Scan to tell us how we are doing' and opens a feedback form with three tapping questions and one open box for anything else. Two forms, two codes, two labels, and neither poster tries to do the other's job. The centre's whole routine fits on a clipboard: glance at the enquiry sheet every evening, answer or file every response within a day, close the feedback form at term end and read it properly before reopening the same form next term. Nothing here is clever, and that is the point. The codes work because the jobs are small, clearly named and checked by a person every single day.</p><p>None of this needs any paid tool. The form is free, the code is free and static, and the whole setup takes ten minutes. What it needs is the small discipline above: the right link, a short form, a checked inbox, and a test scan now and then.</p><div class="sk-callout"><h3>Make your QR free</h3><p>Try it now with the <a href="/qr/url/">free link QR code generator</a>. No signup, and static codes never expire.</p><p><a class="sk-btn" href="/qr/upi/">UPI QR</a><a class="sk-btn alt" href="/upi-poster/">UPI poster</a><a class="sk-btn alt" href="/guides/">More guides</a></p></div></div><div class="view" id="view-blog">
@@ -468,6 +546,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<section class="sk-colour-sec" aria-label="Keep reading, then make yours"><h2>Keep reading, then make yours</h2><p>Colourful QR codes for payments, menus, reviews and guests, with guides that help every print scan first time.</p><div class="sk-colour-grid"><a class="sk-colour-card c1" href="/guides/qr-wont-scan/"><img src="/sk-guide-wont-scan.png" alt="Reasons a QR code will not scan" width="1200" height="675" loading="lazy" decoding="async"><b>QR code will not scan?</b><span>Fix size, light, glare and damaged prints with simple checks.</span><em>Read the guide</em></a><a class="sk-colour-card c2" href="/guides/qr-safety-check/"><img src="/sk-guide-upi-safety.png" alt="UPI QR safety check before paying" width="1200" height="675" loading="lazy" decoding="async"><b>UPI QR safety check</b><span>Read the payee name and amount before you enter your PIN.</span><em>Read the guide</em></a><a class="sk-colour-card c3" href="/guides/qr-size-guide/"><img src="/sk-guide-size.png" alt="QR code print sizes for counters and posters" width="1200" height="675" loading="lazy" decoding="async"><b>What size should you print?</b><span>Counter cards, table stands and wall posters people can scan.</span><em>Read the guide</em></a></div><div class="sk-trust-strip"><div>Made in your browser<span>What you type is not uploaded.</span></div><div>No signup<span>Free QRs with no watermark.</span></div><div>Colours and frames<span>Scan-safe presets, gradients and styles.</span></div><div>Test before printing<span>Scan one copy with two phones.</span></div></div></section>
 <footer class="site">
   <div class="wrap">
     <div class="footer-grid" id="footerGrid"><div><h4>Get paid &amp; contact</h4><ul><li><a href="/qr/upi/">UPI payment</a></li><li><a href="/qr/payment-link/">Payment link</a></li><li><a href="/qr/whatsapp/">WhatsApp chat</a></li><li><a href="/qr/phone/">Phone call</a></li><li><a href="/qr/vcard/">Contact card</a></li><li><a href="/qr/email/">Email</a></li></ul></div><div><h4>Grow &amp; social</h4><ul><li><a href="/qr/google-review/">Google review</a></li><li><a href="/qr/menu/">Menu</a></li><li><a href="/qr/maps/">Location</a></li><li><a href="/qr/url/">Website link</a></li><li><a href="/qr/app/">App download</a></li><li><a href="/qr/instagram/">Instagram</a></li><li><a href="/qr/facebook/">Facebook</a></li><li><a href="/qr/youtube/">YouTube</a></li><li><a href="/qr/linkedin/">LinkedIn</a></li></ul></div><div><h4>Handy &amp; tools</h4><ul><li><a href="/qr/whatsapp-group/">WhatsApp group</a></li><li><a href="/qr/wifi/">Wi-Fi</a></li><li><a href="/qr/calendar/">Calendar event</a></li><li><a href="/upi-poster/">UPI QR + poster</a></li><li><a href="/one-qr/">Link page: one QR</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides &amp; knowledge base</a></li><li><a href="/">Home</a></li></ul></div><div><h4>Company &amp; legal</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/refund/">Refund Policy</a></li><li><a href="/acceptable/">Acceptable Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/report/">Report a page</a></li></ul></div></div>

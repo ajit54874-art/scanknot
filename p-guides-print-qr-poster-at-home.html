@@ -396,6 +396,32 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 .sk-check li{padding-left:30px;position:relative;margin:8px 0}
 .sk-check li:before{content:"✓";position:absolute;left:0;color:#16A34A;font-weight:800}
 @media(max-width:640px){.sk-table{font-size:14px}.sk-table th,.sk-table td{padding:9px}}
+.sk-showcase{background:linear-gradient(120deg,#1E1B6B,#3730A3 55%,#14532D);color:#fff;padding:18px 16px 20px}
+.sk-showcase-in{max-width:1080px;margin:0 auto}
+.sk-showcase-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:14px}
+.sk-showcase h2{font-size:clamp(24px,3.4vw,36px);line-height:1.12;margin:0 0 6px;color:#fff}
+.sk-showcase-top p{margin:0;color:#E0E7FF;font-size:16px;max-width:680px}
+.sk-showcase-cta{flex:0 0 auto;background:#fff;color:#2A2478;font-weight:800;text-decoration:none;padding:11px 16px;border-radius:999px}
+.sk-use-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sk-use-card{min-width:0;background:#fff;border-radius:16px;overflow:hidden;text-decoration:none;color:#0F172A;box-shadow:0 10px 28px rgba(2,6,23,.25)}
+.sk-use-card img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F1F5F9;display:block}
+.sk-use-card b{display:block;padding:10px 12px 2px;font-size:16px}
+.sk-use-card span{display:block;padding:0 12px 12px;color:#475569;font-size:14px;line-height:1.35}
+.sk-step-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sk-step-mini{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:8px 12px 8px 8px;color:#fff;text-decoration:none}
+.sk-step-mini img{width:64px;height:48px;object-fit:contain;background:#F1F5F9;border-radius:9px;display:block;flex:0 0 auto}
+.sk-step-mini b{display:block;font-size:15px}.sk-step-mini span{display:block;color:#E0E7FF;font-size:13px;line-height:1.3}
+.sk-guides-home{max-width:1080px;margin:0 auto;padding:38px 16px 46px;color:#0F172A}
+.sk-guides-home h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-guides-home>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:760px}
+.sk-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-guide-card{min-width:0;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;box-shadow:0 6px 22px rgba(15,23,42,.07)}
+.sk-guide-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F1F5F9;display:block}
+.sk-guide-card b{display:block;font-size:18px;line-height:1.3;padding:14px 16px 4px}
+.sk-guide-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 16px 8px}
+.sk-guide-card em{display:block;color:#3730A3;font-style:normal;font-weight:800;padding:0 16px 16px}
+@media(max-width:820px){.sk-use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-step-strip{grid-template-columns:1fr}.sk-showcase-top{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.sk-showcase{padding:16px 12px 18px}.sk-use-card img{height:auto}.sk-guide-grid{grid-template-columns:1fr}.sk-showcase-cta{width:100%;text-align:center;box-sizing:border-box}}
 .sk-presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .sk-preset{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #E2E8F0;background:#fff;border-radius:999px;padding:7px 13px 7px 8px;font:600 13px system-ui,sans-serif;color:#0F172A;cursor:pointer;min-height:40px}
 .sk-preset:hover{border-color:#3730A3}
@@ -418,6 +444,57 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 #sk-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #E2E8F0}
 #sk-chat-input{flex:1;border:1px solid #CBD5E1;border-radius:12px;padding:11px;font-size:15px;min-width:0}
 #sk-chat-send{background:#16A34A;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+
+/* Colourful pages, 24 Dec 2026 */
+body{background:linear-gradient(180deg,#EEECFB 0,#F8FAFF 340px,#fff 720px)}
+header.site{box-shadow:0 6px 24px rgba(55,48,163,.12);border-bottom:3px solid #16A34A}
+.main-nav a{border-radius:999px;font-weight:700}
+.main-nav a:nth-child(1){background:#EEECFB;color:#3730A3}.main-nav a:nth-child(2){background:#E7F6EC;color:#14532D}
+.main-nav a:nth-child(3){background:#FFF4E5;color:#9A3412}.main-nav a:nth-child(4){background:#FDF2F8;color:#9D174D}
+.main-nav a:nth-child(5){background:#ECFEFF;color:#155E75}
+.hero h1,.article h1{background:linear-gradient(90deg,#2A2478,#7C3AED 55%,#15803D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel,.feature-card,.price-card,.blog-card,.step,.faq details{border-top:5px solid #3730A3;box-shadow:0 12px 30px rgba(55,48,163,.10)}
+.panel:nth-of-type(even),.step:nth-child(2),.price-card:nth-child(2),.blog-card:nth-child(3n+2){border-top-color:#16A34A}
+.step:nth-child(3),.price-card:nth-child(3),.blog-card:nth-child(3n){border-top-color:#F59E0B}
+.price-card.featured{background:linear-gradient(160deg,#EEECFB,#E7F6EC)}
+.block h2,.article-body h3,.legal-body h2{position:relative;padding-left:16px}
+.block h2:before,.article-body h3:before,.legal-body h2:before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:6px;border-radius:99px;background:linear-gradient(#3730A3,#16A34A)}
+.btn-primary{background:linear-gradient(90deg,#3730A3,#7C3AED)}
+.btn-green{background:linear-gradient(90deg,#15803D,#16A34A)}
+.btn-soft{background:#EEECFB;color:#2A2478;border-color:#C7D2FE;font-weight:700}
+.stat strong{color:#3730A3}.stat:nth-child(2) strong{color:#15803D}.stat:nth-child(3) strong{color:#D97706}.stat:nth-child(4) strong{color:#DB2777}
+.article,.legal-body{background:#fff;border:1px solid #E2E8F0;border-top:6px solid #16A34A;border-radius:20px;padding:26px;box-shadow:0 14px 34px rgba(15,23,42,.08)}
+footer.site{background:linear-gradient(135deg,#1E1B6B,#14532D);color:#fff;border-top:0}
+footer.site h4{color:#fff}footer.site li a,footer.site .footer-note{color:#E0E7FF}footer.site li a:hover{color:#fff;text-decoration:underline}
+.sk-band{color:#fff;padding:22px 16px 24px}
+.sk-band-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:22px;align-items:center}
+.sk-kicker{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.sk-band-title{font-size:clamp(28px,4.4vw,44px);line-height:1.12;font-weight:900;margin:12px 0 8px}
+.sk-band p{margin:0;color:#F1F5F9;font-size:17px;max-width:720px}
+.sk-band-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sk-band-chips span{background:#fff;color:#1E293B;border-radius:999px;padding:7px 12px;font-weight:800;font-size:14px}
+.sk-band-img{background:#fff;border-radius:20px;padding:10px;box-shadow:0 18px 40px rgba(2,6,23,.28)}
+.sk-band-img img{width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#F8FAFC;border-radius:14px;display:block}
+.sk-band-img.wide img{aspect-ratio:16/9}
+.sk-colour-sec{max-width:1080px;margin:0 auto;padding:42px 16px 10px;color:#0F172A}
+.sk-colour-sec h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;line-height:1.15}
+.sk-colour-sec>p{color:#475569;font-size:17px;margin:0 0 18px;max-width:780px}
+.sk-colour-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk-colour-card{min-width:0;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 10px 28px rgba(15,23,42,.09)}
+.sk-colour-card img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#F8FAFC;display:block}
+.sk-colour-card b{display:block;font-size:18px;padding:15px 17px 4px;line-height:1.3}
+.sk-colour-card span{display:block;color:#475569;font-size:15px;line-height:1.45;padding:0 17px 8px}
+.sk-colour-card em{display:block;font-style:normal;font-weight:900;padding:0 17px 17px}
+.sk-colour-card.c1{border-top:7px solid #3730A3}.sk-colour-card.c1 em{color:#3730A3}
+.sk-colour-card.c2{border-top:7px solid #16A34A}.sk-colour-card.c2 em{color:#15803D}
+.sk-colour-card.c3{border-top:7px solid #F59E0B}.sk-colour-card.c3 em{color:#B45309}
+.sk-trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.sk-trust-strip div{border-radius:16px;padding:16px;font-weight:900}
+.sk-trust-strip span{display:block;font-weight:500;color:#334155;font-size:14px;margin-top:4px;line-height:1.4}
+.sk-trust-strip div:nth-child(1){background:#EEECFB}.sk-trust-strip div:nth-child(2){background:#E7F6EC}
+.sk-trust-strip div:nth-child(3){background:#FFF4E5}.sk-trust-strip div:nth-child(4){background:#FDF2F8}
+@media(max-width:820px){.sk-band-in{grid-template-columns:1fr}.sk-band-img{max-width:520px}.sk-colour-grid{grid-template-columns:1fr}.sk-trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.article,.legal-body{padding:20px}}
+@media(max-width:520px){.sk-band{padding:18px 12px 20px}.sk-colour-sec{padding:34px 12px 6px}.sk-trust-strip{grid-template-columns:1fr}.main-nav a{padding:7px 9px}}
 @media(max-width:640px){#sk-chat-btn{bottom:92px}#sk-chat{bottom:148px;max-height:calc(100vh - 170px)}}
 </style>
 <meta property="og:image" content="https://scanknot.com/sk-hero.png" />
@@ -438,6 +515,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
     </nav>
   </div>
 </header>
+<section class="sk-band" style="background:linear-gradient(120deg,#1E1B6B,#3730A3 50%,#15803D)" aria-label="QR guides"><div class="sk-band-in"><div><span class="sk-kicker">QR guides</span><div class="sk-band-title">How to print a QR code poster at home (and when to use a print shop)</div><p>Printer settings that quietly ruin QR codes, the paper choice that matters more than the printer, and how to test the first copy before printing twenty.</p><div class="sk-band-chips"><span>Free to start</span><span>No signup</span><span>Made in your browser</span></div></div><div class="sk-band-img wide"><img src="/sk-guide-scan-steps.png" alt="How to scan a QR code with a phone camera" width="1200" height="675" loading="eager" decoding="async"></div></div></section>
 
 <main>
 <div id="sk-static"><h1>How to print a QR code poster at home (and when to use a print shop)</h1><p>By the ScanKnot Team · Published December 2026 · Updated 24 December 2026</p><figure><img src="/guide-shot-print-qr-poster-at-home.png" alt="Poster sizes in the UPI poster maker, from sticker to A4." width="1200" height="675" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Poster sizes in the UPI poster maker, from sticker to A4.</figcaption></figure><p>Printing a QR poster looks like the easiest step in the whole process, which is why it is where most scanning problems are born. The file is fine; the print settings quietly shrink, stretch or gloss it into something phones hate. Here is how to get a sharp, scannable poster out of an ordinary home or office printer, and when a print shop is worth the small money.</p><p>Build your own with the <a href="/upi-poster/">printable UPI QR poster maker</a>. No signup, and static codes never expire.</p><figure><img src="/sk-guide-size.png" alt="Pick a poster size people can scan from where they stand, then test one copy first." width="1200" height="675" loading="lazy" decoding="async"><figcaption>Pick a poster size people can scan from where they stand, then test one copy first.</figcaption></figure><h3>Start with the biggest file</h3><p>Always download the largest size offered, for posters, a file made at the exact paper size at 300 DPI. A small image stretched across an A4 sheet goes soft at the edges of every dot, and scanners read that softness as damage. If a tool offers a choice between a screen size and a print size, the print size is the one you want, even if the file is bigger.</p><h3>The one setting that ruins everything: scale</h3><p>In the print dialog, set scaling to <strong>100%</strong> or ‘Actual size’, never ‘Fit to page’. Fit-to-page shrinks the design to the printer’s margins, which is mostly harmless for a photo and genuinely bad for a QR: the code ends up smaller than intended, and if the printer scales unevenly, the square grid distorts. A QR must stay perfectly square. If the poster was designed for A4, print it on A4 at 100% and let the white margins be white margins.</p><h3>Paper and finish matter more than the printer</h3><p>Almost any modern inkjet or laser printer produces dots sharp enough for a QR. What defeats phones is glare. Glossy photo paper and shiny lamination bounce light and ceiling tubes straight into the camera, so the code scans at one angle and fails at another. Choose matte paper, or the plainest paper you have, and if you laminate for durability, ask for matte laminate. For a counter card that will be handled daily, a laser print on slightly thick matte stock is the home setup that survives longest; inkjet prints smudge when wet, and counters get wet.</p><h3>Print one. Test it. Then print the rest.</h3><p>Print a single copy and scan it the way a customer would: standing, phone at a natural distance, under your shop’s actual lighting. Then scan it with the oldest or cheapest phone available to you, that phone is your strictest examiner. Follow the scan all the way through: a payment code should show your name, a menu code should open the menu. If the first copy passes, print the batch with the same settings and paper. If it fails, the cause is almost always one of three: the scale setting, glare from the finish, or the code printed smaller than the size guide recommends for its distance.</p><h3>When a print shop is worth it</h3><ul><li><strong>Outdoor or window posters.</strong> Sun fades home ink fast, and rain finishes the job. A print shop’s UV-stable print on sunboard or vinyl lasts a season instead of a month.</li><li><strong>Big sizes.</strong> Anything larger than A4, a shutter board, a wall poster, needs a large-format printer anyway.</li><li><strong>Many copies.</strong> Twenty table cards for a restaurant are cheaper per piece at a shop, and identically sharp.</li></ul><p>When you hand a file to a print shop, say three things: print at 100% size, do not stretch or crop, and matte finish if they offer a choice. Then test-scan the first copy off their counter before paying for the run, the same rule as at home.</p><h3>Keeping posters alive</h3><p>Put a date in your mind, not just on the wall. Counter posters in kitchens and tea shops grease over in weeks; outdoor ones fade in a summer. A monthly glance, does it still look crisp, does it still scan, plus a reprint when it does not, keeps the code as reliable as the day it went up. The file costs nothing to reprint; a failed scan at a busy counter costs you the queue’s patience.</p><h3>Choosing paper size and orientation</h3><p>Match the poster to the distance it will be scanned from, not to the paper that happens to be in the tray. A5 suits a counter card read from half a metre; A4 is the comfortable default for a wall behind the till; A6 stickers work only for very close scanning, like a code on a product or a table edge. Portrait orientation is standard for posters because that is how the designs are made, if you print a portrait design in landscape, the printer will either shrink it or crop it, and both hurt. Set orientation in the print dialog to match the file, and if the preview shows the design floating small in a large page, stop and fix the size setting rather than hoping the counter test goes well.</p><h3>Ink, toner and running costs</h3><p>A QR poster is mostly white space, so a copy costs very little in ink or toner, the expense in home printing is paper, not colour. Print in full colour if the poster carries your branding, but know that the code itself would scan identically in plain black; if a colour cartridge runs dry the week you need posters, a black-only print of the same file is a perfectly good stand-in. What you should not economise on is resolution: draft or ‘eco’ print modes lay down less ink and soften dot edges. Use the normal or best quality setting for anything customers will scan.</p><div class="sk-callout"><h3>Make your QR free</h3><p>Build your own with the <a href="/upi-poster/">printable UPI QR poster maker</a>. No signup, and static codes never expire.</p><p><a class="sk-btn" href="/qr/upi/">UPI QR</a><a class="sk-btn alt" href="/upi-poster/">UPI poster</a><a class="sk-btn alt" href="/guides/">More guides</a></p></div></div><div class="view" id="view-blog">
@@ -468,6 +546,7 @@ body.hosted-mode header.site,body.hosted-mode footer.site,body.hosted-mode .stic
 </div>
 <div class="toast" id="toast" role="status"></div>
 
+<section class="sk-colour-sec" aria-label="Keep reading, then make yours"><h2>Keep reading, then make yours</h2><p>Colourful QR codes for payments, menus, reviews and guests, with guides that help every print scan first time.</p><div class="sk-colour-grid"><a class="sk-colour-card c1" href="/guides/qr-wont-scan/"><img src="/sk-guide-wont-scan.png" alt="Reasons a QR code will not scan" width="1200" height="675" loading="lazy" decoding="async"><b>QR code will not scan?</b><span>Fix size, light, glare and damaged prints with simple checks.</span><em>Read the guide</em></a><a class="sk-colour-card c2" href="/guides/qr-safety-check/"><img src="/sk-guide-upi-safety.png" alt="UPI QR safety check before paying" width="1200" height="675" loading="lazy" decoding="async"><b>UPI QR safety check</b><span>Read the payee name and amount before you enter your PIN.</span><em>Read the guide</em></a><a class="sk-colour-card c3" href="/guides/qr-size-guide/"><img src="/sk-guide-size.png" alt="QR code print sizes for counters and posters" width="1200" height="675" loading="lazy" decoding="async"><b>What size should you print?</b><span>Counter cards, table stands and wall posters people can scan.</span><em>Read the guide</em></a></div><div class="sk-trust-strip"><div>Made in your browser<span>What you type is not uploaded.</span></div><div>No signup<span>Free QRs with no watermark.</span></div><div>Colours and frames<span>Scan-safe presets, gradients and styles.</span></div><div>Test before printing<span>Scan one copy with two phones.</span></div></div></section>
 <footer class="site">
   <div class="wrap">
     <div class="footer-grid" id="footerGrid"><div><h4>Get paid &amp; contact</h4><ul><li><a href="/qr/upi/">UPI payment</a></li><li><a href="/qr/payment-link/">Payment link</a></li><li><a href="/qr/whatsapp/">WhatsApp chat</a></li><li><a href="/qr/phone/">Phone call</a></li><li><a href="/qr/vcard/">Contact card</a></li><li><a href="/qr/email/">Email</a></li></ul></div><div><h4>Grow &amp; social</h4><ul><li><a href="/qr/google-review/">Google review</a></li><li><a href="/qr/menu/">Menu</a></li><li><a href="/qr/maps/">Location</a></li><li><a href="/qr/url/">Website link</a></li><li><a href="/qr/app/">App download</a></li><li><a href="/qr/instagram/">Instagram</a></li><li><a href="/qr/facebook/">Facebook</a></li><li><a href="/qr/youtube/">YouTube</a></li><li><a href="/qr/linkedin/">LinkedIn</a></li></ul></div><div><h4>Handy &amp; tools</h4><ul><li><a href="/qr/whatsapp-group/">WhatsApp group</a></li><li><a href="/qr/wifi/">Wi-Fi</a></li><li><a href="/qr/calendar/">Calendar event</a></li><li><a href="/upi-poster/">UPI QR + poster</a></li><li><a href="/one-qr/">Link page: one QR</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/guides/">Guides &amp; knowledge base</a></li><li><a href="/">Home</a></li></ul></div><div><h4>Company &amp; legal</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Service</a></li><li><a href="/refund/">Refund Policy</a></li><li><a href="/acceptable/">Acceptable Use</a></li><li><a href="/disclaimer/">Disclaimer</a></li><li><a href="/report/">Report a page</a></li></ul></div></div>
